@@ -58,9 +58,29 @@ WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
 if [ -z "$NEWVMI" ]; then
     log "newvmi: fetching newvmi_gw/{image,config} from branch $NEWVMI_REF"
     NEWVMI="$WORK/newvmi"
-    git clone -q --depth 1 --filter=blob:none --sparse --branch "$NEWVMI_REF" \
-        https://github.com/brdmaker/newvmi "$NEWVMI" \
-        || die "cannot clone brdmaker/newvmi (private: git needs your GitHub login; or pass --newvmi PATH)"
+    # brdmaker/newvmi is private: use whatever GitHub credentials this Mac already has,
+    # never an interactive prompt. In order: the gh CLI's login, an SSH key, then git's
+    # own HTTPS credential helper (macOS Keychain).
+    clone_newvmi() {   # clone_newvmi URL [git -c options...]
+        local url="$1"; shift
+        rm -rf "$NEWVMI"
+        GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new" \
+            git "$@" clone -q --depth 1 --filter=blob:none --sparse --branch "$NEWVMI_REF" "$url" "$NEWVMI" 2>"$WORK/clone.err"
+    }
+    how=""
+    if command -v gh >/dev/null && gh auth status >/dev/null 2>&1 \
+       && clone_newvmi https://github.com/brdmaker/newvmi -c credential.helper= -c 'credential.helper=!gh auth git-credential'; then
+        how="gh login"
+    elif clone_newvmi git@github.com:brdmaker/newvmi.git; then
+        how="SSH key"
+    elif clone_newvmi https://github.com/brdmaker/newvmi; then
+        how="git credential helper"
+    else
+        cat "$WORK/clone.err" >&2
+        die "cannot clone brdmaker/newvmi with this Mac's GitHub credentials. Log in once with
+       'gh auth login' (or add an SSH key to GitHub), or pass --newvmi PATH to a checkout."
+    fi
+    echo "    cloned with: $how"
     git -C "$NEWVMI" sparse-checkout set newvmi_gw/image newvmi_gw/config
 fi
 [ -d "$NEWVMI" ] || die "--newvmi $NEWVMI: no such directory"
