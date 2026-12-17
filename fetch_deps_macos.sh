@@ -101,7 +101,10 @@ NEWVMI_REV="$(git -C "$NEWVMI" rev-parse --short HEAD 2>/dev/null || echo unknow
 if [ "$DO_DEBS" -eq 1 ]; then
     log "Debian packages (trixie arm64 + Raspberry Pi archive)"
     rm -rf "$DEPS/debs"; mkdir -p "$DEPS/debs" "$WORK/keys"
-    curl -fsSL https://archive.raspberrypi.com/debian/raspberrypi.gpg.key -o "$WORK/keys/raspberrypi.asc"
+    # The Raspberry Pi archive key as RAK PiOS ships it (stage0 of the arm64 branch):
+    # re-signed in 2025 with SHA-512. The raspberrypi.gpg.key download still carries the
+    # SHA-1 binding that trixie's apt has rejected since 2026-02-01.
+    cp "$HERE/keys/raspberrypi-archive-keyring.pgp" "$WORK/keys/"
     PKGS="$(grep -vE '^[[:space:]]*(#|$)' "$IMGDIR/chroot/packages.txt" | tr '\n' ' ')"
     echo "packages: $PKGS"
     # A clean container downloads the full dependency closure: a superset of what the
@@ -113,7 +116,7 @@ if [ "$DO_DEBS" -eq 1 ]; then
     done
     docker run --rm --platform linux/arm64 -e PKGS="$PKGS" \
         -v "$DEPS/debs:/out" -v "$WORK/keys:/keys:ro" debian:trixie bash -euc '
-        echo "deb [signed-by=/keys/raspberrypi.asc] http://archive.raspberrypi.com/debian trixie main" \
+        echo "deb [signed-by=/keys/raspberrypi-archive-keyring.pgp] http://archive.raspberrypi.com/debian trixie main" \
             > /etc/apt/sources.list.d/raspi.list
         export DEBIAN_FRONTEND=noninteractive
         apt-get update -q
