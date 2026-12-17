@@ -1,0 +1,3928 @@
+Package: adduser
+Version: 3.152
+Architecture: all
+Maintainer: Debian Adduser Developers <adduser@packages.debian.org>
+Installed-Size: 428
+Depends: passwd (>= 1:4.17.2-5)
+Suggests: liblocale-gettext-perl, perl, cron, quota
+Filename: ./adduser_3.152_all.deb
+Size: 190932
+MD5sum: 3e2aa9bed1bdede835f08a225c5de673
+SHA1: 4381d3865d7422032b5acc9a59003ef39e59d09d
+SHA256: e50984d2e1ef6300e3fd51303839842189a077b10cb5cadff1923df10c61c493
+Section: admin
+Priority: important
+Multi-Arch: foreign
+Description: add and remove users and groups
+ This package includes the 'adduser' and 'deluser' commands for creating
+ and removing users.
+ .
+  - 'adduser' creates new users and groups and adds existing users to
+    existing groups;
+  - 'deluser' removes users and groups and removes users from a given
+    group.
+ .
+ Adding users with 'adduser' is much easier than adding them manually.
+ 'Adduser' will choose UID and GID values that conform to Debian policy,
+ create a home directory, copy skeletal user configuration, and
+ automate setting initial values for the user's password, real name
+ and so on.
+ .
+ 'Deluser' can back up and remove users' home directories
+ and mail spool or all the files they own on the system.
+ .
+ A custom script can be executed after each of the commands.
+ .
+ 'Adduser' and 'Deluser' are intended to be used by the local
+ administrator in lieu of the tools from the 'useradd' suite, and
+ they provide support for easy use from Debian package maintainer
+ scripts, functioning as kind of a policy layer to make those scripts
+ easier and more stable to write and maintain.
+
+Package: ca-certificates
+Version: 20250419+deb13u1
+Architecture: all
+Maintainer: Julien Cristau <jcristau@debian.org>
+Installed-Size: 387
+Depends: openssl (>= 1.1.1), debconf (>= 0.5) | debconf-2.0
+Enhances: openssl
+Breaks: ca-certificates-java (<< 20121112+nmu1)
+Filename: ./ca-certificates_20250419+deb13u1_all.deb
+Size: 160720
+MD5sum: 64c344227d517970312b6817549c8db2
+SHA1: 5f7c51c2ab8fb7a6d49f2cd774e6ac19a692414d
+SHA256: c10585ac22c7f617a73d394eea29ba71d0356f350ae973b19043d1b017f80f54
+Section: misc
+Priority: standard
+Multi-Arch: foreign
+Description: Common CA certificates
+ Contains the certificate authorities shipped with Mozilla's browser to allow
+ SSL-based applications to check for the authenticity of SSL connections.
+ .
+ Please note that Debian can neither confirm nor deny whether the
+ certificate authorities whose certificates are included in this package
+ have in any way been audited for trustworthiness or RFC 3647 compliance.
+ Full responsibility to assess them belongs to the local system
+ administrator.
+
+Package: cron
+Version: 3.0pl1-197
+Architecture: arm64
+Maintainer: Georges Khaznadar <georgesk@debian.org>
+Installed-Size: 273
+Pre-Depends: init-system-helpers (>= 1.54~), cron-daemon-common
+Depends: libc6 (>= 2.34), libpam0g (>= 0.99.7.1), libselinux1 (>= 3.1~), sensible-utils, libpam-runtime
+Recommends: default-mta | mail-transport-agent
+Suggests: anacron, logrotate, checksecurity, supercat, bat
+Conflicts: bcron, cronie, systemd-cron
+Replaces: bcron, cronie, systemd-cron
+Provides: cron-daemon
+Filename: ./cron_3.0pl1-197_arm64.deb
+Size: 85116
+MD5sum: e81e429c4c21133c95e6090c5112ba39
+SHA1: 12bf3a0e967c8ea317b6a9d713209030f9e3be12
+SHA256: bcaaebfbdaa7b265e6baa8ecd7e86040f2cddcce7fd882a36e172ff9b371bfc2
+Section: admin
+Priority: important
+Multi-Arch: foreign
+Homepage: https://ftp.isc.org/isc/cron/
+Description: process scheduling daemon
+ The cron daemon is a background process that runs particular programs at
+ particular times (for example, every minute, day, week, or month), as
+ specified in a crontab. By default, users may also create crontabs of
+ their own so that processes are run on their behalf.
+ .
+ Output from the commands is usually mailed to the system administrator
+ (or to the user in question); you should probably install a mail system
+ as well so that you can receive these messages.
+ .
+ This cron package does not provide any system maintenance tasks. Basic
+ periodic maintenance tasks are provided by other packages, such
+ as checksecurity.
+
+Package: cron-daemon-common
+Source: cron
+Version: 3.0pl1-197
+Architecture: all
+Maintainer: Georges Khaznadar <georgesk@debian.org>
+Installed-Size: 56
+Depends: systemd | systemd-standalone-sysusers | systemd-sysusers, adduser
+Conflicts: bcron (<< 0.11-9.1), cron (<< 3.0pl1-140), cronie (<< 1.6.1-5), systemd-cron (<< 1.15.18-1.1)
+Breaks: systemd-cron (<< 1.15.19-5~)
+Replaces: bcron (<< 0.11-9.1), cron (<< 3.0pl1-140), cronie (<< 1.6.1-5), systemd-cron (<< 1.15.18-1.1)
+Filename: ./cron-daemon-common_3.0pl1-197_all.deb
+Size: 17792
+MD5sum: 6f461cf5807db6dc0663fa7e1dbcc557
+SHA1: 9b7ed2e086ac4f26efda152fb7a0e0ef7ff44bd1
+SHA256: 47f7f603a425ad97c1093ff9512328da0b8bfa1ab29c2cddc13f06eab45ed9a6
+Section: admin
+Priority: important
+Multi-Arch: foreign
+Homepage: https://ftp.isc.org/isc/cron/
+Description: process scheduling daemon's configuration files
+ The cron daemon is a background process that runs particular programs at
+ particular times (for example, every minute, day, week, or month), as
+ specified in a crontab. By default, users may also create crontabs of
+ their own so that processes are run on their behalf.
+ .
+ This package provides configuration files which must be there to
+ define scheduled process sets.
+
+Package: curl
+Version: 8.14.1-2+deb13u7
+Architecture: arm64
+Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+Installed-Size: 503
+Depends: libc6 (>= 2.34), libcurl4t64 (= 8.14.1-2+deb13u7), zlib1g (>= 1:1.1.4)
+Recommends: bash-completion
+Filename: ./curl_8.14.1-2+deb13u7_arm64.deb
+Size: 262796
+MD5sum: b03484901fff36f8758175d24652c4ee
+SHA1: ebb2ae472c1d015ce829908db6e74bcee933c247
+SHA256: 74ebbb84889bc8f06cdf62e1b4bd34a1d08a6a17a0451e53ec1a04e31af52648
+Section: web
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://curl.se/
+Description: command line tool for transferring data with URL syntax
+ curl is a command line tool for transferring data with URL syntax, supporting
+ DICT, FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3,
+ POP3S, RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+ .
+ curl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP form
+ based upload, proxies, cookies, user+password authentication (Basic, Digest,
+ NTLM, Negotiate, kerberos...), file transfer resume, proxy tunneling and a
+ busload of other useful tricks.
+
+Package: dbus
+Version: 1.16.6-0+deb13u1
+Architecture: arm64
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
+Installed-Size: 171
+Pre-Depends: init-system-helpers (>= 1.54~)
+Depends: dbus-bin (= 1.16.6-0+deb13u1), dbus-daemon (= 1.16.6-0+deb13u1), dbus-system-bus-common (>= 1.16.6-0+deb13u1), base-files (>= 13.4~), libc6 (>= 2.34), libdbus-1-3 (= 1.16.6-0+deb13u1), libexpat1 (>= 2.9.0), libsystemd0
+Suggests: default-dbus-session-bus | dbus-session-bus
+Provides: dbus-system-bus (= 1.16.6-0+deb13u1), default-dbus-system-bus
+Filename: ./dbus_1.16.6-0+deb13u1_arm64.deb
+Size: 73368
+MD5sum: ac1822bb75dc675426cad98c6de6c999
+SHA1: 1576ec4b981914cca67034c6ae97acf316600d0b
+SHA256: 5699acaf0f52aae757a4cb701149ba00f9e000c00d7bcbccc03cf0e13c80d2d9
+Section: admin
+Priority: standard
+Multi-Arch: foreign
+Homepage: https://dbus.freedesktop.org/
+Description: simple interprocess messaging system (system message bus)
+ D-Bus is a message bus, used for sending messages between applications.
+ Conceptually, it fits somewhere in between raw sockets and CORBA in
+ terms of complexity.
+ .
+ D-Bus supports broadcast messages, asynchronous messages (thus
+ decreasing latency), authentication, and more. It is designed to be
+ low-overhead; messages are sent using a binary protocol, not using
+ XML. D-Bus also supports a method call mapping for its messages, but
+ it is not required; this makes using the system quite simple.
+ .
+ It comes with several bindings, including GLib, Python, Qt and Java.
+ .
+ This package provides a fully-functional D-Bus system bus with activation
+ support, used for communication between system services, and depends on
+ most of the other components of the reference implementation of D-Bus.
+ .
+ To provide a complete D-Bus session bus, install one of the packages
+ that implement the dbus-session-bus virtual package, such as
+ dbus-user-session. The recommended implementation is indicated by
+ the default-dbus-session-bus virtual package.
+
+Package: dbus-bin
+Source: dbus
+Version: 1.16.6-0+deb13u1
+Architecture: arm64
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
+Installed-Size: 421
+Depends: libc6 (>= 2.38), libdbus-1-3 (= 1.16.6-0+deb13u1)
+Breaks: dbus (<< 1.13.18-2~)
+Replaces: dbus (<< 1.13.18-2~)
+Filename: ./dbus-bin_1.16.6-0+deb13u1_arm64.deb
+Size: 81724
+MD5sum: d9025665fa5da1ebc0d79107a8a924d0
+SHA1: 2a0d2bc2056144ebb7e74a1b8dc3a3b8f2e959e2
+SHA256: a058822b13cb4a32868af8bbc796af73a4815c5706fe05631c8ce7e815b111ac
+Section: admin
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://dbus.freedesktop.org/
+Description: simple interprocess messaging system (command line utilities)
+ D-Bus is a message bus, used for sending messages between applications.
+ Conceptually, it fits somewhere in between raw sockets and CORBA in
+ terms of complexity.
+ .
+ This package contains the D-Bus command-line utilities such as dbus-send
+ and dbus-monitor.
+
+Package: dbus-daemon
+Source: dbus
+Version: 1.16.6-0+deb13u1
+Architecture: arm64
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
+Installed-Size: 423
+Depends: dbus-bin (= 1.16.6-0+deb13u1), dbus-session-bus-common (>= 1.16.6-0+deb13u1), libapparmor1 (>= 2.8.94), libaudit1 (>= 1:2.2.1), libc6 (>= 2.34), libcap-ng0 (>= 0.7.9), libdbus-1-3 (= 1.16.6-0+deb13u1), libexpat1 (>= 2.9.0), libselinux1 (>= 3.1~), libsystemd0
+Breaks: dbus (<< 1.13.18-2~)
+Replaces: dbus (<< 1.13.18-2~)
+Filename: ./dbus-daemon_1.16.6-0+deb13u1_arm64.deb
+Size: 154708
+MD5sum: 5b6cc32454394c9f786dcab4fb044064
+SHA1: 44e40883114981de7a3b492daac36b9def7dd70b
+SHA256: 5ec42dcb1730ad65c9763b8ba06e42dcc09c6089f85b848ef75d1c9e911f26a3
+Section: admin
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://dbus.freedesktop.org/
+Description: simple interprocess messaging system (reference message bus)
+ D-Bus is a message bus, used for sending messages between applications.
+ Conceptually, it fits somewhere in between raw sockets and CORBA in
+ terms of complexity.
+ .
+ This package contains dbus-daemon, the reference implementation of a
+ D-Bus message bus, and dbus-run-session, a utility to start a temporary
+ session dbus-daemon in a constrained environment or for automated tests.
+ .
+ To provide a complete D-Bus session bus, install one of the packages
+ that implement the dbus-session-bus virtual package, such as
+ dbus-user-session. The recommended implementation is indicated by
+ the default-dbus-session-bus virtual package.
+
+Package: dbus-session-bus-common
+Source: dbus
+Version: 1.16.6-0+deb13u1
+Architecture: all
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
+Installed-Size: 83
+Breaks: dbus (<< 1.13.18-2~)
+Replaces: dbus (<< 1.13.18-2~)
+Filename: ./dbus-session-bus-common_1.16.6-0+deb13u1_all.deb
+Size: 55056
+MD5sum: 471b56d77d1e89f18577e406de5236d0
+SHA1: 20076ec123daae8a36bea5cb8156be4ffe1d9a97
+SHA256: 4c4226e33b3b1b9270fe7ee9493d4f5673bf2c6c484e9527417302ad52ee6a88
+Section: admin
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://dbus.freedesktop.org/
+Description: simple interprocess messaging system (session bus configuration)
+ D-Bus is a message bus, used for sending messages between applications.
+ Conceptually, it fits somewhere in between raw sockets and CORBA in
+ terms of complexity.
+ .
+ This package contains the configuration files defining the behaviour of
+ the D-Bus session bus, used for applications and per-user services.
+ These are used by the reference implementation in the dbus package,
+ and by the reimplementation in the dbus-broker package.
+ .
+ To provide a complete D-Bus session bus, install one of the packages
+ that implement the dbus-session-bus virtual package, such as
+ dbus-user-session. The recommended implementation is indicated by
+ the default-dbus-session-bus virtual package.
+
+Package: dbus-system-bus-common
+Source: dbus
+Version: 1.16.6-0+deb13u1
+Architecture: all
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
+Installed-Size: 94
+Depends: adduser (>= 3.130) | systemd-sysusers
+Breaks: dbus (<< 1.13.18-2~)
+Replaces: dbus (<< 1.13.18-2~)
+Filename: ./dbus-system-bus-common_1.16.6-0+deb13u1_all.deb
+Size: 56356
+MD5sum: cac891c3425712c8a21c05d3081a50ad
+SHA1: 8358555c61384e8782c0bb82d70dfb1be5eb64ed
+SHA256: 015d0f220a5e4592e53026b0ffc3e5fd74e2a9297b99ff971dce4f295918ddd6
+Section: admin
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://dbus.freedesktop.org/
+Description: simple interprocess messaging system (system bus configuration)
+ D-Bus is a message bus, used for sending messages between applications.
+ Conceptually, it fits somewhere in between raw sockets and CORBA in
+ terms of complexity.
+ .
+ This package contains the configuration files defining the behaviour of
+ the D-Bus system bus, used for system services such as networking and
+ storage management services. It is also responsible for creating the
+ 'messagebus' system user account used to run the system bus.
+ These are used by the reference implementation in the dbus package,
+ and by the reimplementation in the dbus-broker package.
+ .
+ To provide a complete D-Bus system bus, install one of the packages
+ that implement the dbus-system-bus virtual package, such as dbus.
+ The recommended implementation is indicated by the default-dbus-system-bus
+ virtual package.
+
+Package: ethtool
+Version: 1:6.14.2-1
+Architecture: arm64
+Maintainer: Debian Kernel Team <debian-kernel@lists.debian.org>
+Installed-Size: 795
+Depends: libc6 (>= 2.34), libmnl0 (>= 1.0.3-4~)
+Filename: ./ethtool_1%3a6.14.2-1_arm64.deb
+Size: 210872
+MD5sum: 00d3ef3eee13d0ceb0de4e96fd40741b
+SHA1: ab1698f482887971f0180b01b297f3ad322f94f4
+SHA256: e7edbfc8ac5f00d6d33b1252ad4d0091a2051cc4e9b1ae07440eaa55c07a86af
+Section: net
+Priority: optional
+Homepage: https://www.kernel.org/pub/software/network/ethtool/
+Description: display or change Ethernet device settings
+ ethtool can be used to query and change settings such as speed, auto-
+ negotiation and checksum offload on many network devices, especially
+ Ethernet devices.
+
+Package: git
+Version: 1:2.47.3-0+deb13u1
+Architecture: arm64
+Maintainer: Jonathan Nieder <jrnieder@gmail.com>
+Installed-Size: 49556
+Depends: libc6 (>= 2.38), libcurl3t64-gnutls (>= 7.56.1), libexpat1 (>= 2.0.1), libpcre2-8-0 (>= 10.34), zlib1g (>= 1:1.2.2), perl, liberror-perl, git-man (>> 1:2.47.3), git-man (<< 1:2.47.3-.)
+Recommends: ca-certificates, patch, less, ssh-client
+Suggests: gettext-base, git-doc, git-email, git-gui, gitk, gitweb, git-cvs, git-mediawiki, git-svn
+Breaks: bash-completion (<< 1:1.90-1), cogito (<= 0.18.2+), dgit (<< 5.1~), git-buildpackage (<< 0.6.5), git-el (<< 1:2.32.0~rc2-1~), gitosis (<< 0.2+20090917-7), gitpkg (<< 0.15), guilt (<< 0.33), openssh-client (<< 1:6.8), stgit (<< 0.15), stgit-contrib (<< 0.15)
+Provides: git-completion, git-core
+Filename: ./git_1%3a2.47.3-0+deb13u1_arm64.deb
+Size: 8665568
+MD5sum: 32448034e5535d3571213e4248b798ed
+SHA1: dac3541a184cbadf9424aba0709c77058bc86b02
+SHA256: 8c6b1e96b226211260d7814472215a8a1ed38ee37400c421d454391c1807cb5a
+Section: vcs
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://git-scm.com/
+Description: fast, scalable, distributed revision control system
+ Git is popular version control system designed to handle very large
+ projects with speed and efficiency; it is used for many high profile
+ open source projects, most notably the Linux kernel.
+ .
+ Git falls in the category of distributed source code management tools.
+ Every Git working directory is a full-fledged repository with full
+ revision tracking capabilities, not dependent on network access or a
+ central server.
+ .
+ This package provides the git main components with minimal dependencies.
+ Additional functionality, e.g. a graphical user interface and revision
+ tree visualizer, tools for interoperating with other VCS's, or a web
+ interface, is provided as separate git* packages.
+
+Package: git-man
+Source: git
+Version: 1:2.47.3-0+deb13u1
+Architecture: all
+Maintainer: Jonathan Nieder <jrnieder@gmail.com>
+Installed-Size: 2251
+Filename: ./git-man_1%3a2.47.3-0+deb13u1_all.deb
+Size: 2204692
+MD5sum: f41414429e2df83fd81b105642abe7ba
+SHA1: f3d9cde672d8833f93805a3174539e9902fc6834
+SHA256: b58306b60e1dff920e1e18bc7e1e499f2ef75184190ab3d98657b165969bf7c9
+Section: doc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://git-scm.com/
+Description: fast, scalable, distributed revision control system (manual pages)
+ Git is popular version control system designed to handle very large
+ projects with speed and efficiency; it is used for many high profile
+ open source projects, most notably the Linux kernel.
+ .
+ Git falls in the category of distributed source code management tools.
+ Every Git working directory is a full-fledged repository with full
+ revision tracking capabilities, not dependent on network access or a
+ central server.
+ .
+ This package provides reference documentation for use by the 'man'
+ utility and the 'git help' command.
+
+Package: gpiod
+Source: libgpiod
+Version: 2.2.1-2+deb13u1
+Architecture: arm64
+Maintainer: Gavin Lai (賴建宇) <gavin09@gmail.com>
+Installed-Size: 459
+Depends: libc6 (>= 2.38), libgpiod3 (>= 2.1)
+Filename: ./gpiod_2.2.1-2+deb13u1_arm64.deb
+Size: 45224
+MD5sum: 66ff649476b7e94e5c3e4532e5841929
+SHA1: 4b98594f047a681bcb6f6f14f082e5d31689cd8f
+SHA256: 2d5ad684060696d601559e55792308f2528a18bbe6e9e86759df3f092c482e4e
+Section: misc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git
+Description: Tools for interacting with Linux GPIO character device - binary
+ libgpiod encapsulates the ioctl calls and data structures
+ behind a straightforward API. This new character device
+ interface guarantees all allocated resources are freed after
+ closing the device file descriptor and adds several new
+ features that are not present in the obsolete sysfs interface
+ (like event polling, setting/reading multiple values at once or
+ open-source and open-drain GPIOs).
+ .
+ This package contains the gpiod binary tools.
+
+Package: iproute2
+Version: 6.15.0-1
+Architecture: arm64
+Maintainer: Debian Kernel Team <debian-kernel@lists.debian.org>
+Installed-Size: 4208
+Depends: debconf (>= 0.5) | debconf-2.0, libbpf1 (>= 1:0.6.0), libc6 (>= 2.38), libcap2 (>= 1:2.10), libdb5.3t64, libelf1t64 (>= 0.131), libmnl0 (>= 1.0.3-4~), libselinux1 (>= 3.1~), libtirpc3t64 (>= 1.0.2), libxtables12 (>= 1.6.0+snapshot20161117), libcap2-bin
+Suggests: python3:any
+Conflicts: arpd
+Breaks: iproute2-doc
+Replaces: iproute2-doc
+Provides: arpd
+Filename: ./iproute2_6.15.0-1_arm64.deb
+Size: 1049804
+MD5sum: bebc7292a873ded6c0838cd9e8d27cac
+SHA1: 4d5a28869b76d8b049658bbd2862b97b9e06988e
+SHA256: 6750637e683afeef92690c7a136bace6c277066d644aa0da0adc08e2d6785af6
+Section: net
+Priority: important
+Multi-Arch: foreign
+Homepage: https://wiki.linuxfoundation.org/networking/iproute2
+Description: networking and traffic control tools
+ The iproute2 suite is a collection of utilities for networking and
+ traffic control.
+ .
+ These tools communicate with the Linux kernel via the (rt)netlink
+ interface, providing advanced features not available through the
+ legacy net-tools commands 'ifconfig' and 'route'.
+
+Package: jq
+Version: 1.7.1-6+deb13u4
+Architecture: arm64
+Maintainer: ChangZhuo Chen (陳昌倬) <czchen@debian.org>
+Installed-Size: 161
+Depends: libc6 (>= 2.38), libjq1 (= 1.7.1-6+deb13u4)
+Filename: ./jq_1.7.1-6+deb13u4_arm64.deb
+Size: 78424
+MD5sum: e82c2c618351f052b6925a28d36eddb8
+SHA1: 7598ffa8ef7f5d9ceb016af92d7178be9d8b99aa
+SHA256: 5d77ae282441d3ef0560141d55b4ac562d2cba7a873eb9ad7572ccfe69471ebf
+Section: utils
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://jqlang.github.io/jq
+Description: lightweight and flexible command-line JSON processor
+ jq is like sed for JSON data – you can use it to slice
+ and filter and map and transform structured data with
+ the same ease that sed, awk, grep and friends let you
+ play with text.
+ .
+ It is written in portable C, and it has minimal runtime
+ dependencies.
+ .
+ jq can mangle the data format that you have into the
+ one that you want with very little effort, and the
+ program to do so is often shorter and simpler than
+ you’d expect.
+
+Package: libapparmor1
+Source: apparmor
+Version: 4.1.0-1
+Architecture: arm64
+Maintainer: Debian AppArmor Team <pkg-apparmor-team@lists.alioth.debian.org>
+Installed-Size: 163
+Depends: libc6 (>= 2.38)
+Breaks: libapparmor-perl (<< 3.0.3-3)
+Replaces: libapparmor-perl (<< 3.0.3-3)
+Filename: ./libapparmor1_4.1.0-1_arm64.deb
+Size: 42936
+MD5sum: 143363ee2ffe7ce78c2183a286f7ea50
+SHA1: 9f1cb183118887449d34766f510ccf9548c3b2bf
+SHA256: 6e5ec85de21bd5f489327e6d2c85c2825e82ff6f4581dc936704d022a1f164af
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://apparmor.net/
+Description: changehat AppArmor library
+ libapparmor1 provides a shared library one can compile programs
+ against in order to use various AppArmor functionality,
+ such as transitioning to a different AppArmor profile or hat.
+
+Package: libatomic1
+Source: gcc-14
+Version: 14.2.0-19
+Architecture: arm64
+Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+Installed-Size: 81
+Depends: gcc-14-base (= 14.2.0-19), libc6 (>= 2.17)
+Filename: ./libatomic1_14.2.0-19_arm64.deb
+Size: 10128
+MD5sum: 2b84ca975bf55fb934d5e6c0c3d803f8
+SHA1: 1c253948664b91d1351b0fe793a8528d75369561
+SHA256: 7ccff90234484bf21ae5ecb79d25b6a84b2f4038f65dd139085b2e3a937cd8dc
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://gcc.gnu.org/
+Description: support library providing __atomic built-in functions
+ library providing __atomic built-in functions. When an atomic call cannot
+ be turned into lock-free instructions, GCC will make calls into this library.
+
+Package: libbluetooth3
+Source: bluez
+Version: 5.82-1.1+rpt2
+Architecture: arm64
+Maintainer: Debian Bluetooth Maintainers <team+pkg-bluetooth@tracker.debian.org>
+Installed-Size: 337
+Depends: libc6 (>= 2.38)
+Filename: ./libbluetooth3_5.82-1.1+rpt2_arm64.deb
+Size: 122750
+MD5sum: 56a600aa9080bcbc1f3e98fbd2d244c9
+SHA1: 366e084b7a4aea2bc801a29d65cb606f78667d8b
+SHA256: 0b59cef42710b79b08c5d7c99c42cd21674e9732422e1e23a68c1d4ac029e2b6
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://www.bluez.org
+Description: Library to use the BlueZ Linux Bluetooth stack
+ BlueZ is the official Linux Bluetooth protocol stack. It is an Open Source
+ project distributed under GNU General Public License (GPL).
+
+Package: libbpf1
+Source: libbpf (1.5.0-3)
+Version: 1:1.5.0-3
+Architecture: arm64
+Maintainer: Sudip Mukherjee <sudipm.mukherjee@gmail.com>
+Installed-Size: 488
+Depends: libc6 (>= 2.38), libelf1t64 (>= 0.144), zlib1g (>= 1:1.2.3.3)
+Filename: ./libbpf1_1%3a1.5.0-3_arm64.deb
+Size: 158596
+MD5sum: 2830324cd94d82b638bc45229c6c0bd7
+SHA1: ba658524cb09b86420860a52b5f42a3c54a145f5
+SHA256: 1ca7f600fb8e723a41d6b8220370a6e441f91a1ac513cd59cfeaf4eb2f5136ec
+Section: libs
+Priority: optional
+Multi-Arch: same
+Description: eBPF helper library (shared library)
+ libbpf is a library for loading eBPF programs and reading and
+ manipulating eBPF objects from user-space.
+ .
+ This package contains the shared library.
+
+Package: libbrotli1
+Source: brotli
+Version: 1.1.0-2+deb13u1
+Architecture: arm64
+Maintainer: Tomasz Buchert <tomasz@debian.org>
+Installed-Size: 929
+Depends: libc6 (>= 2.29)
+Filename: ./libbrotli1_1.1.0-2+deb13u1_arm64.deb
+Size: 293896
+MD5sum: 28eb4350b600cf91ccbbb7dafc4bd72c
+SHA1: 67c1797ab7da58ed6a2cd694ba8c250a53fd382a
+SHA256: a8caceeddd3a407888234ef488e0a773299e05fac703c8695166a0a9bc86587f
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/google/brotli
+Description: library implementing brotli encoder and decoder (shared libraries)
+ Brotli is a generic-purpose lossless compression algorithm
+ that compresses data using a combination of a modern variant
+ of the LZ77 algorithm, Huffman coding and 2nd order context modeling,
+ with a compression ratio comparable to the best currently available
+ general-purpose compression methods. It is similar in speed with
+ deflate but offers more dense compression.
+ .
+ This package installs shared libraries.
+
+Package: libcap2-bin
+Source: libcap2 (1:2.75-10+deb13u1)
+Version: 1:2.75-10+deb13u1+b3
+Architecture: arm64
+Maintainer: Christian Kastner <ckk@debian.org>
+Installed-Size: 303
+Depends: libc6 (>= 2.38), libcap2 (>= 1:2.63)
+Recommends: libpam-cap
+Breaks: libcap-bin
+Replaces: libcap-bin
+Filename: ./libcap2-bin_1%3a2.75-10+deb13u1+b3_arm64.deb
+Size: 35552
+MD5sum: dfd26f8251145c769e640d85d3997091
+SHA1: 9b851a3856a3919e23b517660e8ba9c520dfd1cc
+SHA256: 13f824b9d3dd08aabfd3374c04b80da79f6be2cc94329d4fca3c098799662bcd
+Section: utils
+Priority: important
+Multi-Arch: foreign
+Homepage: https://sites.google.com/site/fullycapable/
+Description: POSIX 1003.1e capabilities (utilities)
+ Libcap implements the user-space interfaces to the POSIX 1003.1e capabilities
+ available in Linux kernels. These capabilities are a partitioning of the all
+ powerful root privilege into a set of distinct privileges.
+ .
+ This package contains additional utilities.
+
+Package: libcbor0.10
+Source: libcbor
+Version: 0.10.2-2
+Architecture: arm64
+Maintainer: Vincent Bernat <bernat@debian.org>
+Installed-Size: 98
+Depends: libc6 (>= 2.17)
+Filename: ./libcbor0.10_0.10.2-2_arm64.deb
+Size: 27372
+MD5sum: 6c1f586c305bd298cb80d37177570a3e
+SHA1: b6fc2eed791c948b334e765a9fcad32e7a116c62
+SHA256: 5e129095192ff766884e5ed13260644e510d20ed6b4facc47809bf2cb630117d
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/PJK/libcbor
+Description: library for parsing and generating CBOR (RFC 7049)
+ CBOR is a general-purpose schema-less binary data format, defined in
+ RFC 7049. This package provides a C library for parsing and generating
+ CBOR. The main features are:
+ .
+  - Complete RFC conformance
+  - Robust C99 implementation
+  - Layered architecture offers both control and convenience
+  - Flexible memory management
+  - No shared global state - threading friendly
+  - Proper handling of UTF-8
+  - Full support for streams & incremental processing
+  - Extensive documentation and test suite
+  - No runtime dependencies, small footprint
+ .
+ This package contains the runtime library.
+
+Package: libcom-err2
+Source: e2fsprogs (1.47.2-3)
+Version: 1.47.2-3+b12
+Architecture: arm64
+Maintainer: Theodore Y. Ts'o <tytso@mit.edu>
+Installed-Size: 112
+Depends: libc6 (>= 2.38)
+Breaks: libcom-err2t64 (<< 1.47.0-2.4~exp1~), libcomerr2 (<< 1.43.9-1~)
+Replaces: libcom-err2t64, libcomerr2 (<< 1.43.9-1~)
+Provides: libcom-err2t64 (= 1.47.2-3+b12), libcomerr2 (= 1.47.2-3+b12)
+Filename: ./libcom-err2_1.47.2-3+b12_arm64.deb
+Size: 24932
+MD5sum: 9ee9202e225020b3dda755eb3c01bd05
+SHA1: 2e84eee074d761fce690376c1cf7e052fca6c3e6
+SHA256: 1acba7e14a17a3f4b8008454e1a75840a5cdff4259d3c1d369092d82089ea0d8
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://e2fsprogs.sourceforge.net
+Description: common error description library
+ libcomerr is an attempt to present a common error-handling mechanism to
+ manipulate the most common form of error code in a fashion that does not
+ have the problems identified with mechanisms commonly in use.
+
+Package: libcurl3t64-gnutls
+Source: curl
+Version: 8.14.1-2+deb13u7
+Architecture: arm64
+Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+Installed-Size: 1022
+Depends: libbrotli1 (>= 0.6.0), libc6 (>= 2.38), libgnutls30t64 (>= 3.8.6), libgssapi-krb5-2 (>= 1.17), libidn2-0 (>= 2.0.0), libldap2 (>= 2.6.2), libnettle8t64, libnghttp2-14 (>= 1.50.0), libnghttp3-9 (>= 0.15.0), libngtcp2-16 (>= 1.1.0), libngtcp2-crypto-gnutls8 (>= 1.1.0), libpsl5t64 (>= 0.16.0), librtmp1 (>= 2.3), libssh2-1t64 (>= 1.11.1), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.3.4)
+Recommends: ca-certificates
+Breaks: libcurl3-gnutls (<< 8.14.1-2+deb13u7)
+Replaces: libcurl3-gnutls
+Provides: libcurl3-gnutls (= 8.14.1-2+deb13u7)
+Filename: ./libcurl3t64-gnutls_8.14.1-2+deb13u7_arm64.deb
+Size: 354256
+MD5sum: cef3a3ce05258a2b4d8d20c9dc3b71ed
+SHA1: 0a20cffe5fe11a19c0fcf91e8d728902261e98c5
+SHA256: 313b1cc327ea0233b15e601f267c13a4922839fed8758eb0283553d335e4a0aa
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://curl.se/
+Description: easy-to-use client-side URL transfer library (GnuTLS flavour)
+ libcurl is an easy-to-use client-side URL transfer library, supporting DICT,
+ FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3, POP3S,
+ RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+ .
+ libcurl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP
+ form based upload, proxies, cookies, user+password authentication (Basic,
+ Digest, NTLM, Negotiate, Kerberos), file transfer resume, http proxy tunneling
+ and more!
+ .
+ libcurl is free, thread-safe, IPv6 compatible, feature rich, well supported,
+ fast, thoroughly documented and is already used by many known, big and
+ successful companies and numerous applications.
+ .
+ SSL support is provided by GnuTLS.
+
+Package: libcurl4t64
+Source: curl
+Version: 8.14.1-2+deb13u7
+Architecture: arm64
+Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+Installed-Size: 1017
+Depends: libbrotli1 (>= 0.6.0), libc6 (>= 2.38), libgssapi-krb5-2 (>= 1.17), libidn2-0 (>= 2.0.0), libldap2 (>= 2.6.2), libnghttp2-14 (>= 1.50.0), libnghttp3-9 (>= 0.15.0), libpsl5t64 (>= 0.16.0), librtmp1 (>= 2.3), libssh2-1t64 (>= 1.11.1), libssl3t64 (>= 3.3.0), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.3.4)
+Recommends: ca-certificates
+Conflicts: libcurl3
+Breaks: libcurl4 (<< 8.14.1-2+deb13u7)
+Replaces: libcurl3, libcurl4
+Provides: libcurl4 (= 8.14.1-2+deb13u7)
+Filename: ./libcurl4t64_8.14.1-2+deb13u7_arm64.deb
+Size: 361184
+MD5sum: 03b6d72f8933447014e9116bbfa5e7b7
+SHA1: 9f2369f563565bb853e9eaa45e618e78e7d8639e
+SHA256: 264718feb6d2466fff82da4dd783a1f221ae73031fbda7a9e398cc5861fd2303
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://curl.se/
+Description: easy-to-use client-side URL transfer library (OpenSSL flavour)
+ libcurl is an easy-to-use client-side URL transfer library, supporting DICT,
+ FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3, POP3S,
+ RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+ .
+ libcurl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP
+ form based upload, proxies, cookies, user+password authentication (Basic,
+ Digest, NTLM, Negotiate, Kerberos), file transfer resume, http proxy tunneling
+ and more!
+ .
+ libcurl is free, thread-safe, IPv6 compatible, feature rich, well supported,
+ fast, thoroughly documented and is already used by many known, big and
+ successful companies and numerous applications.
+ .
+ SSL support is provided by OpenSSL.
+
+Package: libdbus-1-3
+Source: dbus
+Version: 1.16.6-0+deb13u1
+Architecture: arm64
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
+Installed-Size: 492
+Depends: libc6 (>= 2.38), libsystemd0
+Recommends: dbus
+Filename: ./libdbus-1-3_1.16.6-0+deb13u1_arm64.deb
+Size: 172340
+MD5sum: 026d467e299ddd7e68589fc87265a64e
+SHA1: e0b3ef66d2cbbff49ba916e82263870c247e9598
+SHA256: 7d13d05db22254e52543a80774e1218ac0acb1a8cb95a492090467d60263c489
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://dbus.freedesktop.org/
+Description: simple interprocess messaging system (library)
+ D-Bus is a message bus, used for sending messages between applications.
+ Conceptually, it fits somewhere in between raw sockets and CORBA in
+ terms of complexity.
+ .
+ D-Bus supports broadcast messages, asynchronous messages (thus
+ decreasing latency), authentication, and more. It is designed to be
+ low-overhead; messages are sent using a binary protocol, not using
+ XML. D-Bus also supports a method call mapping for its messages, but
+ it is not required; this makes using the system quite simple.
+ .
+ It comes with several bindings, including GLib, Python, Qt and Java.
+ .
+ The message bus daemon can be found in the dbus-daemon package.
+
+Package: libduktape207
+Source: duktape (2.7.0-2)
+Version: 2.7.0-2+b2
+Architecture: arm64
+Maintainer: Debian IoT Maintainers <debian-iot-maintainers@lists.alioth.debian.org>
+Installed-Size: 347
+Depends: libc6 (>= 2.38)
+Filename: ./libduktape207_2.7.0-2+b2_arm64.deb
+Size: 126528
+MD5sum: 0e19f941a8b31b5e67e9998c31a4ad80
+SHA1: 046dcb8fad954c2cfac080640136d1e11935167f
+SHA256: 9dcf4d316a8ece7277d21bbdd26b75a5d7d829faf3c7cfd861e30ba89d385516
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://duktape.org
+Description: embeddable Javascript engine, library
+ Duktape is an embeddable Javascript engine, with a focus on portability
+ and compact footprint.
+ .
+ Duktape is easy to integrate into a C/C++ project: add duktape.c, duktape.h,
+ and duk_config.h to your build, and use the Duktape API to call Ecmascript
+ functions from C code and vice versa.
+ .
+ This package contains the shared library.
+
+Package: libedit2
+Source: libedit
+Version: 3.1-20250104-1
+Architecture: arm64
+Maintainer: LLVM Packaging Team <pkg-llvm-team@lists.alioth.debian.org>
+Installed-Size: 306
+Depends: libbsd0 (>= 0.1.3), libc6 (>= 2.38), libtinfo6 (>= 6)
+Replaces: libedit-dev (<< 3.1-20180525-2~)
+Filename: ./libedit2_3.1-20250104-1_arm64.deb
+Size: 89296
+MD5sum: 2ed86497112d630d9973a4041d1e7af9
+SHA1: 15b1682c4cc74efa277bd7f8793a26f17ed48f24
+SHA256: 496c31df89fac9cb7e98102fcc21daf887376dcd9914f6322c86dd5bd4360ff1
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.thrysoee.dk/editline/
+Description: BSD editline and history libraries
+ Command line editor library provides generic line editing,
+ history, and tokenization functions.
+ .
+ It slightly resembles GNU readline.
+
+Package: libelf1t64
+Source: elfutils
+Version: 0.192-4
+Architecture: arm64
+Maintainer: Debian Elfutils Maintainers <debian-gcc@lists.debian.org>
+Installed-Size: 1244
+Depends: libc6 (>= 2.38), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)
+Breaks: libelf1 (<< 0.192-4)
+Replaces: libelf1
+Provides: libelf1 (= 0.192-4)
+Filename: ./libelf1t64_0.192-4_arm64.deb
+Size: 189080
+MD5sum: a615a526a971d5ff78073b6bc4f5466a
+SHA1: 6a922586b1be17b60dfc6190e91446ffd46a82c7
+SHA256: 815b4265c7d6c89c5bbad456bdeed7af893da6912c9d16cf4c581001927c0e37
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://sourceware.org/elfutils/
+Description: library to read and write ELF files
+ The libelf1t64 package provides a shared library which allows reading and
+ writing ELF files on a high level.  Third party programs depend on
+ this package to read internals of ELF files.  The programs of the
+ elfutils package use it also to generate new ELF files.
+ .
+ This library is part of elfutils.
+
+Package: liberror-perl
+Version: 0.17030-1
+Architecture: all
+Maintainer: Debian Perl Group <pkg-perl-maintainers@lists.alioth.debian.org>
+Installed-Size: 71
+Depends: perl:any
+Filename: ./liberror-perl_0.17030-1_all.deb
+Size: 26872
+MD5sum: e599394d36d69ce1ec7717eb9d32a1a3
+SHA1: 9f646aad98eb57c1cc329dec6813b96e53287c2d
+SHA256: 06110a972bdc52f6c6d6615dddbe97f836c61d0e36c685ef4107c2eaa81f871f
+Section: perl
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://metacpan.org/release/Error
+Description: Perl module for error/exception handling in an OO-ish way
+ The Error module provides two interfaces.  Firstly "Error" provides a
+ procedural interface to exception handling. Secondly "Error" is a base class
+ for errors/exceptions that can either be thrown, for subsequent catch, or can
+ simply be recorded.
+ .
+ Errors in the class "Error" should not be thrown directly, but the user
+ should throw errors from a sub-class of "Error".
+ .
+ Warning: Using the "Error" module is no longer recommended due to the
+ black-magical nature of its syntactic sugar, which often tends to break. Its
+ maintainers have stopped actively writing code that uses it, and discourage
+ people from doing so.
+ .
+ Recommended alternatives are Exception::Class (libexception-class-perl),
+ Error::Exception (not packaged), TryCatch (libtrycatch-perl), and Try::Tiny
+ (libtry-tiny-perl).
+
+Package: libexpat1
+Source: expat
+Version: 2.9.0-1~deb13u1
+Architecture: arm64
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 451
+Pre-Depends: libc6 (>= 2.36)
+Filename: ./libexpat1_2.9.0-1~deb13u1_arm64.deb
+Size: 113920
+MD5sum: 21768dadca238d144d2f8705be660586
+SHA1: e33be55b621c77c4de2ac114651600499d513fb4
+SHA256: d9e1c50fcdad079fe16d77f1578adcc763be1bf7f2da7fa8adca7010b0c84c83
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://libexpat.github.io/
+Description: XML parsing C library - runtime library
+ This package contains the runtime, shared library of expat, the C
+ library for parsing XML. Expat is a stream-oriented parser in
+ which an application registers handlers for things the parser
+ might find in the XML document (like start tags).
+
+Package: libffi8
+Source: libffi
+Version: 3.4.8-2
+Architecture: arm64
+Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+Installed-Size: 92
+Depends: libc6 (>= 2.34)
+Breaks: libffi8ubuntu1 (<< 3.4.2-1)
+Replaces: libffi8ubuntu1 (<< 3.4.2-1)
+Provides: libffi8ubuntu1 (= 3.4.8-2)
+Filename: ./libffi8_3.4.8-2_arm64.deb
+Size: 21260
+MD5sum: 0fac770fbf58db8b83f301e6aa4c1bd6
+SHA1: 4c9a0dae1e87367e6794583e71d9bac024e71ac7
+SHA256: d84a783b818f2386627604e64b793eb4ac5bb9ea1ba321a194a1c9c82fe09a01
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://sourceware.org/libffi/
+Description: Foreign Function Interface library runtime
+ A foreign function interface is the popular name for the interface that
+ allows code written in one language to call code written in another
+ language.
+
+Package: libfido2-1
+Source: libfido2 (1.15.0-1)
+Version: 1.15.0-1+b1
+Architecture: arm64
+Maintainer: Debian Authentication Maintainers <pkg-auth-maintainers@lists.alioth.debian.org>
+Installed-Size: 287
+Depends: libc6 (>= 2.38), libcbor0.10 (>= 0.10.2), libssl3t64 (>= 3.0.0), libudev1 (>= 183), zlib1g (>= 1:1.1.4)
+Filename: ./libfido2-1_1.15.0-1+b1_arm64.deb
+Size: 74348
+MD5sum: 558adb2fdf7da7c7d5d1d9221e2e2a94
+SHA1: 4a4636c1cc85f2426b588fb9a0ac77c7daac9b33
+SHA256: 510f81957f2905c57d3d8681c3ed9bf68a17bfb254d721a578c88edd8158477c
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://developers.yubico.com/libfido2/
+Description: library for generating and verifying FIDO 2.0 objects
+ A library for communicating with a FIDO device over USB or NFC, and for
+ verifying attestation and assertion signatures. FIDO U2F (CTAP 1) and FIDO
+ 2.0 (CTAP 2) are supported.
+ .
+ This package contains the library.
+
+Package: libgdbm-compat4t64
+Source: gdbm
+Version: 1.24-2
+Architecture: arm64
+Maintainer: Nicolas Mora <babelouest@debian.org>
+Installed-Size: 127
+Depends: libc6 (>= 2.33), libgdbm6t64 (>= 1.16)
+Breaks: libgdbm-compat4 (<< 1.24-2)
+Replaces: libgdbm-compat4
+Provides: libgdbm-compat4 (= 1.24-2)
+Filename: ./libgdbm-compat4t64_1.24-2_arm64.deb
+Size: 50320
+MD5sum: fe7bfb01f23565b679a60eb42bedbe40
+SHA1: 39c76c3aa584fb3475cef7b78c982a0617cc53a8
+SHA256: 266b9a9e8d1ecc4393ebd29bec7e7c0fe1505b1d8755033af9e15df161316627
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://gnu.org/software/gdbm
+Description: GNU dbm database routines (legacy support runtime version)
+ GNU dbm ('gdbm') is a library of database functions that use extendible
+ hashing and works similarly to the standard UNIX 'dbm' functions.
+ .
+ The basic use of 'gdbm' is to store key/data pairs in a data file, thus
+ providing a persistent version of the 'dictionary' Abstract Data Type
+ ('hash' to perl programmers).
+ This package includes library files, required to run old programs,
+ that use legacy 'dbm' interface. For new programs, please use modern
+ interface, provided by libgdbm6t64 and libgdbm-dev.
+
+Package: libgdbm6t64
+Source: gdbm
+Version: 1.24-2
+Architecture: arm64
+Maintainer: Nicolas Mora <babelouest@debian.org>
+Installed-Size: 194
+Depends: libc6 (>= 2.34)
+Suggests: gdbm-l10n (= 1.24-2)
+Breaks: libgdbm6 (<< 1.24-2)
+Replaces: libgdbm6
+Provides: libgdbm6 (= 1.24-2)
+Filename: ./libgdbm6t64_1.24-2_arm64.deb
+Size: 74028
+MD5sum: e56de47bb1f185f41a1894cb53085aae
+SHA1: 1d369e7e2a3081183ce152aff0a703ab06f2b3cd
+SHA256: 329efe726e24a413b9933e298ce24d255973ec111eea0ca721157968fd24156a
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://gnu.org/software/gdbm
+Description: GNU dbm database routines (runtime version)
+ GNU dbm ('gdbm') is a library of database functions that use extendible
+ hashing and works similarly to the standard UNIX 'dbm' functions.
+ .
+ The basic use of 'gdbm' is to store key/data pairs in a data file, thus
+ providing a persistent version of the 'dictionary' Abstract Data Type
+ ('hash' to perl programmers).
+
+Package: libglib2.0-0t64
+Source: glib2.0
+Version: 2.84.4-3~deb13u5
+Architecture: arm64
+Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Installed-Size: 4987
+Depends: libatomic1 (>= 4.8), libc6 (>= 2.38), libffi8 (>= 3.4), libmount1 (>= 2.40~rc2), libpcre2-8-0 (>= 10.22), libselinux1 (>= 3.1~), zlib1g (>= 1:1.2.2)
+Recommends: libglib2.0-data, shared-mime-info, xdg-user-dirs
+Suggests: low-memory-monitor
+Breaks: glib-networking-tests (<< 2.70.0~), gnome-keyring (<< 40.0-3~), gnome-shell (<< 44.9-2~), libedataserver-1.2-26 (<< 3.44.3-2~), libgladeui-2-6 (<< 3.22.2), libglib2.0-0 (<< 2.80.0-7~), libsoup2.4-tests (<< 2.72.0-3~)
+Replaces: libglib2.0-0 (<< 2.80.0-7~)
+Provides: libgio-2.0-0 (= 2.84.4-3~deb13u5), libglib-2.0-0 (= 2.84.4-3~deb13u5), libglib2.0-0 (= 2.84.4-3~deb13u5), libgmodule-2.0-0 (= 2.84.4-3~deb13u5), libgobject-2.0-0 (= 2.84.4-3~deb13u5), libgthread-2.0-0 (= 2.84.4-3~deb13u5)
+Filename: ./libglib2.0-0t64_2.84.4-3~deb13u5_arm64.deb
+Size: 1428508
+MD5sum: 40b19b65eb0ae5cba1a3048aa2fef3fd
+SHA1: f03f8c72728bd9bb77e96e90d7171e695ea079f1
+SHA256: d446f0ea85fb9dc411219ce861e59e5eabe1981c796918771a7d2aa97cc72481
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://gitlab.gnome.org/GNOME/glib
+Description: GLib library of C routines
+ GLib is a library containing many useful C routines for things such
+ as trees, hashes, lists, and strings.  It is a useful general-purpose
+ C library used by projects such as GTK+, GIMP, and GNOME.
+ .
+ This package contains the shared libraries.
+
+Package: libgnutls30t64
+Source: gnutls28
+Version: 3.8.9-3+deb13u4
+Architecture: arm64
+Maintainer: Debian GnuTLS Maintainers <pkg-gnutls-maint@lists.alioth.debian.org>
+Installed-Size: 3623
+Depends: libc6 (>= 2.38), libgmp10 (>= 2:6.3.0+dfsg), libhogweed6t64 (>= 3.10), libidn2-0 (>= 2.0.0), libnettle8t64 (>= 3.10), libp11-kit0 (>= 0.25.1), libtasn1-6 (>= 4.14), libunistring5 (>= 1.1)
+Suggests: gnutls-bin
+Breaks: libgnutls30 (<< 3.8.9-3+deb13u4)
+Replaces: libgnutls30
+Provides: libgnutls30 (= 3.8.9-3+deb13u4)
+Filename: ./libgnutls30t64_3.8.9-3+deb13u4_arm64.deb
+Size: 1378804
+MD5sum: 8ba3742c66fdabbd9344082735b31bab
+SHA1: cd179066d4266a1c6c26038dcc8c1133186a9a07
+SHA256: 337ef41ab360015d051d6a07f85f8aa6706b35712e3dea23157eba9c902196e2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.gnutls.org/
+Description: GNU TLS library - main runtime library
+ GnuTLS is a portable library which implements the Transport Layer
+ Security (TLS 1.0, 1.1, 1.2, 1.3) and Datagram
+ Transport Layer Security (DTLS 1.0, 1.2) protocols.
+ .
+ GnuTLS features support for:
+  - certificate path validation, as well as DANE and trust on first use.
+  - the Online Certificate Status Protocol (OCSP).
+  - public key methods, including RSA and Elliptic curves, as well as password
+    and key authentication methods such as SRP and PSK protocols.
+  - all the strong encryption algorithms, including AES and Camellia.
+  - CPU-assisted cryptography with VIA padlock and AES-NI instruction sets.
+  - HSMs and cryptographic tokens, via PKCS #11.
+ .
+ This package contains the main runtime library.
+
+Package: libgpiod3
+Source: libgpiod
+Version: 2.2.1-2+deb13u1
+Architecture: arm64
+Maintainer: Gavin Lai (賴建宇) <gavin09@gmail.com>
+Installed-Size: 329
+Depends: libc6 (>= 2.33), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 13.1)
+Filename: ./libgpiod3_2.2.1-2+deb13u1_arm64.deb
+Size: 62236
+MD5sum: 28dcee5221d85d251dcdc46a2a121697
+SHA1: f934288e55c6a88735f7c57493cde865b094264c
+SHA256: fd2323e12f32f6762dcb04fb10d643f190c0419fef1bcb1acb549c53b57920d7
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git
+Description: C library for interacting with Linux GPIO device - shared libraries
+ libgpiod encapsulates the ioctl calls and data structures
+ behind a straightforward API. This new character device
+ interface guarantees all allocated resources are freed after
+ closing the device file descriptor and adds several new
+ features that are not present in the obsolete sysfs interface
+ (like event polling, setting/reading multiple values at once or
+ open-source and open-drain GPIOs).
+ .
+ This package contains the required shared libraries.
+
+Package: libgssapi-krb5-2
+Source: krb5
+Version: 1.21.3-5+deb13u2
+Architecture: arm64
+Maintainer: Sam Hartman <hartmans@debian.org>
+Installed-Size: 487
+Depends: libkrb5-3 (= 1.21.3-5+deb13u2), libc6 (>= 2.38), libcom-err2 (>= 1.43.9), libk5crypto3 (>= 1.20), libkrb5support0 (= 1.21.3-5+deb13u2)
+Suggests: krb5-doc, krb5-user
+Filename: ./libgssapi-krb5-2_1.21.3-5+deb13u2_arm64.deb
+Size: 127872
+MD5sum: ae46cec74e8195f4df8b519f3ec4fef4
+SHA1: 8a0e3be94ba0d3290d0f6111fa5df5539e0ebfe7
+SHA256: 10eed2ae453ec56135bf23fbf8b2b19cc6536017a3fe7702814c2bc6e185bf8c
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://web.mit.edu/kerberos/
+Description: MIT Kerberos runtime libraries - krb5 GSS-API Mechanism
+ Kerberos is a system for authenticating users and services on a network.
+ Kerberos is a trusted third-party service.  That means that there is a
+ third party (the Kerberos server) that is trusted by all the entities on
+ the network (users and services, usually called "principals").
+ .
+ This is the MIT reference implementation of Kerberos V5.
+ .
+ This package contains the runtime library for the MIT Kerberos
+ implementation of GSS-API used by applications and Kerberos clients.
+
+Package: libgudev-1.0-0
+Source: libgudev
+Version: 238-6
+Architecture: arm64
+Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Installed-Size: 84
+Depends: libc6 (>= 2.33), libglib2.0-0t64 (>= 2.80.0), libudev1 (>= 251)
+Filename: ./libgudev-1.0-0_238-6_arm64.deb
+Size: 13720
+MD5sum: d5337295e234d7a6a3396369c9a4bef6
+SHA1: b3e4a18d500d101b965f83f5dc7198e34e002e40
+SHA256: f0fec02f1bbc0803c9d044413609d3cd0fde24bfe6a5141a38aabfa86c292b21
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://wiki.gnome.org/Projects/libgudev
+Description: GObject-based wrapper library for libudev
+ This library makes it much simpler to use libudev from programs already using
+ GObject. It also makes it possible to easily use libudev from other
+ programming languages, such as Javascript, because of GObject introspection
+ support.
+
+Package: libidn2-0
+Source: libidn2
+Version: 2.3.8-2
+Architecture: arm64
+Maintainer: Debian Libidn team <help-libidn@gnu.org>
+Installed-Size: 442
+Depends: libc6 (>= 2.17), libunistring5 (>= 1.1)
+Filename: ./libidn2-0_2.3.8-2_arm64.deb
+Size: 107232
+MD5sum: 47086d7eaf7481bfca77080316019e66
+SHA1: 9ee3325aae6efd56bd85e55eb6d8968e8fcda1bc
+SHA256: d2e5cef812f15db1eeb35f0a193158ee102a9e94284036c0e293521f2761d2d7
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.gnu.org/software/libidn/#libidn2
+Description: Internationalized domain names (IDNA2008/TR46) library
+ Libidn2 implements the revised algorithm for internationalized domain
+ names called IDNA2008/TR46.
+ .
+ This package contains runtime libraries.
+
+Package: libjansson4
+Source: jansson (2.14-2)
+Version: 2.14-2+b3
+Architecture: arm64
+Maintainer: Alessandro Ghedini <ghedo@debian.org>
+Installed-Size: 108
+Depends: libc6 (>= 2.38)
+Filename: ./libjansson4_2.14-2+b3_arm64.deb
+Size: 39228
+MD5sum: eba75780228ac41e7d210f0e2636586b
+SHA1: e4a741bee41db8c2c47f74266f426cd7cd2b395f
+SHA256: 7938472b1ddfa8b0c8f58d5f44406ae7a77a342dbb502a02f6bf292b4f853ab0
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://www.digip.org/jansson/
+Description: C library for encoding, decoding and manipulating JSON data
+ Jansson is a C library for encoding, decoding and manipulating JSON data.
+ .
+ It features:
+  * Simple and intuitive API and data model
+  * Comprehensive documentation
+  * No dependencies on other libraries
+  * Full Unicode support (UTF-8)
+  * Extensive test suite
+
+Package: libjq1
+Source: jq
+Version: 1.7.1-6+deb13u4
+Architecture: arm64
+Maintainer: ChangZhuo Chen (陳昌倬) <czchen@debian.org>
+Installed-Size: 439
+Depends: libc6 (>= 2.39), libonig5 (>= 6.8.1)
+Filename: ./libjq1_1.7.1-6+deb13u4_arm64.deb
+Size: 151980
+MD5sum: 5a9964b294ac7e5cb4f2cfb02d075ff2
+SHA1: 6b095ba48098db6775bf8491803e3dd83e25ee65
+SHA256: 400a7367f8acf48d48776a877a8d08b237804546ab598affd0fe15e6e7ab84e5
+Section: utils
+Priority: optional
+Multi-Arch: same
+Homepage: https://jqlang.github.io/jq
+Description: lightweight and flexible command-line JSON processor - shared library
+ jq is like sed for JSON data – you can use it to slice
+ and filter and map and transform structured data with
+ the same ease that sed, awk, grep and friends let you
+ play with text.
+ .
+ It is written in portable C, and it has minimal runtime
+ dependencies.
+ .
+ jq can mangle the data format that you have into the
+ one that you want with very little effort, and the
+ program to do so is often shorter and simpler than
+ you’d expect.
+ .
+ This package contains the shared library.
+
+Package: libk5crypto3
+Source: krb5
+Version: 1.21.3-5+deb13u2
+Architecture: arm64
+Maintainer: Sam Hartman <hartmans@debian.org>
+Installed-Size: 278
+Depends: libc6 (>= 2.38), libkrb5support0 (= 1.21.3-5+deb13u2)
+Suggests: krb5-doc, krb5-user
+Breaks: libgssapi-krb5-2 (<= 1.18~), libkrb5-3 (<= 1.18~)
+Filename: ./libk5crypto3_1.21.3-5+deb13u2_arm64.deb
+Size: 82180
+MD5sum: 0105daed91cf45b27ad0ab06cd29c989
+SHA1: e4b7c6786c1285ac1262516b5a845ae6116de16f
+SHA256: 1982449c930a9b52de8f976cb53af9e8aafb4382e63d7f619659a1e408a2cc5c
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://web.mit.edu/kerberos/
+Description: MIT Kerberos runtime libraries - Crypto Library
+ Kerberos is a system for authenticating users and services on a network.
+ Kerberos is a trusted third-party service.  That means that there is a
+ third party (the Kerberos server) that is trusted by all the entities on
+ the network (users and services, usually called "principals").
+ .
+ This is the MIT reference implementation of Kerberos V5.
+ .
+ This package contains the runtime cryptography libraries used by
+ applications and Kerberos clients.
+
+Package: libkeyutils1
+Source: keyutils
+Version: 1.6.3-6
+Architecture: arm64
+Maintainer: Christian Kastner <ckk@debian.org>
+Installed-Size: 85
+Depends: libc6 (>= 2.17)
+Filename: ./libkeyutils1_1.6.3-6_arm64.deb
+Size: 9716
+MD5sum: 99c1055d83f9c4aeb81adf8007bcdf04
+SHA1: bcb2ef3b92a9a8dd5652b73efa8b1beeb5e07d0a
+SHA256: 5e680f317a6613161986417fb3ed63007c9228343f5ac2348551b103cc7fd7b4
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git
+Description: Linux Key Management Utilities (library)
+ Keyutils is a set of utilities for managing the key retention facility in the
+ kernel, which can be used by filesystems, block devices and more to gain and
+ retain the authorization and encryption keys required to perform secure
+ operations.
+ .
+ This package provides a wrapper library for the key management facility system
+ calls.
+
+Package: libkmod2
+Source: kmod
+Version: 34.2-2
+Architecture: arm64
+Maintainer: Marco d'Itri <md@linux.it>
+Installed-Size: 168
+Depends: libc6 (>= 2.38), libssl3t64 (>= 3.0.0)
+Filename: ./libkmod2_34.2-2_arm64.deb
+Size: 59708
+MD5sum: 562f5ebd21a4df736908c8cce5082bab
+SHA1: b226ee21bf9dea7d1033e524c6ad2f385cc03639
+SHA256: 01d2bf4ead7f6da5aca7f1ecc108cbe858a349ca55368742ead758fa7383e10a
+Section: libs
+Priority: optional
+Multi-Arch: same
+Description: libkmod shared library
+ This library provides an API for insertion, removal, configuration and
+ listing of kernel modules.
+
+Package: libkrb5-3
+Source: krb5
+Version: 1.21.3-5+deb13u2
+Architecture: arm64
+Maintainer: Sam Hartman <hartmans@debian.org>
+Installed-Size: 1166
+Depends: libkrb5support0 (= 1.21.3-5+deb13u2), libc6 (>= 2.38), libcom-err2 (>= 1.43.9), libk5crypto3 (>= 1.20), libkeyutils1 (>= 1.5.9), libssl3t64 (>= 3.0.0)
+Recommends: krb5-locales
+Suggests: krb5-doc, krb5-user
+Breaks: libapache2-mod-auth-kerb (<= 5.4-2.4)
+Filename: ./libkrb5-3_1.21.3-5+deb13u2_arm64.deb
+Size: 309152
+MD5sum: 2a9a21417eb7e34fd32ba9178f0f0e3c
+SHA1: 2e27d7c6b55403a792128be0c84c50eb91bccd7b
+SHA256: 613608b23bf38abc0ddbf167e6498e443e3cfb3d48e397f01a1af4d3497779f7
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://web.mit.edu/kerberos/
+Description: MIT Kerberos runtime libraries
+ Kerberos is a system for authenticating users and services on a network.
+ Kerberos is a trusted third-party service.  That means that there is a
+ third party (the Kerberos server) that is trusted by all the entities on
+ the network (users and services, usually called "principals").
+ .
+ This is the MIT reference implementation of Kerberos V5.
+ .
+ This package contains the runtime library for the main Kerberos v5 API
+ used by applications and Kerberos clients.
+
+Package: libkrb5support0
+Source: krb5
+Version: 1.21.3-5+deb13u2
+Architecture: arm64
+Maintainer: Sam Hartman <hartmans@debian.org>
+Installed-Size: 154
+Depends: libc6 (>= 2.38)
+Breaks: krb5-admin-server (<< 1.20.1-4~), krb5-kdc (<< 1.20.1-4~), krb5-pkinit (<< 1.20.1-4~), krb5-user (<< 1.20.1-4~), libgssapi-krb5-2 (<< 1.20), libk5crypto3 (<< 1.20.1-4~), libkadm5clnt-mit9 (<< 1.13~alpha1-1), libkadm5srv-mit12 (<< 1.20.1-4~), libkadm5srv-mit9 (<< 1.13~alpha1-1), libkdb5-10t64 (<< 1.20.1-4~), libkdb5-8 (<< 1.16), libkrb5-3 (<< 1.20.1-4~)
+Filename: ./libkrb5support0_1.21.3-5+deb13u2_arm64.deb
+Size: 33236
+MD5sum: 52c463ff0e37633cbeef0743caa89c5b
+SHA1: f76e7a513ea86ece4a7db62d43fc26356af383aa
+SHA256: 637bc4633e83c7d46c08aa00e1680440bd63a1329e5e552955dab59579ddf1d4
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://web.mit.edu/kerberos/
+Description: MIT Kerberos runtime libraries - Support library
+ Kerberos is a system for authenticating users and services on a network.
+ Kerberos is a trusted third-party service.  That means that there is a
+ third party (the Kerberos server) that is trusted by all the entities on
+ the network (users and services, usually called "principals").
+ .
+ This is the MIT reference implementation of Kerberos V5.
+ .
+ This package contains an internal runtime support library used by other
+ Kerberos libraries.
+
+Package: libldap2
+Source: openldap
+Version: 2.6.10+dfsg-1
+Architecture: arm64
+Maintainer: Debian OpenLDAP Maintainers <pkg-openldap-devel@lists.alioth.debian.org>
+Installed-Size: 576
+Depends: libc6 (>= 2.38), libsasl2-2 (>= 2.1.28+dfsg1), libssl3t64 (>= 3.0.0)
+Recommends: libldap-common
+Filename: ./libldap2_2.6.10+dfsg-1_arm64.deb
+Size: 179312
+MD5sum: 8fcb960d6a5b1ac19a6c27417f814a47
+SHA1: 429adcc30fcd80af242e094a7c35387fe9dfea94
+SHA256: 38fae6af20d41e4b0a8ea1b96d0b81a7a5551a61595bc866c9af870eadfdf1bd
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.openldap.org/
+Description: OpenLDAP libraries
+ These are the run-time libraries for the OpenLDAP (Lightweight Directory
+ Access Protocol) servers and clients.
+
+Package: liblzo2-2
+Source: lzo2 (2.10-3)
+Version: 2.10-3+b1
+Architecture: arm64
+Maintainer: Stephen Kitt <skitt@debian.org>
+Installed-Size: 161
+Depends: libc6 (>= 2.17)
+Filename: ./liblzo2-2_2.10-3+b1_arm64.deb
+Size: 49588
+MD5sum: 267c4ef060fc29031ebdfc758bd7b7ce
+SHA1: 43bd0b4b09bc7c37738ebaccdca26b00b169bcea
+SHA256: ee0f990bef6693c8249d7a3de4b17f65d549beae84b6d1413421618ac6427914
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.oberhumer.com/opensource/lzo/
+Description: data compression library
+ LZO is a portable, lossless data compression library.
+ It offers pretty fast compression and very fast decompression.
+ Decompression requires no memory.  In addition there are slower
+ compression levels achieving a quite competitive compression ratio
+ while still decompressing at this very high speed.
+
+Package: libmbim-glib4
+Source: libmbim
+Version: 1.32.0-1
+Architecture: arm64
+Maintainer: DebianOnMobile Maintainers <debian-on-mobile-maintainers@alioth-lists.debian.net>
+Installed-Size: 964
+Depends: libc6 (>= 2.17), libglib2.0-0t64 (>= 2.56)
+Filename: ./libmbim-glib4_1.32.0-1_arm64.deb
+Size: 195004
+MD5sum: 4c8300e5fa2928cc35c73a4f057efc76
+SHA1: 6e236b1c53e9ec501cb47470b71ffe72664ea83e
+SHA256: e73be096b67d32cecfde633bab84bcb8ec15a5219d6bc5c514e74a9c73d078c9
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freedesktop.org/wiki/Software/libmbim/
+Description: Support library to use the MBIM protocol
+ libmbim is a glib-based library for talking to WWAN modems and devices
+ which speak the Mobile Interface Broadband Model (MBIM) protocol.
+
+Package: libmbim-proxy
+Source: libmbim
+Version: 1.32.0-1
+Architecture: arm64
+Maintainer: DebianOnMobile Maintainers <debian-on-mobile-maintainers@alioth-lists.debian.net>
+Installed-Size: 80
+Depends: libc6 (>= 2.34), libglib2.0-0t64 (>= 2.56), libmbim-glib4 (= 1.32.0-1)
+Filename: ./libmbim-proxy_1.32.0-1_arm64.deb
+Size: 9004
+MD5sum: 5444a38143615bb1fa4836ea1b3170e2
+SHA1: 7080a0e237d00cbb007a1f6deb446baf58572ac7
+SHA256: feae01b4abbbb1689f0be5c00502e27f7ffdb0668277f5a9b1730ba8c0464a37
+Section: net
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.freedesktop.org/wiki/Software/libmbim/
+Description: Proxy to communicate with MBIM ports
+ libmbim is a glib-based library for talking to WWAN modems and devices
+ which speak the Mobile Interface Broadband Model (MBIM) protocol.
+ .
+ This package contains the binary mbim-proxy used by libmbim to allow multiple
+ clients to use the same MBIM port simultaneously.
+
+Package: libmm-glib0
+Source: modemmanager
+Version: 1.24.0-1+deb13u1
+Architecture: arm64
+Maintainer: DebianOnMobile Maintainers <debian-on-mobile-maintainers@alioth-lists.debian.net>
+Installed-Size: 1481
+Depends: libc6 (>= 2.17), libglib2.0-0t64 (>= 2.62.0)
+Recommends: modemmanager (>= 1.24.0-1+deb13u1)
+Filename: ./libmm-glib0_1.24.0-1+deb13u1_arm64.deb
+Size: 232516
+MD5sum: 39ac2159bc3584182286a9cd60ab06a4
+SHA1: b8fb7571ac36a46201a7614b93ff2f1132eaa3bb
+SHA256: 28c804fb8436302f375495c47ef3529769fe4c2ce3c896fe83230037c14a91e2
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freedesktop.org/wiki/Software/ModemManager/
+Description: D-Bus service for managing modems - shared libraries
+ ModemManager is a DBus-activated daemon which controls mobile broadband
+ (2G/3G/4G/5G) devices and connections. Whether built-in devices, USB dongles,
+ Bluetooth-paired telephones or professional RS232/USB devices with external
+ power supplies, ModemManager is able to prepare and configure the modems and
+ setup connections with them.
+ .
+ This package contains shared libraries for applications interfacing with
+ ModemManager.
+
+Package: libmnl0
+Source: libmnl
+Version: 1.0.5-3
+Architecture: arm64
+Maintainer: Debian Netfilter Packaging Team <pkg-netfilter-team@lists.alioth.debian.org>
+Installed-Size: 86
+Depends: libc6 (>= 2.17)
+Filename: ./libmnl0_1.0.5-3_arm64.deb
+Size: 11852
+MD5sum: 07f2ae28aa342ca7db5f4eec38f990fa
+SHA1: b90731b6e5689de09c4996b702e2d962606f5069
+SHA256: f21bb29056e9ede0031cc411ffa3b1272858fa4b950e1cd9e50756c5c2ece97f
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://netfilter.org/projects/libmnl/
+Description: minimalistic Netlink communication library
+ libmnl is a minimalistic user-space library oriented to Netlink developers.
+ There are a lot of common tasks in parsing, validating, constructing of
+ both the Netlink header and TLVs that are repetitive and easy to get wrong.
+ This library aims to provide simple helpers that allows you to re-use code
+ and to avoid re-inventing the wheel.
+ .
+ The main features of this library are:
+ .
+ Small: the shared library requires around 30KB for an x86-based computer.
+ .
+ Simple: this library avoids complexity and elaborated abstractions that
+ tend to hide Netlink details.
+ .
+ Easy to use: the library simplifies the work for Netlink-wise developers.
+ It provides functions to make socket handling, message building,
+ validating, parsing and sequence tracking, easier.
+ .
+ Easy to re-use: you can use the library to build your own abstraction
+ layer on top of this library.
+ .
+ Decoupling: the interdependency of the main bricks that compose the
+ library is reduced, i.e. the library provides many helpers, but the
+ programmer is not forced to use them.
+ .
+ This package contains the shared libraries needed to run programs that use
+ the minimalistic Netlink communication library.
+
+Package: libncursesw6
+Source: ncurses
+Version: 6.5+20250216-2
+Architecture: arm64
+Maintainer: Ncurses Maintainers <ncurses@packages.debian.org>
+Installed-Size: 568
+Depends: libtinfo6 (= 6.5+20250216-2), libc6 (>= 2.34)
+Recommends: libgpm2
+Filename: ./libncursesw6_6.5+20250216-2_arm64.deb
+Size: 124048
+MD5sum: 528305c632e338ae56351cf03c26f084
+SHA1: febe3d2afbe7837f01052a7b5974b0972731b3dc
+SHA256: 72121aeb08be2d915da321ddfae74f62a0764286f336279b2c2609ba07496d6d
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://invisible-island.net/ncurses/
+Description: shared libraries for terminal handling (wide character support)
+ The ncurses library routines are a terminal-independent method of
+ updating character screens with reasonable optimization.
+ .
+ This package contains the shared libraries necessary to run programs
+ compiled with ncursesw, which includes support for wide characters.
+
+Package: libndp0
+Source: libndp (1.9-1)
+Version: 1.9-1+b1
+Architecture: arm64
+Maintainer: Florian Ernst <florian@debian.org>
+Installed-Size: 86
+Depends: libc6 (>= 2.38)
+Filename: ./libndp0_1.9-1+b1_arm64.deb
+Size: 12552
+MD5sum: b9150d08a8a066dac130b1840642209c
+SHA1: d2fdb4f6ca2d483fcca058150ca4265f5e49c008
+SHA256: 3b9a803ea6f328b620c2637d60051980b414f75208baf500842a797fb76e4cec
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://libndp.org
+Description: Library for Neighbor Discovery Protocol
+ libndp is a library for the IPv6 Neighbor Discovery Protocol (NDP).  It
+ contains functions for building and parsing NDP messages, and provides
+ a high-level interface for sending and receiving NDP messages on a
+ network interface.
+
+Package: libnetplan1
+Source: netplan.io
+Version: 1.1.2-7+rpt1
+Architecture: arm64
+Maintainer: Debian Networking Team <team+networking@tracker.debian.org>
+Installed-Size: 417
+Depends: libc6 (>= 2.38), libglib2.0-0t64 (>= 2.76.0), libuuid1 (>= 2.16), libyaml-0-2
+Filename: ./libnetplan1_1.1.2-7+rpt1_arm64.deb
+Size: 115104
+MD5sum: c6a69948d0dccbf7fbc072fa1a4a2a83
+SHA1: 836adb4aeaf8a971c59691453f6812f8db1e248f
+SHA256: 9057b387f4b9b89d93265f1e8e89acf585705bd711a7d686b4fe06d000c44624
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://netplan.io/
+Description: Declarative network configuration runtime library
+ Netplan reads YAML network configuration files which are written
+ by administrators, installers, cloud image instantiations, or other OS
+ deployments. During early boot it then generates backend specific
+ configuration files in /run to hand off control of devices to a particular
+ networking daemon.
+ .
+ Currently supported backends are networkd and NetworkManager.
+ .
+ This package contains the necessary runtime library files.
+
+Package: libnewt0.52
+Source: newt
+Version: 0.52.25-1
+Architecture: arm64
+Maintainer: Alastair McKinstry <mckinstry@debian.org>
+Installed-Size: 393
+Depends: libc6 (>= 2.38), libslang2 (>= 2.2.4)
+Recommends: libfribidi0
+Filename: ./libnewt0.52_0.52.25-1_arm64.deb
+Size: 56912
+MD5sum: 937cc6f3425afa60f7776a303bcdebcc
+SHA1: 07dcc7899db820d74f6bb746e56b6d721c0e88a9
+SHA256: 1b163dc089895f2a5ca849d6a526f33b268fbfc7f5fc6db8f12bd1e6d5a6c62c
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://pagure.io/newt
+Description: Not Erik's Windowing Toolkit - text mode windowing with slang
+ Newt is a windowing toolkit for text mode built from the slang library.
+ It allows color text mode applications to easily use stackable windows,
+ push buttons, check boxes, radio buttons, lists, entry fields, labels,
+ and displayable text. Scrollbars are supported, and forms may be nested
+ to provide extra functionality. This package contains the shared library
+ for programs that have been built with newt.
+
+Package: libnghttp2-14
+Source: nghttp2
+Version: 1.64.0-1.1+deb13u2
+Architecture: arm64
+Maintainer: Tomasz Buchert <tomasz@debian.org>
+Installed-Size: 229
+Depends: libc6 (>= 2.17)
+Filename: ./libnghttp2-14_1.64.0-1.1+deb13u2_arm64.deb
+Size: 71608
+MD5sum: 20da26308cd2cd9f86e29c1b685a7ab8
+SHA1: 6c529ea056238024520bfaeb480bb3e67398e9d7
+SHA256: 968f022ccb34f89c7ac4df0567b4d916f05f9235ad39fe2cf1ab6a12bacf5d80
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://nghttp2.org/
+Description: library implementing HTTP/2 protocol (shared library)
+ This is an implementation of the Hypertext Transfer Protocol version
+ 2 in C. The framing layer of HTTP/2 is implemented as a reusable C
+ library.
+ .
+ This package installs a shared library.
+
+Package: libnghttp3-9
+Source: nghttp3
+Version: 1.8.0-1
+Architecture: arm64
+Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+Installed-Size: 233
+Depends: libc6 (>= 2.17)
+Filename: ./libnghttp3-9_1.8.0-1_arm64.deb
+Size: 63232
+MD5sum: ee778e22addaf498d648a1b647370ebd
+SHA1: 49fc3e3b40589d073a3ff868bb451efd40b45562
+SHA256: 26bfb8d1bead043f57d95663bab02f7611e7078fb7cf71383fa480c4b4c24d81
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/ngtcp2/nghttp3
+Description: HTTP/3 library with QUIC and QPACK (library)
+ nghttp3 implements HTTP/3 functions in C. For now it supports several
+ HTTP actions like request, response and server push.
+ .
+ This package contains the shared library.
+
+Package: libngtcp2-16
+Source: ngtcp2
+Version: 1.11.0-1+deb13u1
+Architecture: arm64
+Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+Installed-Size: 363
+Depends: libc6 (>= 2.25)
+Filename: ./libngtcp2-16_1.11.0-1+deb13u1_arm64.deb
+Size: 121080
+MD5sum: 60f866276eac1567e5bf14c0052a9655
+SHA1: 79d29d59be9e30362dd49dc5d476bb052947ff52
+SHA256: 1ced2874229e4a503060c244730baf75e61b1d5444472b10e5022f1594f4ab88
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/ngtcp2/ngtcp2
+Description: implementation of QUIC protocol (library)
+ ngtcp2 project is an effort to implement QUIC protocol which is
+ now being discussed in IETF QUICWG for its standardization.
+ .
+ This package contains the shared library.
+
+Package: libngtcp2-crypto-gnutls8
+Source: ngtcp2
+Version: 1.11.0-1+deb13u1
+Architecture: arm64
+Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+Installed-Size: 104
+Depends: libc6 (>= 2.17), libgnutls30t64 (>= 3.8.2), libngtcp2-16 (>= 1.1.0)
+Filename: ./libngtcp2-crypto-gnutls8_1.11.0-1+deb13u1_arm64.deb
+Size: 28404
+MD5sum: eebc61326d91d51f2095f77059f897e0
+SHA1: 539d1b5f14b55b28ae8030af641d12bbda6cf1c5
+SHA256: 4a220245385ec7222f4a20e444532808b90139b70ea9c7eeab179c927a27b37f
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/ngtcp2/ngtcp2
+Description: implementation of QUIC protocol (library)
+ ngtcp2 project is an effort to implement QUIC protocol which is
+ now being discussed in IETF QUICWG for its standardization.
+ .
+ This package contains the shared library.
+
+Package: libnl-3-200
+Source: libnl3
+Version: 3.7.0-2
+Architecture: arm64
+Maintainer: Heiko Stuebner <mmind@debian.org>
+Installed-Size: 236
+Depends: libc6 (>= 2.38)
+Filename: ./libnl-3-200_3.7.0-2_arm64.deb
+Size: 57068
+MD5sum: 51f849bebd1a55a39f8b9d50151bd334
+SHA1: 57b84a2618848dc5ca7bf86ca32e8ba2ccc2ae09
+SHA256: 0489548a052d64b1acf7f61b0f08fd2da954b6fd6b9c729a4e740d7d39652d00
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/thom311/libnl
+Description: library for dealing with netlink sockets
+ This is a library for applications dealing with netlink sockets.
+ The library provides an interface for raw netlink messaging and various
+ netlink family specific interfaces.
+
+Package: libnl-genl-3-200
+Source: libnl3
+Version: 3.7.0-2
+Architecture: arm64
+Maintainer: Heiko Stuebner <mmind@debian.org>
+Installed-Size: 93
+Depends: libnl-3-200 (= 3.7.0-2), libc6 (>= 2.17)
+Filename: ./libnl-genl-3-200_3.7.0-2_arm64.deb
+Size: 18020
+MD5sum: 43dc81cabeb02821960710b09177bd77
+SHA1: 9dac4a77df72d327162b9692df504bd885b9c7eb
+SHA256: 5455099e4ae9a013a44bce245678b50c84b93f9983cd3005f49e6a94d14e30ee
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/thom311/libnl
+Description: library for dealing with netlink sockets - generic netlink
+ This is a library for applications dealing with netlink sockets.
+ The library provides an interface for raw netlink messaging and various
+ netlink family specific interfaces.
+ .
+ API to the generic netlink protocol, an extended version of the netlink
+ protocol.
+
+Package: libnm0
+Source: network-manager
+Version: 1.52.1-1+rpt5
+Architecture: arm64
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
+Installed-Size: 1789
+Depends: libc6 (>= 2.34), libglib2.0-0t64 (>= 2.44.0), libgnutls30t64 (>= 3.7.2), libudev1 (>= 183)
+Filename: ./libnm0_1.52.1-1+rpt5_arm64.deb
+Size: 577816
+MD5sum: 06df9f94e6209a13fd8e7c8052bad4c0
+SHA1: 15dec25a2d13c0f88b03f397f197c16748353c8d
+SHA256: 9fca3ccb50f91b4ef5469936d7fe6c5eeba74c66de5a945491e79bad889a944c
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://networkmanager.dev/
+Description: GObject-based client library for NetworkManager
+ NetworkManager is a system network service that manages your network devices
+ and connections, attempting to keep active network connectivity when
+ available. It manages ethernet, Wi-Fi, mobile broadband (WWAN), and PPPoE
+ devices, and provides VPN integration with a variety of different VPN
+ services.
+ .
+ This package contains a convenience library to ease the access to
+ NetworkManager.
+
+Package: libonig5
+Source: libonig (6.9.9-1)
+Version: 6.9.9-1+b1
+Architecture: arm64
+Maintainer: Jörg Frings-Fürst <debian@jff.email>
+Installed-Size: 669
+Depends: libc6 (>= 2.17)
+Filename: ./libonig5_6.9.9-1+b1_arm64.deb
+Size: 180512
+MD5sum: 1debfb601bfc539391f030861f975887
+SHA1: 113662b38ef8e746107870fcfd4e2cf5141981a1
+SHA256: 137e708575c0622d347815d19cb471a107546b16e9602805ee27afad7bba107f
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/kkos/oniguruma
+Description: regular expressions library
+ Oniguruma is a library for working with regular expressions.
+ .
+ Different character encoding for every regular expression object can
+ be specified.
+
+Package: libp11-kit0
+Source: p11-kit
+Version: 0.25.5-3
+Architecture: arm64
+Maintainer: Debian GnuTLS Maintainers <pkg-gnutls-maint@lists.alioth.debian.org>
+Installed-Size: 2062
+Depends: libc6 (>= 2.38), libffi8 (>= 3.4)
+Filename: ./libp11-kit0_0.25.5-3_arm64.deb
+Size: 409108
+MD5sum: dbdc6253bb9c19bfbebfe3a6ec145153
+SHA1: 004d7654aee74c5b3f4944cd8996657bbd4487ec
+SHA256: 78bfc746e68a5217e845f488f69100ed89d10c8886fbd3ffce937acb6a7d88fb
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://p11-glue.github.io/p11-glue/p11-kit.html
+Description: library for loading and coordinating access to PKCS#11 modules - runtime
+ The p11-kit library provides a way to load and enumerate Public-Key
+ Cryptography Standard #11 modules, along with a standard configuration
+ setup for installing PKCS#11 modules so that they're discoverable. It
+ also solves problems with coordinating the use of PKCS#11 by different
+ components or libraries living in the same process.
+ .
+ This package contains the shared library required for applications loading
+ and accessing PKCS#11 modules.
+
+Package: libpam-systemd
+Source: systemd
+Version: 257.13-1~deb13u1
+Architecture: arm64
+Maintainer: Debian systemd Maintainers <pkg-systemd-maintainers@lists.alioth.debian.org>
+Installed-Size: 741
+Depends: libc6 (>= 2.39), libcap2 (>= 1:2.10), libpam0g (>= 0.99.7.1), systemd (= 257.13-1~deb13u1), libpam-runtime, default-dbus-system-bus | dbus-system-bus, systemd-sysv
+Recommends: dbus-user-session
+Suggests: libcryptsetup12, libidn2-0, libp11-kit0, libtss2-rc0t64
+Conflicts: libpam-elogind-compat
+Provides: default-logind (= 257.13-1~deb13u1), logind (= 257.13-1~deb13u1)
+Filename: ./libpam-systemd_257.13-1~deb13u1_arm64.deb
+Size: 275788
+MD5sum: adfe7f2efa38c4b2a458686cd36aec8f
+SHA1: dacba80238b2958bd62680a3dee29373e8a4d290
+SHA256: 05bc0f7e21e896299aae22ea45075185cea0fb25574218a0ad9235f93029b823
+Section: admin
+Priority: standard
+Multi-Arch: same
+Homepage: https://systemd.io
+Description: system and service manager - PAM module
+ This package contains the PAM module which registers user sessions in
+ the systemd control group hierarchy for logind.
+ .
+ If in doubt, do install this package.
+ .
+ Packages that depend on logind functionality need to depend on libpam-systemd.
+
+Package: libperl5.40
+Source: perl
+Version: 5.40.1-6+deb13u1
+Architecture: arm64
+Maintainer: Niko Tyni <ntyni@debian.org>
+Installed-Size: 31049
+Depends: libbz2-1.0, libc6 (>= 2.38), libcrypt1 (>= 1:4.1.0), libdb5.3t64, libgdbm-compat4t64 (>= 1.18-3), libgdbm6t64 (>= 1.21), zlib1g (>= 1:1.2.3.4), perl-modules-5.40 (>= 5.40.1-6+deb13u1)
+Suggests: sensible-utils
+Breaks: libcompress-raw-bzip2-perl (<< 2.212), libcompress-raw-zlib-perl (<< 2.212), libcompress-zlib-perl (<< 2.212), libdigest-md5-perl (<< 2.58.01), libdigest-sha-perl (<< 6.04), libencode-perl (<< 3.21), libfilter-perl (<< 1.64), libio-compress-base-perl (<< 2.212), libio-compress-bzip2-perl (<< 2.212), libio-compress-perl (<< 2.212), libio-compress-zlib-perl (<< 2.212), libmime-base64-perl (<< 3.16.01), libstorable-perl (<< 3.32), libsys-syslog-perl (<< 0.36), libthreads-perl (<< 2.40), libthreads-shared-perl (<< 1.69), libtime-hires-perl (<< 1.9777), libtime-piece-perl (<< 1.3401.01)
+Replaces: libarchive-tar-perl (<= 1.38-2), libcompress-raw-bzip2-perl (<< 2.212), libcompress-raw-zlib-perl (<< 2.212), libcompress-zlib-perl (<< 2.212), libdigest-md5-perl (<< 2.58.01), libdigest-sha-perl (<< 6.04), libencode-perl (<< 3.21), libio-compress-base-perl (<< 2.212), libio-compress-bzip2-perl (<< 2.212), libio-compress-perl (<< 2.212), libio-compress-zlib-perl (<< 2.212), libmime-base64-perl (<< 3.16.01), libmodule-corelist-perl (<< 2.14-2), libstorable-perl (<< 3.32), libsys-syslog-perl (<< 0.36), libthreads-perl (<< 2.40), libthreads-shared-perl (<< 1.69), libtime-hires-perl (<< 1.9777), libtime-piece-perl (<< 1.3401.01), perl (<< 5.22.0~), perl-base (<< 5.22.0~)
+Filename: ./libperl5.40_5.40.1-6+deb13u1_arm64.deb
+Size: 4137968
+MD5sum: e7e7d1d6415c3ef36e0ac94f73654935
+SHA1: ec681b1c76ef9bc54fbea602bbf7777574d1a183
+SHA256: b3cf688efb6096b2f3d95e96ad5b216602146ad11f792c1f3b2f66b5556241d9
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://dev.perl.org/perl5/
+Description: shared Perl library
+ This package contains the shared Perl library, used by applications
+ which embed a Perl interpreter.
+ .
+ It also contains the architecture-dependent parts of the standard
+ library (and depends on perl-modules-5.40 which contains the
+ architecture-independent parts).
+
+Package: libpkcs11-helper1t64
+Source: pkcs11-helper (1.30.0-1)
+Version: 1.30.0-1+b1
+Architecture: arm64
+Maintainer: Debian OpenSC Maintainers <pkg-opensc-maint@lists.alioth.debian.org>
+Installed-Size: 167
+Depends: libc6 (>= 2.34), libssl3t64 (>= 3.0.0)
+Breaks: libpkcs11-helper1 (<< 1.30.0-1)
+Replaces: libpkcs11-helper1
+Provides: libpkcs11-helper1 (= 1.30.0-1+b1)
+Filename: ./libpkcs11-helper1t64_1.30.0-1+b1_arm64.deb
+Size: 47592
+MD5sum: 32c0def0d168452c07479f1267c03cbb
+SHA1: 5049d163c0b2dccc77a992efdf3925b44080fb24
+SHA256: d410d4ac8640b75c2795011e4bc9077949f15b1392369fa5cac854aee7b0af5f
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/OpenSC/pkcs11-helper
+Description: library that simplifies the interaction with PKCS#11
+ libpkcs11-helper is a library that simplifies the interaction with PKCS#11
+ providers for end-user applications.
+ .
+ libpkcs11-helper allows using multiple PKCS#11 providers at the same time,
+ enumerating available token certificates, or selecting a certificate
+ directly by serialized id, handling card removal and card insert
+ events, handling card re-insert to a different slot, supporting session
+ expiration and much more all using a simple API.
+ .
+ libpkcs11-helper is not designed to manage card content, since object
+ attributes are usually vendor specific, and 99% of application need to
+ access existing objects in order to perform signature and decryption.
+
+Package: libpolkit-agent-1-0
+Source: policykit-1
+Version: 126-2
+Architecture: arm64
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
+Installed-Size: 92
+Depends: libc6 (>= 2.38), libglib2.0-0t64 (>= 2.80.0), libpolkit-gobject-1-0 (= 126-2)
+Filename: ./libpolkit-agent-1-0_126-2_arm64.deb
+Size: 25408
+MD5sum: a5df7eb9a5c0c5f5318271b740df5062
+SHA1: ab4625fb6eb83a557c11c35a5ce87bc5c20a13bd
+SHA256: 34bf6b2c8afd65061c95157eb8f5d605e1c79f361df3b036bdfa8a40b69edcf5
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/polkit-org/polkit/
+Description: polkit Authentication Agent API
+ polkit is a toolkit for defining and handling the policy that
+ allows unprivileged processes to speak to privileged processes.
+ It was previously named PolicyKit.
+ .
+ This package contains a library for accessing the authentication agent.
+
+Package: libpolkit-gobject-1-0
+Source: policykit-1
+Version: 126-2
+Architecture: arm64
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
+Installed-Size: 227
+Depends: libc6 (>= 2.38), libglib2.0-0t64 (>= 2.80.0), libsystemd0 (>= 213)
+Filename: ./libpolkit-gobject-1-0_126-2_arm64.deb
+Size: 46328
+MD5sum: a76f8554ca339d7b83047a95ee361919
+SHA1: 4b3fb11efcd194134b8c7210323bf9d301029ae5
+SHA256: e8c2e996ad45fef730c40a3b0de34ec878307d4347e63e19cd15e59bd9ac3dcc
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/polkit-org/polkit/
+Description: polkit Authorization API
+ polkit is a toolkit for defining and handling the policy that
+ allows unprivileged processes to speak to privileged processes.
+ It was previously named PolicyKit.
+ .
+ This package contains a library for accessing polkit.
+
+Package: libpopt0
+Source: popt
+Version: 1.19+dfsg-2
+Architecture: arm64
+Maintainer: Håvard F. Aasen <havard.f.aasen@pfft.no>
+Installed-Size: 257
+Depends: libc6 (>= 2.38)
+Filename: ./libpopt0_1.19+dfsg-2_arm64.deb
+Size: 42808
+MD5sum: 9dc603b0e5c4f27efe580b301db7acdf
+SHA1: 04d5f69509a67672119c38f562295bfd742887f3
+SHA256: b58ba178effc24280c4c6be3cf2c93a34607e18ad76b2f74b2de818136699076
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/rpm-software-management/popt
+Description: lib for parsing cmdline parameters
+ Popt was heavily influenced by the getopt() and getopt_long() functions,
+ but it allows more powerful argument expansion. It can parse arbitrary
+ argv[] style arrays and automatically set variables based on command
+ line arguments. It also allows command line arguments to be aliased via
+ configuration files and includes utility functions for parsing arbitrary
+ strings into argv[] arrays using shell-like rules.
+ .
+ This package contains the runtime library and locale data.
+
+Package: libpsl5t64
+Source: libpsl (0.21.2-1.1)
+Version: 0.21.2-1.1+b1
+Architecture: arm64
+Maintainer: Tim Rühsen <tim.ruehsen@gmx.de>
+Installed-Size: 156
+Depends: libidn2-0 (>= 0.16), libc6 (>= 2.33), libunistring5 (>= 1.1)
+Recommends: publicsuffix (>= 20150507)
+Breaks: libpsl5 (<< 0.21.2-1.1)
+Replaces: libpsl5
+Provides: libpsl5 (= 0.21.2-1.1+b1)
+Filename: ./libpsl5t64_0.21.2-1.1+b1_arm64.deb
+Size: 57076
+MD5sum: b37c2d37e8e47ce7be994d38a9c8df24
+SHA1: e2dd263921705bcc2d84ddd13e6c719223630a4b
+SHA256: 7ea03d8a7d16edce7b1b1e94980c058c0f1fb3c595eb9154b0e8590d0e7f75af
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/rockdaboot/libpsl
+Description: Library for Public Suffix List (shared libraries)
+ Libpsl allows checking domains against the Public Suffix List.
+ It can be used to avoid privacy-leaking 'super-cookies',
+ 'super domain' certificates, for domain highlighting purposes
+ sorting domain lists by site and more.
+ .
+ Please see https://publicsuffix.org for more detailed information.
+ .
+ This package contains runtime libraries.
+
+Package: libpython3-stdlib
+Source: python3-defaults
+Version: 3.13.5-1
+Architecture: arm64
+Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 28
+Depends: libpython3.13-stdlib (>= 3.13.5-1~)
+Filename: ./libpython3-stdlib_3.13.5-1_arm64.deb
+Size: 10180
+MD5sum: 37bda3e635c0316f2ab6826013f45c41
+SHA1: 0997df5c848fffd424f0968d71ee6140146dd5a6
+SHA256: 0e5b09b3c90f34399a357c32e1be08a3f31b39d3c615464f00354b309f82e732
+Section: python
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.python.org/
+Description: interactive high-level object-oriented language (default python3 version)
+ This package contains the majority of the standard library for the Python
+ language (default python3 version).
+ .
+ This package is a dependency package, which depends on Debian's default
+ Python 3 version's standard library (currently v3.13).
+
+Package: libpython3.13-minimal
+Source: python3.13
+Version: 3.13.5-2+deb13u5
+Architecture: arm64
+Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 5468
+Depends: libc6 (>= 2.17), libssl3t64 (>= 3.4.0)
+Recommends: libpython3.13-stdlib
+Conflicts: binfmt-support (<< 1.1.2)
+Breaks: libpython3.13-stdlib (<< 3.13.1-3~)
+Replaces: libpython3.13-stdlib (<< 3.13.1-3~)
+Filename: ./libpython3.13-minimal_3.13.5-2+deb13u5_arm64.deb
+Size: 856328
+MD5sum: a60db4f55e55c751e4d2ddec189e4f56
+SHA1: e14be17e56d8e7e1834cdf4d2daa827e923f923d
+SHA256: 3655ef258b19142cf6fe38ef89731d5c630b2cf3309632494a720b28c1cfcd85
+Section: python
+Priority: optional
+Multi-Arch: same
+Description: Minimal subset of the Python language (version 3.13)
+ This package contains some essential modules. It is normally not
+ used on it's own, but as a dependency of python3.13-minimal.
+
+Package: libpython3.13-stdlib
+Source: python3.13
+Version: 3.13.5-2+deb13u5
+Architecture: arm64
+Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 10511
+Depends: libpython3.13-minimal (= 3.13.5-2+deb13u5), media-types | mime-support, netbase, tzdata, libbz2-1.0, libc6 (>= 2.38), libdb5.3t64, libffi8 (>= 3.4), liblzma5 (>= 5.1.1alpha+20120614), libncursesw6 (>= 6.1), libreadline8t64 (>= 7.0~beta), libsqlite3-0 (>= 3.36.0), libtinfo6 (>= 6), libuuid1 (>= 2.20.1)
+Filename: ./libpython3.13-stdlib_3.13.5-2+deb13u5_arm64.deb
+Size: 1894712
+MD5sum: 620dae3b5b2e73c5e8c789b340d20b5e
+SHA1: 35cc8669f33410e90648c1dee9ed1395920b9b9e
+SHA256: d1178d24e4d143cc6c577d9dc0f26dd982efccc2e600d25ce86361f168a22be0
+Section: python
+Priority: optional
+Multi-Arch: same
+Description: Interactive high-level object-oriented language (standard library, version 3.13)
+ Python is a high-level, interactive, object-oriented language. Its 3.13 version
+ includes an extensive class library with lots of goodies for
+ network programming, system administration, sounds and graphics.
+ .
+ This package contains Python 3.13's standard library. It is normally not
+ used on its own, but as a dependency of python3.13.
+
+Package: libqmi-glib5
+Source: libqmi
+Version: 1.36.0-1
+Architecture: arm64
+Maintainer: DebianOnMobile Maintainers <debian-on-mobile-maintainers@alioth-lists.debian.net>
+Installed-Size: 4823
+Depends: libc6 (>= 2.17), libglib2.0-0t64 (>= 2.54.0), libmbim-glib4 (>= 1.14.0), libmbim-proxy, libqrtr-glib0 (>= 1.0.0)
+Filename: ./libqmi-glib5_1.36.0-1_arm64.deb
+Size: 792284
+MD5sum: cdc638b72e2ab3b9f3b2676aa07fa7f9
+SHA1: 3064fb374ea5df962b171fa6ff072986f5dcca44
+SHA256: 3999250f51439530a807174e3dd272402921e16a632848b5acb9528f185a6965
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.freedesktop.org/wiki/Software/libqmi
+Description: Support library to use the Qualcomm MSM Interface (QMI) protocol
+ Libraries for adding QMI support to applications that use glib.
+
+Package: libqmi-proxy
+Source: libqmi
+Version: 1.36.0-1
+Architecture: arm64
+Maintainer: DebianOnMobile Maintainers <debian-on-mobile-maintainers@alioth-lists.debian.net>
+Installed-Size: 82
+Depends: libqmi-glib5 (= 1.36.0-1), libc6 (>= 2.34), libglib2.0-0t64 (>= 2.30.0)
+Filename: ./libqmi-proxy_1.36.0-1_arm64.deb
+Size: 9728
+MD5sum: 6aa9e55ba7004e1dcc2ebc88631bc23a
+SHA1: 1ea0fd148d40a196737759a4cf49999cfe4060fb
+SHA256: 3894e2ce7336aa896debf760a48c8f5d3fa02f1f03469d7ddf685833192c51a3
+Section: net
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.freedesktop.org/wiki/Software/libqmi
+Description: Proxy to communicate with QMI ports
+ This package contains the binary qmi-proxy used by libqmi to allow multiple
+ clients to use the same QMI port simultaneously.
+
+Package: libqrtr-glib0
+Source: libqrtr-glib (1.2.2-1)
+Version: 1.2.2-1+b2
+Architecture: arm64
+Maintainer: DebianOnMobile Maintainers <debian-on-mobile-maintainers@alioth-lists.debian.net>
+Installed-Size: 89
+Depends: libc6 (>= 2.17), libglib2.0-0t64 (>= 2.56)
+Filename: ./libqrtr-glib0_1.2.2-1+b2_arm64.deb
+Size: 15904
+MD5sum: ee66190146af575f82ed973d9f5ec6bd
+SHA1: 507cb4bb3b74ec1d31e05b113c3351d45e39f0b6
+SHA256: cceff190cb19d4638d9bf26cd3688f94f04acde21a79b08e7435f4f88222e21e
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://gitlab.freedesktop.org/mobile-broadband/libqrtr-glib/
+Description: Support library to use the QRTR protocol
+ glib-based library to use and manage the QRTR (Qualcomm IPC Router) bus.
+ .
+ This package contains the shared library.
+
+Package: libreadline8t64
+Source: readline
+Version: 8.2-6
+Architecture: arm64
+Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 557
+Depends: readline-common, libc6 (>= 2.38), libtinfo6 (>= 6)
+Breaks: libreadline8 (<< 8.2-6)
+Replaces: libreadline8
+Provides: libreadline8 (= 8.2-6)
+Filename: ./libreadline8t64_8.2-6_arm64.deb
+Size: 159264
+MD5sum: df1d10d47539255b80a222110f6f0bca
+SHA1: 33bb3cc6d630dca9f10e36849a48162de23ae963
+SHA256: f78ff432b2a627bc04f7eef0e6e2696501c9e06feca748a5b741d5e594429033
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://tiswww.case.edu/php/chet/readline/rltop.html
+Description: GNU readline and history libraries, run-time libraries
+ The GNU readline library aids in the consistency of user interface
+ across discrete programs that need to provide a command line
+ interface.
+ .
+ The GNU history library provides a consistent user interface for
+ recalling lines of previously typed input.
+
+Package: librtmp1
+Source: rtmpdump (2.4+20151223.gitfa8646d.1-2)
+Version: 2.4+20151223.gitfa8646d.1-2+b5
+Architecture: arm64
+Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 156
+Depends: libc6 (>= 2.34), libgmp10 (>= 2:6.3.0+dfsg), libgnutls30t64 (>= 3.8.1), libhogweed6t64, libnettle8t64, zlib1g (>= 1:1.1.4)
+Filename: ./librtmp1_2.4+20151223.gitfa8646d.1-2+b5_arm64.deb
+Size: 56840
+MD5sum: e08922801c67c6789664085c60d2b41a
+SHA1: 52c73625cf9757cab13603cb176c76e5822c42b2
+SHA256: 20d52d20c4834158e956ae8e1d42a61d22330062052116d5422daa2d3b1d433b
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://rtmpdump.mplayerhq.hu/
+Description: toolkit for RTMP streams (shared library)
+ A small dumper for media content streamed over the RTMP protocol (like BBC's
+ iPlayer high quality streams). Supplying an RTMP URL will result in a dumped
+ flv file, which can be played/transcoded with standard tools.
+ .
+ This package contains the shared libraries, header files needed by
+ programs that want to use librtmp.
+
+Package: libsasl2-2
+Source: cyrus-sasl2
+Version: 2.1.28+dfsg1-9
+Architecture: arm64
+Maintainer: Debian Cyrus Team <team+cyrus@tracker.debian.org>
+Installed-Size: 180
+Depends: libsasl2-modules-db (>= 2.1.28+dfsg1-9), libc6 (>= 2.38), libssl3t64 (>= 3.0.0)
+Recommends: libsasl2-modules (>= 2.1.28+dfsg1-9)
+Replaces: libsasl2
+Filename: ./libsasl2-2_2.1.28+dfsg1-9_arm64.deb
+Size: 55628
+MD5sum: 40968331034e5b1e1e95d4afa8c034f9
+SHA1: f4d51b39388744bebe4397b78f9e2f1f9f9827fc
+SHA256: 6431628c62524c8397255c1c4a7c7ef63661b801f3be9a59ad41e7a2e46e6210
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.cyrusimap.org/sasl/
+Description: Cyrus SASL - authentication abstraction library
+ This is the Cyrus SASL API implementation, version 2.1.
+ .
+ SASL is the Simple Authentication and Security Layer, a method for
+ adding authentication support to connection-based protocols. To use
+ SASL, a protocol includes a command for identifying and
+ authenticating a user to a server and for optionally negotiating
+ protection of subsequent protocol interactions. If its use is
+ negotiated, a security layer is inserted between the protocol and the
+ connection. See RFC 2222 for more information.
+ .
+ Any of: ANONYMOUS, SCRAM, CRAM-MD5, DIGEST-MD5, GSSAPI (MIT or Heimdal
+ Kerberos 5), NTLM, OTP, PLAIN, or LOGIN can be used.
+
+Package: libsasl2-modules-db
+Source: cyrus-sasl2
+Version: 2.1.28+dfsg1-9
+Architecture: arm64
+Maintainer: Debian Cyrus Team <team+cyrus@tracker.debian.org>
+Installed-Size: 106
+Depends: libc6 (>= 2.17), libdb5.3t64
+Filename: ./libsasl2-modules-db_2.1.28+dfsg1-9_arm64.deb
+Size: 20144
+MD5sum: e6efb0e483f0783e75a13f3a0a85b370
+SHA1: eba6d1c1b8d1d526a51a8bc40b09337f3f4db988
+SHA256: ed6eb05f8ded71ab16a0369845805b373fc8a71c0e7d33f73fa2fb11e83a1977
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.cyrusimap.org/sasl/
+Description: Cyrus SASL - pluggable authentication modules (DB)
+ This is the Cyrus SASL API implementation, version 2.1. See package
+ libsasl2-2 and RFC 2222 for more information.
+ .
+ This package provides the DB plugin, which supports Berkeley DB lookups.
+
+Package: libslang2
+Source: slang2 (2.3.3-5)
+Version: 2.3.3-5+b2
+Architecture: arm64
+Maintainer: Alastair McKinstry <mckinstry@debian.org>
+Installed-Size: 2559
+Depends: libc6 (>= 2.38)
+Built-Using: unicode-data (= 15.1.0-1)
+Filename: ./libslang2_2.3.3-5+b2_arm64.deb
+Size: 506348
+MD5sum: c63da67c7ed2557d9bd41697ee2b0fbe
+SHA1: 1a244aa16bea58c6e55f7c24950dd9d52691f6f0
+SHA256: ac285fde2e049ef3397c427d93d9fc7c08c688ef2643e4a6b2d5468957ca9100
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://www.jedsoft.org/slang/
+Description: S-Lang programming library - runtime version
+ S-Lang is a C programmer's library that includes routines for the rapid
+ development of sophisticated, user friendly, multi-platform applications.
+ .
+ This package contains only the shared library libslang.so.* and copyright
+ information. It is only necessary for programs that use this library (such
+ as jed and slrn). If you plan on doing development with S-Lang, you will
+ need the companion -dev package as well.
+
+Package: libssh2-1t64
+Source: libssh2
+Version: 1.11.1-1+deb13u2
+Architecture: arm64
+Maintainer: Nicolas Mora <babelouest@debian.org>
+Installed-Size: 473
+Depends: libc6 (>= 2.25), libssl3t64 (>= 3.0.0), zlib1g (>= 1:1.1.4)
+Breaks: libssh2-1 (<< 1.11.1-1+deb13u2)
+Replaces: libssh2-1
+Provides: libssh2-1 (= 1.11.1-1+deb13u2)
+Filename: ./libssh2-1t64_1.11.1-1+deb13u2_arm64.deb
+Size: 236268
+MD5sum: e1d181ad548ec38b55e7cd00077bf438
+SHA1: cab9e9d683b356819226c760882fc18b5b639a93
+SHA256: 245565f4ce5493d67a3c54e26bc3d9cf28b1b70eeb912de7cda61af52268017d
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://libssh2.org/
+Description: SSH2 client-side library
+ libssh2 is a client-side C library implementing the SSH2 protocol.
+ It supports regular terminal, SCP and SFTP (v1-v5) sessions;
+ port forwarding, X11 forwarding; password, key-based and
+ keyboard-interactive authentication.
+ .
+ This package contains the runtime library.
+
+Package: libssl3t64
+Source: openssl
+Version: 3.5.10-1~deb13u1+rpt1
+Architecture: arm64
+Maintainer: Debian OpenSSL Team <pkg-openssl-devel@alioth-lists.debian.net>
+Installed-Size: 8028
+Depends: libc6 (>= 2.38), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4), openssl-provider-legacy
+Breaks: freeradius (<< 3.2.7+dfsg-1+deb13u1), libssl3 (<< 3.5.10-1~deb13u1+rpt1), openssh-client (<< 1:9.4p1), openssh-server (<< 1:9.4p1), python3-m2crypto (<< 0.38.0-4)
+Replaces: libssl3
+Provides: libssl3 (= 3.5.10-1~deb13u1+rpt1)
+Filename: ./libssl3t64_3.5.10-1~deb13u1+rpt1_arm64.deb
+Size: 3461208
+MD5sum: e8d7bfec3955312282765e01860aa0e2
+SHA1: becc2ed6eb8930053761ecee0c01f9c79ca7d772
+SHA256: d118575eda04b226eff2432f3e03ebe8de9c10294855ca131e0947239c2ccad3
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://openssl-library.org
+Description: Secure Sockets Layer toolkit - shared libraries
+ This package is part of the OpenSSL project's implementation of the SSL
+ and TLS cryptographic protocols for secure communication over the
+ Internet.
+ .
+ It provides the libssl and libcrypto shared libraries.
+
+Package: libsystemd-shared
+Source: systemd
+Version: 257.13-1~deb13u1
+Architecture: arm64
+Maintainer: Debian systemd Maintainers <pkg-systemd-maintainers@lists.alioth.debian.org>
+Installed-Size: 6946
+Depends: libacl1 (>= 2.2.23), libaudit1 (>= 1:2.2.1), libblkid1 (>= 2.30.2), libc6 (>= 2.39), libcap2 (>= 1:2.10), libcrypt1 (>= 1:4.4.0), libmount1 (>= 2.30), libpam0g (>= 0.99.7.1), libseccomp2 (>= 2.4.1), libselinux1 (>= 3.1~), libssl3t64 (>= 3.4.0)
+Recommends: libkmod2, libzstd1
+Suggests: libarchive13t64, libbpf1, libcryptsetup12, libdw1t64, libelf1t64, libfido2-1, libgcrypt20, libidn2-0, libip4tc2, liblz4-1, liblzma5, libp11-kit0, libpcre2-8-0, libpwquality1, libqrencode4, libtss2-rc0t64
+Filename: ./libsystemd-shared_257.13-1~deb13u1_arm64.deb
+Size: 1921984
+MD5sum: 53b27e42d5ca6083ad65e77ae2559a57
+SHA1: f9eef5ad1f219a23d46c11740d65a4bcc00cb9b5
+SHA256: b48df445566ff6c39395c9fc571524c9e03803bc2e434d7869fc21e723c64b4d
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://systemd.io
+Description: systemd shared private library
+ This internal shared library provides common code used by various systemd
+ components. It is supposed to decrease memory and disk footprint.
+ The shared library is not meant for public use and is not API or ABI stable.
+
+Package: libtasn1-6
+Version: 4.20.0-2+deb13u1
+Architecture: arm64
+Maintainer: Debian GnuTLS Maintainers <pkg-gnutls-maint@lists.alioth.debian.org>
+Installed-Size: 167
+Depends: libc6 (>= 2.38)
+Filename: ./libtasn1-6_4.20.0-2+deb13u1_arm64.deb
+Size: 47304
+MD5sum: 99cc6b244eddd1b10a0c5ad1843da6c1
+SHA1: 2cb2efefcc23a14be23a188f9f31e172c60ce261
+SHA256: e421da949cd26245f24c594265d6a01900b5e060e80793f68b977f7bfaa009ef
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.gnu.org/software/libtasn1/
+Description: Manage ASN.1 structures (runtime)
+ Manage ASN1 (Abstract Syntax Notation One) structures.
+ The main features of this library are:
+   * on-line ASN1 structure management that doesn't require any C code
+     file generation.
+   * off-line ASN1 structure management with C code file generation
+     containing an array.
+   * DER (Distinguish Encoding Rules) encoding
+   * no limits for INTEGER and ENUMERATED values
+ .
+ This package contains runtime libraries.
+
+Package: libteamdctl0
+Source: libteam (1.31-1)
+Version: 1.31-1+b2
+Architecture: arm64
+Maintainer: Dmitry Smirnov <onlyjob@debian.org>
+Installed-Size: 85
+Depends: libc6 (>= 2.38), libdbus-1-3 (>= 1.9.14)
+Filename: ./libteamdctl0_1.31-1+b2_arm64.deb
+Size: 11444
+MD5sum: 685257ba9522de73d28f36821af2076d
+SHA1: 9c9ab27f4805b931da7f134f1b584834531dab60
+SHA256: 5027afee985e68ba68ca3efb7cbb407d3b173734f1738968bfefcd5307527d61
+Section: net
+Priority: optional
+Multi-Arch: same
+Homepage: http://libteam.org
+Description: library for communication with `teamd` process
+ libteamdctl is a library for communication with teamd process
+ (via D-Bus, Unix socket or zeromq). It is used by the `teamdctl` utility.
+ .
+ Libteam provides a mechanism to team multiple NICs (ports) at OSI Layer 2
+ (Data link) into a single virtual NIC. The process is called "channel
+ bonding", "Ethernet bonding", "channel teaming", "link aggregation", etc.
+ This is already implemented in the Linux kernel by the bonding driver but
+ unlike the bonding driver, libteam (user space) has the following
+ additional features:
+  * load-balancing for LACP support
+  * NS/NA (IPV6) link monitoring
+  * port priorities and stickiness ("primary" option enhancement)
+  * separate per-port link monitoring setup
+ .
+ Libteam requires Linux kernel 3.3 or higher.
+
+Package: libtirpc-common
+Source: libtirpc
+Version: 1.3.6+ds-1
+Architecture: all
+Maintainer: Josue Ortega <josue@debian.org>
+Installed-Size: 32
+Breaks: libtirpc1, libtirpc3t64 (<< 1.1.4-0.1~)
+Replaces: libtirpc1, libtirpc3t64 (<< 1.1.4-0.1~)
+Filename: ./libtirpc-common_1.3.6+ds-1_all.deb
+Size: 11004
+MD5sum: d536fb98a02d3d13a7b1a29e3a038131
+SHA1: 703a8577b17b52095c1af5c01842e1b18e7aedb5
+SHA256: 300f582e2c9151a8d329568c705cadc76252c417147312fe331c4560d2c7a6c3
+Section: libs
+Priority: optional
+Multi-Arch: foreign
+Homepage: http://sourceforge.net/projects/libtirpc
+Description: transport-independent RPC library - common files
+ This package contains a port of Sun's transport-independent RPC library to
+ Linux. The library is intended as a replacement for the RPC code in the GNU C
+ library, providing among others support for RPC (and in turn, NFS) over IPv6.
+ .
+ This package contains the netconfig configuration file as well as the
+ associated manpage.
+
+Package: libtirpc3t64
+Source: libtirpc
+Version: 1.3.6+ds-1
+Architecture: arm64
+Maintainer: Josue Ortega <josue@debian.org>
+Installed-Size: 304
+Depends: libc6 (>= 2.38), libgssapi-krb5-2 (>= 1.17), libtirpc-common (>= 1.3.6+ds-1)
+Breaks: libtirpc3 (<< 1.3.6+ds-1), nfs-common (<< 1:1.2.8-7), nfs-kernel-server (<< 1:1.2.8-7)
+Replaces: libtirpc3
+Provides: libtirpc3 (= 1.3.6+ds-1)
+Filename: ./libtirpc3t64_1.3.6+ds-1_arm64.deb
+Size: 79084
+MD5sum: 9b7e780ab6ed99d6cfc401ef47c2cfe9
+SHA1: 56b6e3056936fd87c30aa3caf47bb0233865f1fa
+SHA256: ae390ce96435829f0d5252305fb9b22001f5bcc85477e452373ddb2a4fa4dbc1
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://sourceforge.net/projects/libtirpc
+Description: transport-independent RPC library
+ This package contains a port of Sun's transport-independent RPC library to
+ Linux. The library is intended as a replacement for the RPC code in the GNU C
+ library, providing among others support for RPC (and in turn, NFS) over IPv6.
+
+Package: libunistring5
+Source: libunistring
+Version: 1.3-2
+Architecture: arm64
+Maintainer: Jörg Frings-Fürst <debian@jff.email>
+Installed-Size: 2128
+Depends: libc6 (>= 2.34)
+Filename: ./libunistring5_1.3-2_arm64.deb
+Size: 452856
+MD5sum: faf73e535b17f172564a34c8971e3522
+SHA1: 1fa10cb479bb203c4e004130ddfdfd8fa3258724
+SHA256: 4847467a0e47039837895e88f5a99a4a86a3d8266be40c3c896fc7c10d552dc7
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.gnu.org/software/libunistring/
+Description: Unicode string library for C
+ The 'libunistring' library implements Unicode strings (in the UTF-8,
+ UTF-16, and UTF-32 encodings), together with functions for Unicode
+ characters (character names, classifications, properties) and
+ functions for string processing (formatted output, width, word
+ breaks, line breaks, normalization, case folding, regular
+ expressions).
+ .
+ This package contains the shared library.
+
+Package: libxtables12
+Source: iptables
+Version: 1.8.11-2
+Architecture: arm64
+Maintainer: Debian Netfilter Packaging Team <team+pkg-netfilter-team@tracker.debian.org>
+Installed-Size: 101
+Depends: libc6 (>= 2.34)
+Filename: ./libxtables12_1.8.11-2_arm64.deb
+Size: 30648
+MD5sum: 01330d52881256fe711a915fb3ba1334
+SHA1: a7f2d13ef75ba9398b44d5635b2670a2523e644b
+SHA256: b200a559a4ae1b4ebcee4fb0fcaef6a16ef01abbe3da8887de15e800b1a6440d
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.netfilter.org/
+Description: netfilter xtables library
+ The iptables/xtables framework has been replaced by nftables. You should
+ consider migrating now.
+ .
+ However, even if a given system may be fully running on native nftables,
+ there are other reasons why libxtables might be installed. For one, nftables
+ itself uses it to be able to display old rulesets that were created using
+ xtables extensions (to help folks migrate). Other third-party software might
+ also be linked to this library.
+ .
+ This library being installed in the system should be harmless in any case.
+ .
+ This package contains the user-space interface to the Netfilter xtables
+ kernel framework.
+
+Package: libyaml-0-2
+Source: libyaml
+Version: 0.2.5-2
+Architecture: arm64
+Maintainer: Florian Ernst <florian@debian.org>
+Installed-Size: 151
+Depends: libc6 (>= 2.17)
+Filename: ./libyaml-0-2_0.2.5-2_arm64.deb
+Size: 49164
+MD5sum: 84b665abc1bbc1450b803780589aa5d9
+SHA1: e9938f6d799596cd5b79fc0a93377008a9832b3f
+SHA256: c81500b4c93e29ac28cdded7ec5bf9950c75f8c76c386669ccb6fb854c4daf72
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/yaml/libyaml
+Description: Fast YAML 1.1 parser and emitter library
+ LibYAML is a C library for parsing and emitting data in YAML 1.1, a
+ human-readable data serialization format.
+
+Package: logrotate
+Source: logrotate (3.22.0-1)
+Version: 3.22.0-1+b2
+Architecture: arm64
+Maintainer: Christian Göttsche <cgzones@googlemail.com>
+Installed-Size: 192
+Depends: cron | anacron | cron-daemon | systemd-sysv, libacl1 (>= 2.2.23), libc6 (>= 2.38), libpopt0 (>= 1.14), libselinux1 (>= 3.1~)
+Suggests: bsd-mailx | mailx
+Filename: ./logrotate_3.22.0-1+b2_arm64.deb
+Size: 58880
+MD5sum: fd98e33909a3a198bca53b81e9513876
+SHA1: d28bfb8516ff3c4d4b671009a9ed20d839b2c3b6
+SHA256: 2cc2c5fc174c26107f20f1c17be382ec18815d8292af65f02e19921669b9b4bf
+Section: admin
+Priority: important
+Multi-Arch: foreign
+Homepage: https://github.com/logrotate/logrotate
+Description: Log rotation utility
+ The logrotate utility is designed to simplify the administration of
+ log files on a system which generates a lot of log files.  Logrotate
+ allows for the automatic rotation compression, removal and mailing of
+ log files.  Logrotate can be set to handle a log file daily, weekly,
+ monthly or when the log file gets to a certain size.  Normally, logrotate
+ runs as a daily cron job.
+
+Package: media-types
+Version: 13.0.0
+Architecture: all
+Maintainer: Mime-Support Packagers <team+debian-mimesupport-packagers@tracker.debian.org>
+Installed-Size: 98
+Breaks: mime-support (<< 3.65)
+Replaces: mime-support (<< 3.65)
+Filename: ./media-types_13.0.0_all.deb
+Size: 29336
+MD5sum: 3d78beccf2775d0b95c2fbd174ab20d8
+SHA1: ede2c5c9f1526d5a0f1d05b438bf9cdc942d2711
+SHA256: 0788e4b0b72db1bcf74a19cb24c3511e7770ad0b341f0f30e361701c3072f53e
+Section: net
+Priority: standard
+Multi-Arch: foreign
+Description: List of standard media types and their usual file extension
+ This package installs the configuration file /etc/mime.types, that lists
+ standard media types (originally known as "MIME" types) and their usual file
+ extension.  This provides a simple way for programs to have a first guess at a
+ file's content.  On standard Debian desktop systems, one will also find more
+ sophisticated tools, for instance provided by the "file" and "xdg-utils"
+ packages.
+ .
+ The /etc/mime.types file is compiled by hand using mostly information provided
+ by the Internet Assigned Numbers Authority (IANA).
+
+Package: modemmanager
+Version: 1.24.0-1+deb13u1
+Architecture: arm64
+Maintainer: DebianOnMobile Maintainers <debian-on-mobile-maintainers@alioth-lists.debian.net>
+Installed-Size: 7047
+Depends: libc6 (>= 2.38), libglib2.0-0t64 (>= 2.56.0), libgudev-1.0-0 (>= 212), libmbim-glib4 (>= 1.32~), libmbim-proxy, libmm-glib0 (>= 1.24.0), libpolkit-gobject-1-0 (>= 0.99), libqmi-glib5 (>= 1.36~), libqmi-proxy, libqrtr-glib0 (>= 1.0.0), libsystemd0 (>= 209), polkitd
+Recommends: libmbim-utils, libqmi-utils, usb-modeswitch
+Filename: ./modemmanager_1.24.0-1+deb13u1_arm64.deb
+Size: 972048
+MD5sum: d2efab8abd654c37cbf6ad2d1dad229c
+SHA1: d564c1cb375b9563b6169c37828ea34d8c3c0be9
+SHA256: d144b8fb9d5abad7a43b967d3db57f4f24dcc980c4457b9bd0eeddcfab86b12c
+Section: net
+Priority: optional
+Homepage: https://www.freedesktop.org/wiki/Software/ModemManager/
+Description: D-Bus service for managing modems
+ ModemManager is a DBus-activated daemon which controls mobile broadband
+ (2G/3G/4G/5G) devices and connections. Whether built-in devices, USB dongles,
+ Bluetooth-paired telephones or professional RS232/USB devices with external
+ power supplies, ModemManager is able to prepare and configure the modems and
+ setup connections with them.
+
+Package: netbase
+Version: 6.5
+Architecture: all
+Maintainer: Marco d'Itri <md@linux.it>
+Installed-Size: 35
+Breaks: ebtables (<< 2.0.11-2)
+Replaces: ebtables (<< 2.0.11-2)
+Filename: ./netbase_6.5_all.deb
+Size: 12436
+MD5sum: fd96ad393ce05e5bb055165dd214150d
+SHA1: 13c4d9e65ee7d35f60f8b3347e2b732f7498abdf
+SHA256: 76bafa92947ebd37b0a6f9ec6570412041f56edebc1c66d323731216d318471e
+Section: admin
+Priority: important
+Multi-Arch: foreign
+Description: Basic TCP/IP networking system
+ This package provides the necessary infrastructure for basic TCP/IP based
+ networking.
+ .
+ In particular, it supplies common name-to-number mappings in /etc/services,
+ /etc/rpc, /etc/protocols and /etc/ethertypes.
+
+Package: netplan-generator
+Source: netplan.io
+Version: 1.1.2-7+rpt1
+Architecture: arm64
+Maintainer: Debian Networking Team <team+networking@tracker.debian.org>
+Installed-Size: 332
+Depends: libc6 (>= 2.34), libglib2.0-0t64 (>= 2.70.0), libnetplan1 (= 1.1.2-7+rpt1), systemd (>= 248~)
+Suggests: network-manager | wpasupplicant, openvswitch-switch, iw
+Breaks: netplan.io (<< 0.106.1-8~)
+Replaces: netplan.io (<< 0.106.1-8~)
+Filename: ./netplan-generator_1.1.2-7+rpt1_arm64.deb
+Size: 74804
+MD5sum: 3b3379376fdf0bac5e7d1841cc7af7be
+SHA1: cf803fc386e401a9728f48fb168ad38c3476672c
+SHA256: 222edf65ca379a8d6b40f18a81e4df1c5273846d9e56f1d0c9f37390c5128c8c
+Section: net
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://netplan.io/
+Description: Declarative network configuration for various backends at boot
+ Netplan reads YAML network configuration files which are written
+ by administrators, installers, cloud image instantiations, or other OS
+ deployments. During early boot it then generates backend specific
+ configuration files in /run to hand off control of devices to a particular
+ networking daemon.
+ .
+ Currently supported backends are networkd and NetworkManager.
+ .
+ This package provides a systemd-generator to configure various networking
+ daemons at boot time.
+
+Package: netplan.io
+Version: 1.1.2-7+rpt1
+Architecture: arm64
+Maintainer: Debian Networking Team <team+networking@tracker.debian.org>
+Installed-Size: 372
+Depends: python3:any, libc6 (>= 2.34), libglib2.0-0t64 (>= 2.70.0), libnetplan1 (= 1.1.2-7+rpt1), libsystemd0 (>= 243), ethtool, iproute2, netplan-generator, python3-netplan, python3-yaml, systemd (>= 248~), udev
+Recommends: python3-rich
+Suggests: systemd-resolved
+Filename: ./netplan.io_1.1.2-7+rpt1_arm64.deb
+Size: 82080
+MD5sum: 0b60f5a6765109ab40fceff2ea14011c
+SHA1: 71def78c45a5f3eab4d85ad123f28d0c3e7563fc
+SHA256: 1297a39ce7301fadf956c52362e34d8ea3aca1825b4ae4dc41577c270933f6cf
+Section: net
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://netplan.io/
+Description: Declarative network configuration for various backends at runtime
+ Netplan reads YAML network configuration files which are written
+ by administrators, installers, cloud image instantiations, or other OS
+ deployments. During early boot it then generates backend specific
+ configuration files in /run to hand off control of devices to a particular
+ networking daemon.
+ .
+ Currently supported backends are networkd and NetworkManager.
+ .
+ This package provides a runtime CLI to control the Netplan backends,
+ e.g. to re-generate configuration or apply changes.
+
+Package: network-manager
+Version: 1.52.1-1+rpt5
+Architecture: arm64
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
+Installed-Size: 8584
+Depends: libaudit1 (>= 1:2.2.1), libbluetooth3 (>= 5), libc6 (>= 2.38), libcurl3t64-gnutls (>= 7.24.0), libglib2.0-0t64 (>= 2.68.0), libgnutls30t64 (>= 3.7.2), libjansson4 (>= 2.14), libmm-glib0 (>= 1.10.0), libndp0 (>= 1.2), libnetplan1 (>= 0.106), libnewt0.52 (>= 0.52.25), libnm0 (= 1.52.1-1+rpt5), libpsl5t64 (>= 0.13.0), libreadline8t64 (>= 6.0), libselinux1 (>= 3.1~), libsystemd0 (>= 209), libteamdctl0 (>= 1.9), libudev1 (>= 183), netplan.io (>= 0.106~), default-dbus-system-bus | dbus-system-bus, adduser
+Recommends: ppp, dnsmasq-base, modemmanager, wireless-regdb, wpasupplicant, libpam-systemd, polkitd, udev, network-manager-l10n
+Suggests: libteam-utils, iptables
+Breaks: ppp (>= 2.5.2-2~), ppp (<< 2.5.2-1+~)
+Filename: ./network-manager_1.52.1-1+rpt5_arm64.deb
+Size: 3119584
+MD5sum: 53a296d11ac35dcd669ad4a5487e55ac
+SHA1: 28a503077e248db096aba2fe60c7d962bd9e9b1b
+SHA256: e9dec84e5cb0e137898edc9fc45114823f7f9cad08b9fb461c574e685a2cb852
+Section: net
+Priority: optional
+Homepage: https://networkmanager.dev/
+Description: network management framework (daemon and userspace tools)
+ NetworkManager is a system network service that manages your network devices
+ and connections, attempting to keep active network connectivity when
+ available. It manages ethernet, Wi-Fi, mobile broadband (WWAN), and PPPoE
+ devices, and provides VPN integration with a variety of different VPN
+ services.
+ .
+ This package provides the userspace daemons and a command line interface to
+ interact with NetworkManager.
+ .
+ Optional dependencies:
+  * ppp: Required for establishing dial-up connections (e.g. via GSM).
+  * dnsmasq-base/iptables: Required for creating Ad-hoc connections and
+    connection sharing.
+  * libteam-utils: Network Team driver allows multiple network interfaces to be
+    teamed together and act like a single one. This process is called "ethernet
+    bonding", "channel teaming" or "link aggregation".
+
+Package: openssh-client
+Source: openssh
+Version: 1:10.0p1-7+deb13u4
+Architecture: arm64
+Maintainer: Debian OpenSSH Maintainers <debian-ssh@lists.debian.org>
+Installed-Size: 5323
+Depends: adduser, init-system-helpers (>= 1.66~), passwd, libc6 (>= 2.38), libedit2 (>= 2.11-20080614-0), libfido2-1 (>= 1.8.0), libgssapi-krb5-2 (>= 1.17), libselinux1 (>= 3.1~), libssl3t64 (>= 3.0.0), zlib1g (>= 1:1.1.4)
+Recommends: xauth
+Suggests: keychain, libpam-ssh, monkeysphere, ssh-askpass
+Conflicts: sftp
+Breaks: openssh-sk-helper
+Replaces: openssh-sk-helper, ssh, ssh-krb5
+Provides: ssh-client
+Filename: ./openssh-client_1%3a10.0p1-7+deb13u4_arm64.deb
+Size: 926832
+MD5sum: 40b1983eacc2be439888e235b39e5658
+SHA1: a11a3a99492a69b6cfa862dfb1197334ca08bce3
+SHA256: e900c13c9a5267714fc2c2c1f369fe4a667c7dd4031266b1480250320f0bfcfb
+Section: net
+Priority: standard
+Multi-Arch: foreign
+Homepage: https://www.openssh.com/
+Description: secure shell (SSH) client, for secure access to remote machines
+ This is the portable version of OpenSSH, a free implementation of
+ the Secure Shell protocol as specified by the IETF secsh working
+ group.
+ .
+ Ssh (Secure Shell) is a program for logging into a remote machine
+ and for executing commands on a remote machine.
+ It provides secure encrypted communications between two untrusted
+ hosts over an insecure network. X11 connections and arbitrary TCP/IP
+ ports can also be forwarded over the secure channel.
+ It can be used to provide applications with a secure communication
+ channel.
+ .
+ This package provides the ssh, scp and sftp clients, the ssh-agent
+ and ssh-add programs to make public key authentication more convenient,
+ and the ssh-keygen, ssh-keyscan, ssh-copy-id and ssh-argv0 utilities.
+ .
+ In some countries it may be illegal to use any encryption at all
+ without a special permit.
+ .
+ ssh replaces the insecure rsh, rcp and rlogin programs, which are
+ obsolete for most purposes.
+
+Package: openssl
+Version: 3.5.10-1~deb13u1+rpt1
+Architecture: arm64
+Maintainer: Debian OpenSSL Team <pkg-openssl-devel@alioth-lists.debian.net>
+Installed-Size: 2571
+Depends: libc6 (>= 2.34), libssl3t64 (>= 3.5.0)
+Suggests: ca-certificates
+Filename: ./openssl_3.5.10-1~deb13u1+rpt1_arm64.deb
+Size: 1587020
+MD5sum: 6a6e46c5290629c19d28818f4448932b
+SHA1: 1c1b9d7f54b09aae33e6d3972e77e12ee6cea22f
+SHA256: ec0ae0aa3e52716d1aa05da16e7aaf96b58984c2a31cdd52e9df1ee5a36fec9c
+Section: utils
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://openssl-library.org
+Description: Secure Sockets Layer toolkit - cryptographic utility
+ This package is part of the OpenSSL project's implementation of the SSL
+ and TLS cryptographic protocols for secure communication over the
+ Internet.
+ .
+ It contains the general-purpose command line binary /usr/bin/openssl,
+ useful for cryptographic operations such as:
+  * creating RSA, DH, and DSA key parameters;
+  * creating X.509 certificates, CSRs, and CRLs;
+  * calculating message digests;
+  * encrypting and decrypting with ciphers;
+  * testing SSL/TLS clients and servers;
+  * handling S/MIME signed or encrypted mail.
+
+Package: openssl-provider-legacy
+Source: openssl
+Version: 3.5.10-1~deb13u1+rpt1
+Architecture: arm64
+Maintainer: Debian OpenSSL Team <pkg-openssl-devel@alioth-lists.debian.net>
+Installed-Size: 425
+Depends: libc6 (>= 2.17), libssl3t64 (>= 3.0.3)
+Breaks: libssl3 (<< 3.3.1-5), libssl3t64 (<< 3.3.1-5)
+Replaces: libssl3 (<< 3.3.1-5), libssl3t64 (<< 3.3.1-5)
+Filename: ./openssl-provider-legacy_3.5.10-1~deb13u1+rpt1_arm64.deb
+Size: 334072
+MD5sum: b15d30e1f291febede66d8d82755e96b
+SHA1: 10baeee2080d646614c331599ea88882a3e43d5f
+SHA256: 9c44c68fa917e5f75b89279a81e7fe909d14bb501493a415cf859a084b3250d1
+Section: utils
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://openssl-library.org
+Description: Secure Sockets Layer toolkit - cryptographic utility
+ This package is part of the OpenSSL project's implementation of the SSL
+ and TLS cryptographic protocols for secure communication over the
+ Internet.
+ .
+ This package contains the legacy provider. The OpenSSL legacy provider
+ supplies OpenSSL implementations of algorithms that have been deemed legacy.
+ Such algorithms have commonly fallen out of use, have been deemed insecure by
+ the cryptography community, or something similar.
+ For details see OSSL_PROVIDER-legacy man page.
+
+Package: openvpn
+Version: 2.6.14-1+deb13u4
+Architecture: arm64
+Maintainer: Bernhard Schmidt <berni@debian.org>
+Installed-Size: 1910
+Depends: debconf (>= 0.5) | debconf-2.0, libc6 (>= 2.38), libcap-ng0 (>= 0.7.9), liblz4-1 (>= 0.0~r130), liblzo2-2 (>= 2.02), libnl-3-200 (>= 3.2.7), libnl-genl-3-200 (>= 3.2.7), libpam0g (>= 0.99.7.1), libpkcs11-helper1t64 (>= 1.28), libssl3t64 (>= 3.4.0), libsystemd0
+Recommends: easy-rsa
+Suggests: openssl, resolvconf, openvpn-dco-dkms, openvpn-systemd-resolved
+Filename: ./openvpn_2.6.14-1+deb13u4_arm64.deb
+Size: 630116
+MD5sum: 60eb6b6d83544cb03eb014bf38f9a71b
+SHA1: 4c8f2afa5f045b8ed4a0c4843ff36614132e745e
+SHA256: 375987baeaeb9860efff54d10afdbd83faafe4c1a4626aa93f5bbac187d28af3
+Section: net
+Priority: optional
+Homepage: https://openvpn.net/
+Description: virtual private network daemon
+ OpenVPN is an application to securely tunnel IP networks over a
+ single UDP or TCP port. It can be used to access remote sites, make
+ secure point-to-point connections, enhance wireless security, etc.
+ .
+ OpenVPN uses all of the encryption, authentication, and certification
+ features provided by the OpenSSL library (any cipher, key size, or
+ HMAC digest).
+ .
+ OpenVPN may use static, pre-shared keys or TLS-based dynamic key exchange. It
+ also supports VPNs with dynamic endpoints (DHCP or dial-up clients), tunnels
+ over NAT or connection-oriented stateful firewalls (such as Linux's iptables).
+
+Package: perl
+Version: 5.40.1-6+deb13u1
+Architecture: arm64
+Maintainer: Niko Tyni <ntyni@debian.org>
+Installed-Size: 841
+Depends: perl-base (= 5.40.1-6+deb13u1), perl-modules-5.40 (>= 5.40.1-6+deb13u1), libperl5.40 (= 5.40.1-6+deb13u1)
+Recommends: netbase
+Suggests: perl-doc, libterm-readline-gnu-perl | libterm-readline-perl-perl, make, libtap-harness-archive-perl
+Conflicts: libjson-pp-perl (<< 2.27200-2)
+Breaks: apt-show-versions (<< 0.22.10), libdist-inkt-perl (<< 0.024-5), libmarc-charset-perl (<< 1.35-3), libperl-dev (<< 5.24.0~), perl-doc (<< 5.40.1-1), perl-modules-5.22, perl-modules-5.24, perl-modules-5.26 (<< 5.26.2-5)
+Replaces: perl-base (<< 5.36.0-2), perl-modules (<< 5.22.0~)
+Provides: libansicolor-perl (= 5.01), libarchive-tar-perl (= 3.02.001), libattribute-handlers-perl (= 1.03), libautodie-perl (= 2.37), libcompress-raw-bzip2-perl (= 2.212), libcompress-raw-zlib-perl (= 2.212), libcompress-zlib-perl (= 2.212), libcpan-meta-perl (= 2.150010), libcpan-meta-requirements-perl (= 2.143), libcpan-meta-yaml-perl (= 0.018), libdigest-md5-perl (= 2.58.01), libdigest-perl (= 1.20), libdigest-sha-perl (= 6.04), libencode-perl (= 3.21), libexperimental-perl (= 0.032), libextutils-cbuilder-perl (= 0.280240), libextutils-command-perl (= 7.70), libextutils-install-perl (= 2.22), libextutils-parsexs-perl (= 3.510000), libfile-spec-perl (= 3.9100), libhttp-tiny-perl (= 0.088), libi18n-langtags-perl (= 0.45), libio-compress-base-perl (= 2.212), libio-compress-bzip2-perl (= 2.212), libio-compress-perl (= 2.212), libio-compress-zlib-perl (= 2.212), libio-zlib-perl (= 1.15), libjson-pp-perl (= 4.16000), liblocale-maketext-perl (= 1.33), liblocale-maketext-simple-perl (= 0.21.01), libmath-bigint-perl (= 2.003002), libmath-complex-perl (= 1.6200), libmime-base64-perl (= 3.16.01), libmodule-corelist-perl (= 5.20250118.40), libmodule-load-conditional-perl (= 0.74), libmodule-load-perl (= 0.36), libmodule-metadata-perl (= 1.000038), libnet-perl (= 1:3.15), libnet-ping-perl (= 2.76), libparams-check-perl (= 0.38), libparent-perl (= 0.241), libparse-cpan-meta-perl (= 2.150010), libperl-ostype-perl (= 1.010), libpod-escapes-perl (= 1.07), libpod-simple-perl (= 3.45), libstorable-perl (= 3.32), libsys-syslog-perl (= 0.36), libterm-table-perl (= 0.018), libtest-harness-perl (= 3.48), libtest-simple-perl (= 1.302199), libtest-tester-perl (= 1.302199), libtest-use-ok-perl (= 1.302199), libtext-balanced-perl (= 2.06), libthread-queue-perl (= 3.14), libthreads-perl (= 2.40), libthreads-shared-perl (= 1.69), libtime-hires-perl (= 1.9777), libtime-local-perl (= 1.3500), libtime-piece-perl (= 1.3401.01), libunicode-collate-perl (= 1.31), libversion-perl (= 1:0.9930), libversion-requirements-perl, podlators-perl (= 5.01.02)
+Filename: ./perl_5.40.1-6+deb13u1_arm64.deb
+Size: 267732
+MD5sum: c711b0e21d61aad215e3e7eb7dc091bd
+SHA1: ca460ac8e1cc137984d8433c4ee82fd8df3ea02f
+SHA256: 7f15c34267346a0da41b9fe36d509d70dfb8d39561d275c4f4c53d429290f6d2
+Section: perl
+Priority: standard
+Multi-Arch: allowed
+Homepage: https://dev.perl.org/perl5/
+Description: Larry Wall's Practical Extraction and Report Language
+ Perl is a highly capable, feature-rich programming language with over
+ 20 years of development. Perl 5 runs on over 100 platforms from
+ portables to mainframes. Perl is suitable for both rapid prototyping
+ and large scale development projects.
+ .
+ Perl 5 supports many programming styles, including procedural,
+ functional, and object-oriented. In addition to this, it is supported
+ by an ever-growing collection of reusable modules which accelerate
+ development. Some of these modules include Web frameworks, database
+ integration, networking protocols, and encryption. Perl provides
+ interfaces to C and C++ for custom extension development.
+
+Package: perl-modules-5.40
+Source: perl
+Version: 5.40.1-6+deb13u1
+Architecture: all
+Maintainer: Niko Tyni <ntyni@debian.org>
+Installed-Size: 19993
+Depends: perl-base (>= 5.40.1-1)
+Recommends: perl (>= 5.40.1-1)
+Conflicts: perl-modules (<< 5.22.0~)
+Breaks: libansicolor-perl (<< 5.01), libarchive-tar-perl (<< 3.02.001), libattribute-handlers-perl (<< 1.03), libautodie-perl (<< 2.37), libcpan-meta-perl (<< 2.150010), libcpan-meta-requirements-perl (<< 2.143), libcpan-meta-yaml-perl (<< 0.018), libdigest-perl (<< 1.20), libexperimental-perl (<< 0.032), libextutils-cbuilder-perl (<< 0.280240), libextutils-command-perl (<< 7.70), libextutils-install-perl (<< 2.22), libextutils-parsexs-perl (<< 3.510000), libfile-spec-perl (<< 3.9100), libhttp-tiny-perl (<< 0.088), libi18n-langtags-perl (<< 0.45), libio-zlib-perl (<< 1.15), libjson-pp-perl (<< 4.16000), liblocale-maketext-perl (<< 1.33), liblocale-maketext-simple-perl (<< 0.21.01), libmath-bigint-perl (<< 2.003002), libmath-complex-perl (<< 1.6200), libmodule-corelist-perl (<< 5.20250118.40), libmodule-load-conditional-perl (<< 0.74), libmodule-load-perl (<< 0.36), libmodule-metadata-perl (<< 1.000038), libnet-perl (<< 1:3.15), libnet-ping-perl (<< 2.76), libparams-check-perl (<< 0.38), libparent-perl (<< 0.241), libparse-cpan-meta-perl (<< 2.150010), libperl-ostype-perl (<< 1.010), libpod-escapes-perl (<< 1.07), libpod-simple-perl (<< 3.45), libterm-table-perl (<< 0.018), libtest-harness-perl (<< 3.48), libtest-simple-perl (<< 1.302199), libtest-tester-perl (<< 1.302199), libtest-use-ok-perl (<< 1.302199), libtest2-suite-perl (<< 0.000162), libtext-balanced-perl (<< 2.06), libthread-queue-perl (<< 3.14), libtime-local-perl (<< 1.3500), libunicode-collate-perl (<< 1.31), libversion-perl (<< 1:0.9930), maildirsync (<< 1.2-2.1), perl (<< 5.40.1~), podlators-perl (<< 5.01.02)
+Replaces: libansicolor-perl (<< 5.01), libarchive-tar-perl (<< 3.02.001), libattribute-handlers-perl (<< 1.03), libautodie-perl (<< 2.37), libcpan-meta-perl (<< 2.150010), libcpan-meta-requirements-perl (<< 2.143), libcpan-meta-yaml-perl (<< 0.018), libdigest-perl (<< 1.20), libexperimental-perl (<< 0.032), libextutils-cbuilder-perl (<< 0.280240), libextutils-command-perl (<< 7.70), libextutils-install-perl (<< 2.22), libextutils-parsexs-perl (<< 3.510000), libfile-spec-perl (<< 3.9100), libhttp-tiny-perl (<< 0.088), libi18n-langtags-perl (<< 0.45), libio-zlib-perl (<< 1.15), libjson-pp-perl (<< 4.16000), liblocale-maketext-perl (<< 1.33), liblocale-maketext-simple-perl (<< 0.21.01), libmath-bigint-perl (<< 2.003002), libmath-complex-perl (<< 1.6200), libmodule-corelist-perl (<< 5.20250118.40), libmodule-load-conditional-perl (<< 0.74), libmodule-load-perl (<< 0.36), libmodule-metadata-perl (<< 1.000038), libnet-perl (<< 1:3.15), libnet-ping-perl (<< 2.76), libparams-check-perl (<< 0.38), libparent-perl (<< 0.241), libparse-cpan-meta-perl (<< 2.150010), libperl-ostype-perl (<< 1.010), libpod-escapes-perl (<< 1.07), libpod-simple-perl (<< 3.45), libterm-table-perl (<< 0.018), libtest-harness-perl (<< 3.48), libtest-simple-perl (<< 1.302199), libtest-tester-perl (<< 1.302199), libtest-use-ok-perl (<< 1.302199), libtest2-suite-perl (<< 0.000162), libtext-balanced-perl (<< 2.06), libthread-queue-perl (<< 3.14), libtime-local-perl (<< 1.3500), libunicode-collate-perl (<< 1.31), libversion-perl (<< 1:0.9930), perl-base (<< 5.22.0~), perl-modules, podlators-perl (<< 5.01.02)
+Provides: perl-modules
+Filename: ./perl-modules-5.40_5.40.1-6+deb13u1_all.deb
+Size: 3013728
+MD5sum: 8898e8a6ac5bd932c35e473dcc36c0a0
+SHA1: c2434b7c6d75e490cbf036fce4d99970f50ce44f
+SHA256: 4c46cdd8f3135aa1c95f07e817f8e5d9be590687441ac1c27e3a8c49400f35ce
+Section: libs
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://dev.perl.org/perl5/
+Description: Core Perl modules
+ Architecture independent Perl modules.  These modules are part of Perl and
+ required if the `perl' package is installed.
+ .
+ Note that this package only exists to save archive space and should be
+ considered an internal implementation detail of the `perl' package.
+ Other packages should not depend on `perl-modules-5.40' directly, they
+ should use `perl' (which depends on `perl-modules-5.40') instead.
+
+Package: pipenv
+Version: 2024.0.1+ds-3
+Architecture: all
+Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 9733
+Depends: python3-certifi, python3-pkg-resources, python3-virtualenv, python3:any
+Filename: ./pipenv_2024.0.1+ds-3_all.deb
+Size: 2063368
+MD5sum: 6e2c9c32a9e6c58facb718f7856f7270
+SHA1: 90d25cf3a71fa9d9ba01da09d0470eafbb80f552
+SHA256: f7519e48146316ba20ea26fb59bbac1ea56b163a62f9b7dd61854560241f9f9d
+Section: python
+Priority: optional
+Homepage: https://github.com/pypa/pipenv
+Description: Python package manager based on virtualenv and Pipfiles
+ A tool that aims to bring the best of all packaging worlds (bundler,
+ composer, npm, cargo, yarn, etc.) to the Python world. It automatically
+ creates and manages a virtualenv for your projects, as well as adds/removes
+ packages from your Pipfile as you install/uninstall packages. It also
+ generates the ever–important Pipfile.lock, which is used to produce
+ deterministic builds.
+
+Package: polkitd
+Source: policykit-1
+Version: 126-2
+Architecture: arm64
+Maintainer: Utopia Maintenance Team <pkg-utopia-maintainers@lists.alioth.debian.org>
+Installed-Size: 701
+Depends: adduser | systemd-sysusers, default-dbus-system-bus | dbus-system-bus, default-logind | logind, xml-core (>= 0.14), libc6 (>= 2.38), libduktape207 (>= 2.0.3), libexpat1 (>= 2.0.1), libglib2.0-0t64 (>= 2.80.0), libpam0g (>= 0.99.7.1), libpolkit-agent-1-0 (= 126-2), libpolkit-gobject-1-0 (= 126-2), libsystemd0 (>= 253)
+Breaks: policykit-1 (<< 0.120-4~), polkitd-javascript (<< 121+compat0.1-3~)
+Replaces: policykit-1 (<< 0.120-4~), polkitd-javascript (<< 121+compat0.1-3~)
+Filename: ./polkitd_126-2_arm64.deb
+Size: 119368
+MD5sum: 47080d91de2e36fa45bf6b0c3a83325f
+SHA1: 557f7dc57c1c1e483dc07090d32ea625a17edfea
+SHA256: 6db47b46bb238687f63fc8dea0369377a471ddcd0b0fdcc72dba9ca2818ac772
+Section: admin
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/polkit-org/polkit/
+Description: framework for managing administrative policies and privileges
+ polkit is an application-level toolkit for defining and handling the policy
+ that allows unprivileged processes to speak to privileged processes.
+ It was previously named PolicyKit.
+ .
+ It is a framework for centralizing the decision making process with respect to
+ granting access to privileged operations for unprivileged (desktop)
+ applications.
+ .
+ In a typical use of polkit, an unprivileged application such as gnome-disks
+ sends requests via D-Bus or other inter-process communication mechanisms
+ to a privileged system service such as udisks, which asks polkitd for
+ permission to process those requests. This allows the application to carry
+ out privileged tasks without making use of setuid, which avoids several
+ common sources of security vulnerabilities.
+ .
+ This package provides the polkitd D-Bus service and supporting programs.
+ The pkexec program is not included, and can be found in the pkexec package.
+
+Package: python3
+Source: python3-defaults
+Version: 3.13.5-1
+Architecture: arm64
+Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 83
+Pre-Depends: python3-minimal (= 3.13.5-1)
+Depends: python3.13 (>= 3.13.5-1~), libpython3-stdlib (= 3.13.5-1)
+Suggests: python3-doc (>= 3.13.5-1), python3-tk (>= 3.13.5-1~), python3-venv (>= 3.13.5-1)
+Conflicts: python3-distutils
+Replaces: python3-minimal (<< 3.1.2-2)
+Provides: python3-profiler, python3-supported-max (= 3.13), python3-supported-min (= 3.13)
+Filename: ./python3_3.13.5-1_arm64.deb
+Size: 28244
+MD5sum: e0dc793adc765e706ee1f5eb029c7197
+SHA1: 66b9cc9a8247182518f6158acfe30679c72ef07e
+SHA256: 8d5be256bf3bb4f07afce1aa86f0595c6939e1a6c2ea939bdcb7b36351cbe021
+Section: python
+Priority: optional
+Multi-Arch: allowed
+Homepage: https://www.python.org/
+Description: interactive high-level object-oriented language (default python3 version)
+ Python, the high-level, interactive object oriented language,
+ includes an extensive class library with lots of goodies for
+ network programming, system administration, sounds and graphics.
+ .
+ This package is a dependency package, which depends on Debian's default
+ Python 3 version (currently v3.13).
+
+Package: python3-autocommand
+Source: python-autocommand
+Version: 2.2.2-3
+Architecture: all
+Maintainer: Jeroen Ploemen <jcfp@debian.org>
+Installed-Size: 61
+Depends: python3:any
+Filename: ./python3-autocommand_2.2.2-3_all.deb
+Size: 13608
+MD5sum: 461a1e5ba2424d2c239ca0c4ea5e3dc8
+SHA1: 1f0c6a41eb72472a2ad7b117323046ea1175519b
+SHA256: 1e62ac22ff83466228c051c6c2402a40f521646e15b5aa54cf2391206a848bad
+Section: python
+Priority: optional
+Homepage: https://github.com/Lucretiel/autocommand
+Description: library to generate argparse parsers from function signatures
+ Autocommand is a library to automatically generate and run simple argparse
+ parsers from function signatures.
+ .
+ It turns a function into a command-line program, converting the function's
+ parameter signature into command-line arguments, and automatically running
+ the function with these arguments if the module was called as __main__.
+ Usage messages, invoked with -h or --help, are also created automatically.
+
+Package: python3-certifi
+Source: python-certifi
+Version: 2025.1.31+ds-1
+Architecture: all
+Maintainer: Sebastien Delafond <seb@debian.org>
+Installed-Size: 41
+Depends: ca-certificates, python3:any
+Filename: ./python3-certifi_2025.1.31+ds-1_all.deb
+Size: 9652
+MD5sum: 65928f0c26d8e763f2e00cb706d0fe7e
+SHA1: cba83f3d5cf28d705cb2f1877a003367eb7921b0
+SHA256: 939b1a979218ec23b5f9469e2ad8a809de588f586bbaf3292b4e617d987824bd
+Section: python
+Priority: optional
+Homepage: https://github.com/certifi/python-certifi
+Description: root certificates for validating SSL certs and verifying TLS hosts (python3)
+ Certifi is a carefully curated collection of Root Certificates for
+ validating the trustworthiness of SSL certificates while verifying
+ the identity of TLS hosts. It has been extracted from the Requests
+ project.
+ .
+ The version of certifi in this Debian package is patched to return
+ the location of Debian-provided CA certificates, instead of those
+ packaged by upstream.
+ .
+ This is the python3 package.
+
+Package: python3-cffi-backend
+Source: python-cffi
+Version: 1.17.1-3
+Architecture: arm64
+Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 298
+Depends: python3 (<< 3.14), python3 (>= 3.13~), libc6 (>= 2.38), libffi8 (>= 3.4)
+Provides: python3-cffi-backend-api-9729, python3-cffi-backend-api-max (= 10495), python3-cffi-backend-api-min (= 9729)
+Filename: ./python3-cffi-backend_1.17.1-3_arm64.deb
+Size: 92952
+MD5sum: 9670d588ed3dcfa62d5fbf08ba96098f
+SHA1: 05d907eb8bd4463a9d460842fa175069ae4e7aca
+SHA256: e11e59b2bd2d17a6ac5a37b63c806518563ee5a436152a91284c5514b94d67af
+Section: python
+Priority: optional
+Multi-Arch: same
+Homepage: https://cffi.readthedocs.org/
+Description: Foreign Function Interface for Python 3 calling C code - runtime
+ Convenient and reliable way of calling C code from Python 3.
+ .
+ The aim of this project is to provide a convenient and reliable way of calling
+ C code from Python. It keeps Python logic in Python, and minimises the C
+ required. It is able to work at either the C API or ABI level, unlike most
+ other approaches, that only support the ABI level.
+ .
+ This package contains the runtime support for pre-built cffi modules.
+
+Package: python3-distlib
+Source: distlib
+Version: 0.3.9-1
+Architecture: all
+Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 1163
+Depends: python3:any
+Filename: ./python3-distlib_0.3.9-1_all.deb
+Size: 257064
+MD5sum: 134ccc95d7d34d94162c5e36da8aef16
+SHA1: ff99a8107f07d96601e45a9bbc5f6e6a021250d1
+SHA256: e463db51fa1115c68f9eadae270acb429820cc28f0a71f58121ae2af986c0b0f
+Section: python
+Priority: optional
+Homepage: https://pypi.python.org/pypi/distlib
+Description: low-level components of python distutils2/packaging
+ Distlib is a library which implements low-level functions that relate to
+ packaging and distribution of Python software. It is intended to be used
+ as the basis for third-party packaging tools.
+
+Package: python3-filelock
+Source: python-filelock
+Version: 3.18.0-1+deb13u1
+Architecture: all
+Maintainer: Sascha Steinbiss <satta@debian.org>
+Installed-Size: 65
+Depends: python3:any
+Filename: ./python3-filelock_3.18.0-1+deb13u1_all.deb
+Size: 13440
+MD5sum: ffc75cf61beaa9b42001b73ced73011b
+SHA1: 1ed7adf9104617c471f693b593d2449d64c8e6d1
+SHA256: 809dc431ac61c4b12ee4f399a510fb5aaea4e6e5f90dd44190a14d96ad40604f
+Section: python
+Priority: optional
+Homepage: https://github.com/tox-dev/filelock
+Description: platform independent file locking module
+ This package contains a single module, which implements a platform independent
+ file locking mechanism for Python. The lock includes a lock counter and is
+ thread safe. This means, when locking the same lock object twice, it will not
+ block.
+
+Package: python3-inflect
+Source: python-inflect
+Version: 7.3.1-2
+Architecture: all
+Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 145
+Depends: python3-more-itertools, python3-typeguard, python3-typing-extensions | python3-supported-min (>= 3.9), python3:any
+Filename: ./python3-inflect_7.3.1-2_all.deb
+Size: 32396
+MD5sum: d6bac5268c01bf60ac7d69b1f3872ef5
+SHA1: ef426ce534d956caaa9ebf402ba3d71842502429
+SHA256: 6c10dca4d4aa0eb0b4e16e8b62b74a073a8d22be8809c3f61c56b06fdd1451f8
+Section: python
+Priority: optional
+Homepage: https://github.com/jaraco/inflect
+Description: Generate plurals, singular nouns, ordinals, indefinite articles (Python 3)
+ The inflect Python module correctly generates plurals, singular nouns,
+ ordinals and indefinite articles. It can also convert numbers to words.
+ .
+ This package contains the Python 3 version of this module.
+
+Package: python3-jaraco.context
+Source: jaraco.context
+Version: 6.0.1-1+deb13u1
+Architecture: all
+Maintainer: Jeroen Ploemen <jcfp@debian.org>
+Installed-Size: 36
+Depends: python3-setuptools | python3-supported-min (>= 3.12), python3:any
+Filename: ./python3-jaraco.context_6.0.1-1+deb13u1_all.deb
+Size: 8492
+MD5sum: 68810a9349c09b93bbb6c5248800bf22
+SHA1: a3771cff5246256367688a76ca1defc0f55d226d
+SHA256: f909ec7b00dd96a1905322acba7cdd2df09747ceddeef6e426a97b33ab227f80
+Section: python
+Priority: optional
+Homepage: https://github.com/jaraco/jaraco.context
+Description: jaraco contextlib extensions
+ Various context managers extending functionality of Python's
+ contextlib, mostly needed as a dependency of other projects
+ involving the same upstream developer.
+
+Package: python3-jaraco.functools
+Source: python-jaraco.functools
+Version: 4.1.0-1
+Architecture: all
+Maintainer: Jeroen Ploemen <jcfp@debian.org>
+Installed-Size: 48
+Depends: python3-more-itertools, python3:any
+Filename: ./python3-jaraco.functools_4.1.0-1_all.deb
+Size: 11984
+MD5sum: ae2c3a80c590b6502457ef4c1306b4c6
+SHA1: edd6e3f96b988f5bc0eedb200863e4195fb57a51
+SHA256: f5ac3e5f79b6394191d76ea7cde9255d8bae98f639886cb981444128f6545796
+Section: python
+Priority: optional
+Homepage: https://github.com/jaraco/jaraco.functools
+Description: additional functools in the spirit of stdlib's functools
+ Jaraco.functools provides additional functools in the spirit of stdlib's
+ functools, mostly needed as a dependency of other projects by the same
+ upstream developer such as the 'tempora' module.
+
+Package: python3-minimal
+Source: python3-defaults
+Version: 3.13.5-1
+Architecture: arm64
+Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 112
+Pre-Depends: python3.13-minimal (>= 3.13.5-1~)
+Depends: dpkg (>= 1.13.20)
+Filename: ./python3-minimal_3.13.5-1_arm64.deb
+Size: 27244
+MD5sum: 5194772fa15e63a02ab686eb293e17ca
+SHA1: 9473427ce7c7cc62e7fae135e7bda6769ae04890
+SHA256: b1dff61d3e68c83c747b03399356ba707d491bcaf6e495b575d46be3143cdec8
+Section: python
+Priority: optional
+Multi-Arch: allowed
+Homepage: https://www.python.org/
+Description: minimal subset of the Python language (default python3 version)
+ This package contains the interpreter and some essential modules.  It's used
+ in the boot process for some basic tasks.
+ See /usr/share/doc/python3.13-minimal/README.Debian for a list of the modules
+ contained in this package.
+Cnf-Visible-Pkgname: python3
+
+Package: python3-more-itertools
+Source: more-itertools
+Version: 10.7.0-1
+Architecture: all
+Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 292
+Depends: python3:any
+Filename: ./python3-more-itertools_10.7.0-1_all.deb
+Size: 67416
+MD5sum: f78708d4874fdc5c7c11f422ddb349dc
+SHA1: d1834339da2a1d07fa9e7cceb2b57e483f5e5321
+SHA256: 385d785fa84261838732ec97627b4e95ec7399fc449d8a2aaaef66fb5f961c25
+Section: python
+Priority: optional
+Homepage: https://github.com/more-itertools/more-itertools/
+Description: library with routines for operating on iterables, beyond itertools (Python 3)
+ Python's itertools library is a gem - you can compose elegant solutions
+ for a variety of problems with the functions it provides.
+ More-itertools collects additional building blocks, recipes,
+ and routines for working with Python iterables.
+ .
+ This package contains the module for Python 3.
+
+Package: python3-netplan
+Source: netplan.io
+Version: 1.1.2-7+rpt1
+Architecture: arm64
+Maintainer: Debian Networking Team <team+networking@tracker.debian.org>
+Installed-Size: 193
+Depends: python3 (>= 3~), python3:any, libc6 (>= 2.17), libnetplan1 (= 1.1.2-7+rpt1), python3-cffi-backend
+Breaks: netplan.io (<< 0.107-3~)
+Replaces: netplan.io (<< 0.107-3~)
+Filename: ./python3-netplan_1.1.2-7+rpt1_arm64.deb
+Size: 36372
+MD5sum: 476a4855f0a9d468ecafb55ae6651472
+SHA1: 4c55ea2ad3846af729eba4a49493eddab5cb5e2d
+SHA256: a934df7db5ad14cde1f12dd5401133532d408235fcb262b39364454460d5b7e7
+Section: python
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://netplan.io/
+Description: Declarative network configuration Python bindings
+ Netplan reads YAML network configuration files which are written
+ by administrators, installers, cloud image instantiations, or other OS
+ deployments. During early boot it then generates backend specific
+ configuration files in /run to hand off control of devices to a particular
+ networking daemon.
+ .
+ Currently supported backends are networkd and NetworkManager.
+ .
+ This package provides a CFFI based Python bindings to libnetplan.
+
+Package: python3-packaging
+Source: python-packaging
+Version: 25.0-1
+Architecture: all
+Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 257
+Depends: python3:any
+Filename: ./python3-packaging_25.0-1_all.deb
+Size: 56568
+MD5sum: c2613ed1eb06bc2cbffaa5729f3e2306
+SHA1: 75bb370f7a4abf46f27d2f7e692ad9c0340a2c5a
+SHA256: d70c8469f6e9c6105e1ebcd3ebdc963f11dadbeddd89d2d1a2a3cb1c97d2ecbc
+Section: python
+Priority: optional
+Homepage: https://github.com/pypa/packaging
+Description: core utilities for python3 packages
+ These core utilities currently consist of:
+  - Version Handling (PEP 440)
+  - Dependency Specification (PEP 440)
+
+Package: python3-pip
+Source: python-pip
+Version: 25.1.1+dfsg-1+rpt1
+Architecture: all
+Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 10172
+Depends: ca-certificates, python3-wheel, python3:any
+Recommends: build-essential, python3-dev (>= 3.2), libjs-sphinxdoc (>= 8.1)
+Breaks: python-pip
+Replaces: python-pip
+Provides: pip
+Filename: ./python3-pip_25.1.1+dfsg-1+rpt1_all.deb
+Size: 2266054
+MD5sum: 0e4fa7622c4f40769846abe1a54cf85e
+SHA1: eae3481a18a1ec7d403304c9dd112a1711c998cf
+SHA256: 5ca866e705e1b318701697e3adabcf7ebd35d6540dbbd4fa87bbca57546c1c0f
+Section: python
+Priority: optional
+Homepage: https://pip.pypa.io/en/stable/
+Description: Python package installer
+ pip is the Python package installer.  It integrates with virtualenv, doesn't
+ do partial installs, can save package state for replaying, can install from
+ non-egg sources, and can install from version control repositories.
+ .
+ This is the Python 3 version of the package.
+
+Package: python3-pip-whl
+Source: python-pip
+Version: 25.1.1+dfsg-1+rpt1
+Architecture: all
+Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 1534
+Depends: ca-certificates
+Breaks: python-pip-whl (<< 21.3.1+dfsg-2~)
+Replaces: python-pip-whl (<< 21.3.1+dfsg-2~)
+Filename: ./python3-pip-whl_25.1.1+dfsg-1+rpt1_all.deb
+Size: 1505448
+MD5sum: 17710a178589786cd67328d574febb92
+SHA1: 8c7c341f0a41f0037951ce30db2806ab4baf5bf3
+SHA256: c778301fa1a60cabcfbf6a2669994aae57329802b4ca4acb1d0908c98daa42ec
+Section: python
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://pip.pypa.io/en/stable/
+Description: Python package installer (pip wheel)
+ pip is the Python package installer.  It integrates with virtualenv, doesn't
+ do partial installs, can save package state for replaying, can install from
+ non-egg sources, and can install from version control repositories.
+ .
+ This is the support package for the PEP 427 wheel version of the package,
+ required for using pip inside a virtual environment.
+
+Package: python3-pkg-resources
+Source: setuptools
+Version: 78.1.1-0.1
+Architecture: all
+Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 696
+Depends: python3-autocommand, python3-inflect, python3-jaraco.context, python3-jaraco.functools, python3-more-itertools, python3:any
+Suggests: python3-setuptools
+Breaks: python3-setuptools (<< 75.2)
+Replaces: python3-setuptools (<< 75.2)
+Filename: ./python3-pkg-resources_78.1.1-0.1_all.deb
+Size: 224360
+MD5sum: 0851b7ee6ed95d98ee53ce8d413cf12b
+SHA1: 00eb266dab14e105ed18f489a9f4e54a9c0c1810
+SHA256: cf8749251172abc945216cf878367f614cf91d3d9a1043ba3bacc5a74e8cc1a8
+Section: python
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://pypi.python.org/pypi/setuptools
+Description: Package Discovery and Resource Access using pkg_resources
+ The pkg_resources module provides an API for Python libraries to
+ access their resource files, and for extensible applications and
+ frameworks to automatically discover plugins.  It also provides
+ runtime support for using C extensions that are inside zipfile-format
+ eggs, support for merging packages that have separately-distributed
+ modules or subpackages, and APIs for managing Python's current
+ "working set" of active packages.
+
+Package: python3-platformdirs
+Source: platformdirs
+Version: 4.3.7-1
+Architecture: all
+Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 106
+Depends: python3:any
+Filename: ./python3-platformdirs_4.3.7-1_all.deb
+Size: 16608
+MD5sum: b27d7641a60d674fe3cc9031f4cb0600
+SHA1: 09bf7815144bdbe8bd21b459f3ccdb6252f3c0d2
+SHA256: 53e10f9029f195496f26f224f7166e9a5dceb58cc0242a9b167485bfc16a4b97
+Section: python
+Priority: optional
+Homepage: https://github.com/platformdirs/platformdirs
+Description: determining appropriate platform-specific directories (Python 3)
+ Depending on your system (Linux, Mac OS X, or Windows), you have to use
+ different directories for storing user data. platformdirs will help you choose
+ an appropriate:
+ .
+  * user data directory (user_data_dir function)
+  * user config directory (user_config_dir function)
+  * user cache directory (user_cache_dir function)
+  * site data directory (site_data_dir function)
+  * site config directory (site_config_dir function)
+  * user log directory (user_log_dir function)
+ .
+ On Linux systems, these function return directories based on the XDG Base
+ Directory Specification.
+
+Package: python3-serial
+Source: pyserial
+Version: 3.5-2
+Architecture: all
+Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 458
+Depends: python3:any
+Suggests: python3-wxgtk3.0 | python3-wxgtk
+Filename: ./python3-serial_3.5-2_all.deb
+Size: 88228
+MD5sum: 714816c3acaacaba6179d2e20647c0af
+SHA1: 9e2ce017b8f080350efdaff9375f6d346d30648f
+SHA256: 55adf00b96ef91b1d8ad935d134c341f7c3dd021a5666cd53e75f37144006a51
+Section: python
+Priority: optional
+Homepage: https://github.com/pyserial/pyserial
+Description: pyserial - module encapsulating access for the serial port
+ This module encapsulates the access for the serial port. It provides
+ back-ends for standard Python running on Windows, Linux, BSD (possibly
+ any POSIX compliant system). The module named "serial" automatically
+ selects the appropriate back-end.
+
+Package: python3-setuptools-whl
+Source: setuptools
+Version: 78.1.1-0.1
+Architecture: all
+Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 1324
+Breaks: python-pip-whl (<< 21.3.1+dfsg-2~)
+Replaces: python-pip-whl (<< 21.3.1+dfsg-2~)
+Filename: ./python3-setuptools-whl_78.1.1-0.1_all.deb
+Size: 1268108
+MD5sum: e934bc86bda1f654ec0ea5424888cbf5
+SHA1: 468cf3d650ab46d0f28d03542b09bff6d5fdf2e8
+SHA256: 0caf134e73ab90ffeaa5ce2529d73ea7d48078b2a9251ed9d1b7b514a61e9483
+Section: python
+Priority: optional
+Homepage: https://pypi.python.org/pypi/setuptools
+Description: Python Distutils Enhancements (wheel package)
+ Extensions to the python-distutils for large or complex distributions.
+ .
+ This is the support package for the PEP 427 wheel version of the package,
+ required for using setuptools inside a virtual environment.
+
+Package: python3-typeguard
+Source: python-typeguard
+Version: 4.4.2-1
+Architecture: all
+Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 167
+Depends: python3-importlib-metadata | python3-supported-min (>= 3.10), python3-typing-extensions (>= 4.10.0), python3:any
+Filename: ./python3-typeguard_4.4.2-1_all.deb
+Size: 37300
+MD5sum: bb95692610cde7b4d7fa84b7a3a3a5c5
+SHA1: 3116feab080fe5bb0f21373f7f26329cf6d13dab
+SHA256: 81e512101d7ab94e73646b9a8e4fb9b948836e3172dc5719ad3acbcde65bca01
+Section: python
+Priority: optional
+Homepage: https://github.com/agronholm/typeguard
+Description: Run-time type checker for Python
+ This library provides run-time type checking for functions defined with
+ argument type annotations. This can be done in one of three ways:
+  * calling check_argument_types() from within the function body
+  * decorating the function with @typechecked
+  * using `with TypeChecker('packagename')`
+ .
+ This package installs the library for Python 3.
+
+Package: python3-typing-extensions
+Source: python-typing-extensions
+Version: 4.13.2-1
+Architecture: all
+Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 515
+Depends: python3:any
+Filename: ./python3-typing-extensions_4.13.2-1_all.deb
+Size: 90500
+MD5sum: 560794cc31bf5189a7fedb95a2fe2eba
+SHA1: 91ba82322a896e61d4e6c18d6f4922145cff404c
+SHA256: b67662f211c35c17c74a0725bc7c8ffc3b126c650e2a2525593adee06f2bbf69
+Section: python
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://typing-extensions.readthedocs.io/en/latest/
+Description: Backported and Experimental Type Hints for Python
+ The "typing_extensions" module serves two related purposes:
+ .
+ 1. Enable use of new type system features on older Python versions.
+ 2. Enable experimentation with new type system PEPs before they are accepted
+    and added to the "typing" module.
+ .
+ "typing_extensions" is treated specially by static type checkers such as mypy
+ and pyright. Objects defined in "typing_extensions" are treated the same
+ way as equivalent forms in "typing".
+
+Package: python3-venv
+Source: python3-defaults
+Version: 3.13.5-1
+Architecture: arm64
+Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 6
+Depends: python3.13-venv (>= 3.13.5-1~), python3 (= 3.13.5-1)
+Filename: ./python3-venv_3.13.5-1_arm64.deb
+Size: 1180
+MD5sum: e770df9d79c378a41aebdb344cbeb500
+SHA1: d7985d1e03ad54b918c1c5a5dc72f59bb7c58164
+SHA256: 08d23753825316cbffb69011c9cda39a6cc4adc4d51ea808c8d68d9981573dda
+Section: python
+Priority: optional
+Multi-Arch: allowed
+Homepage: https://www.python.org/
+Description: venv module for python3 (default python3 version)
+ This package contains the venv module for the Python language (default python3
+ version).
+ .
+ The venv module provides support for creating lightweight "virtual
+ environments" with their own site directories, optionally isolated from system
+ site directories. Each virtual environment has its own Python binary (which
+ matches the version of the binary that was used to create this environment)
+ and can have its own independent set of installed Python packages in its site
+ directories.
+ .
+ This package is a dependency package, which depends on Debian's default
+ Python 3 version's venv module (currently v3.13).
+
+Package: python3-virtualenv
+Source: python-virtualenv
+Version: 20.31.2+ds-1+deb13u1
+Architecture: all
+Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 369
+Depends: python3-pip-whl, python3-setuptools-whl, python3-distlib (>= 0.3.1), python3-filelock, python3-platformdirs (<< 5), python3-platformdirs (>= 3.9.1), python3:any
+Recommends: build-essential, ca-certificates, python3-dev
+Breaks: virtualenv (<< 20.0.10)
+Replaces: virtualenv (<< 20.0.10)
+Filename: ./python3-virtualenv_20.31.2+ds-1+deb13u1_all.deb
+Size: 72892
+MD5sum: a28e14f5047b5f76d8b50c7dc8bcc688
+SHA1: 24f63a182d369f450166aaa6e235fa12ef35a959
+SHA256: a3af56f9172dceaf7ad10fb189b9021833585e8b79569a3f04a230a6d6886aa2
+Section: python
+Priority: optional
+Homepage: https://virtualenv.pypa.io/
+Description: Python virtual environment creator
+ virtualenv is a tool to create isolated Python environments, each invokable
+ with its own Python executable.  Each instance can have different sets of
+ modules, installable via pip.  Virtual Python instances can also be created
+ without root access.
+ .
+ Since Python 3.3, a subset of it has been integrated into the standard library
+ under the venv module (python3-venv in Debian).  The venv module does not
+ offer all features of this library, to name just a few more prominent ones:
+ .
+  * is slower (by not having the app-data seed method),
+  * is not as extendable,
+  * cannot create virtual environments for arbitrarily installed Python
+    versions (and automatically discover these),
+  * does not have as rich programmatic API (describe virtual environments
+    without creating them).
+ .
+ This is the Python 3 version of the library.  It includes the command line
+ script.
+
+Package: python3-wheel
+Source: wheel
+Version: 0.46.1-2
+Architecture: all
+Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 91
+Depends: python3-packaging (>= 24), python3:any
+Suggests: python3-setuptools
+Filename: ./python3-wheel_0.46.1-2_all.deb
+Size: 21672
+MD5sum: 4ce05ec511db1f20d47046ad91d67ccf
+SHA1: 2fbba653378a06d10f34f7625e38f775923995c4
+SHA256: 17b788ad15f8231e5058ed386cd6841d42b31937075b56caf4cf63263910e992
+Section: python
+Priority: optional
+Homepage: https://github.com/pypa/wheel
+Description: built-package format for Python
+ A wheel is a ZIP-format archive with a specially formatted filename and the
+ `.whl` extension.  It is designed to contain all the files for a PEP 376
+ compatible install in a way that is very close to the on-disk format.
+ .
+ The wheel project provides a `bdist_wheel` command for setuptools.  Wheel
+ files can be installed with `pip`.
+ .
+ This is the Python 3 compatible package.
+
+Package: python3-yaml
+Source: pyyaml (6.0.2-1)
+Version: 6.0.2-1+b2
+Architecture: arm64
+Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 552
+Depends: python3 (<< 3.14), python3 (>= 3.13~), python3:any, libc6 (>= 2.17), libyaml-0-2
+Filename: ./python3-yaml_6.0.2-1+b2_arm64.deb
+Size: 121812
+MD5sum: c9384ba5d38338a2f6126c17b2c462b2
+SHA1: aa06b96edf82d8a8f5159020e1f1efd1a4f4d571
+SHA256: b83a9ccdc2d1d1f2e36c7c333d36b0151cc89f1d45568e28bcab1f00c72a3498
+Section: python
+Priority: optional
+Multi-Arch: allowed
+Homepage: https://github.com/yaml/pyyaml
+Description: YAML parser and emitter for Python3
+ Python3-yaml is a complete YAML 1.1 parser and emitter for Python3.  It can
+ parse all examples from the specification. The parsing algorithm is simple
+ enough to be a reference for YAML parser implementors. A simple extension API
+ is also provided.  The package is built using libyaml for improved speed.
+
+Package: python3.13
+Version: 3.13.5-2+deb13u5
+Architecture: arm64
+Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 830
+Depends: python3.13-minimal (= 3.13.5-2+deb13u5), libpython3.13-stdlib (= 3.13.5-2+deb13u5), media-types | mime-support, tzdata
+Recommends: ca-certificates
+Suggests: python3.13-venv, python3.13-doc, binutils
+Breaks: python3-all (<< 3.6.5~rc1-1), python3-dev (<< 3.6.5~rc1-1), python3-venv (<< 3.6.5-2)
+Filename: ./python3.13_3.13.5-2+deb13u5_arm64.deb
+Size: 757492
+MD5sum: dbbe4600f7ef8c19a9efc2a7805b9d20
+SHA1: e90b38c32f727393fd06e1fa0286b9f591572770
+SHA256: 3d027394c6afd08a2663c3da588824aa9ee0c54e3c2b4382bb9f644584bc99a1
+Section: python
+Priority: optional
+Multi-Arch: allowed
+Description: Interactive high-level object-oriented language (version 3.13)
+ Python is a high-level, interactive, object-oriented language. Its 3.13 version
+ includes an extensive class library with lots of goodies for
+ network programming, system administration, sounds and graphics.
+
+Package: python3.13-minimal
+Source: python3.13
+Version: 3.13.5-2+deb13u5
+Architecture: arm64
+Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 6613
+Pre-Depends: libc6 (>= 2.38)
+Depends: libpython3.13-minimal (= 3.13.5-2+deb13u5), libexpat1 (>= 2.6.0), zlib1g (>= 1:1.2.0)
+Recommends: python3.13
+Suggests: binfmt-support
+Conflicts: binfmt-support (<< 1.1.2)
+Filename: ./python3.13-minimal_3.13.5-2+deb13u5_arm64.deb
+Size: 2008016
+MD5sum: a824432e84f3048184e80b28af6894a9
+SHA1: 788c5a742e3a4db481410cd5d6833408b4081a43
+SHA256: 95237a3ad99bf9366308e16f7c79449c9371c4cff9c883772fb7c254652467eb
+Section: python
+Priority: optional
+Multi-Arch: allowed
+Description: Minimal subset of the Python language (version 3.13)
+ This package contains the interpreter and some essential modules.  It can
+ be used in the boot process for some basic tasks.
+ See /usr/share/doc/python3.13-minimal/README.Debian for a list of the modules
+ contained in this package.
+Cnf-Visible-Pkgname: python3.13
+
+Package: python3.13-venv
+Source: python3.13
+Version: 3.13.5-2+deb13u5
+Architecture: arm64
+Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 27
+Depends: python3.13 (= 3.13.5-2+deb13u5), python3-pip-whl (>= 22.2), python3-setuptools-whl (>= 70.1)
+Breaks: python3-pip (<< 1.5.6-4)
+Filename: ./python3.13-venv_3.13.5-2+deb13u5_arm64.deb
+Size: 5476
+MD5sum: 5f15f4d48d7ec12cd3f63e4117f4a9e2
+SHA1: 1a6a8514177dae3ad65c4fad0769f5b9c22a2684
+SHA256: bc37518ea1eb198d635be16ba234239263b66daf823f3a5cb02316805b88beba
+Section: python
+Priority: optional
+Multi-Arch: allowed
+Description: Interactive high-level object-oriented language (pyvenv binary, version 3.13)
+ Python is a high-level, interactive, object-oriented language. Its 3.13 version
+ includes an extensive class library with lots of goodies for
+ network programming, system administration, sounds and graphics.
+ .
+ This package contains the pyvenv-3.13 binary.
+
+Package: readline-common
+Source: readline
+Version: 8.2-6
+Architecture: all
+Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 89
+Suggests: readline-doc
+Conflicts: libreadline-common, libreadline5 (<< 5.0-11)
+Replaces: libreadline-common, libreadline4 (<< 4.3-16), libreadline5 (<< 5.0-11)
+Filename: ./readline-common_8.2-6_all.deb
+Size: 69360
+MD5sum: 699adc544b8b12ad493f3b410ad4e4af
+SHA1: 0167929bc1df456a6491de90b1f861fb0b6a4e89
+SHA256: f77e8aa0bf0de618f11cb0b21658a4ed60f177d63b3cf26d7fc3706b6d0eaaa9
+Section: utils
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://tiswww.case.edu/php/chet/readline/rltop.html
+Description: GNU readline and history libraries, common files
+ The GNU readline library aids in the consistency of user interface
+ across discrete programs that need to provide a command line
+ interface.
+ .
+ The GNU history library provides a consistent user interface for
+ recalling lines of previously typed input.
+
+Package: sensible-utils
+Version: 0.0.25
+Architecture: all
+Maintainer: Anibal Monsalve Salazar <anibal@debian.org>
+Installed-Size: 63
+Filename: ./sensible-utils_0.0.25_all.deb
+Size: 24992
+MD5sum: 1bc74983fca8bf2f6df6f871bca29d13
+SHA1: 5eb1f900f46b7787fee2082e3bcb32ed09ccaba6
+SHA256: 873a9b73c3478cc3148cdbf5cc2084949a0a8e4fa16131d1cbc895d2f1f3470e
+Section: utils
+Priority: required
+Multi-Arch: foreign
+Description: Utilities for sensible alternative selection
+ This package provides a number of small utilities which are used
+ by programs to sensibly select and spawn an appropriate browser,
+ editor, pager, or terminal emulator.
+ .
+ The specific utilities included are: sensible-browser sensible-editor
+ sensible-pager sensible-terminal
+
+Package: sgml-base
+Version: 1.31+nmu1
+Architecture: all
+Maintainer: Debian QA Group <packages@qa.debian.org>
+Installed-Size: 65
+Suggests: sgml-base-doc
+Filename: ./sgml-base_1.31+nmu1_all.deb
+Size: 10868
+MD5sum: 43ae9a3314ef701a7a983512435ea60c
+SHA1: 1913c061c4bda862c5798c6290b2064939061b29
+SHA256: a355b832d9f0f4dc9eca1a661080db5dc118e6c435f107a5c4dd201d7af59ba8
+Section: text
+Priority: optional
+Multi-Arch: foreign
+Description: SGML infrastructure and SGML catalog file support
+ This package creates the SGML infrastructure directories and provides
+ SGML catalog file support in compliance with the current Debian SGML
+ Policy draft:
+ .
+   * infrastructure directories:
+      - /etc/sgml
+      - /usr/share/sgml/{declaration,dtd,entities,misc,stylesheet}
+      - /usr/share/local/sgml/{declaration,dtd,entities,misc,stylesheet}
+ .
+   * update-catalog(8): tool for maintaining the root SGML catalog
+     file and the package SGML catalog files in the '/etc/sgml' directory.
+
+Package: sqlite3
+Version: 3.46.1-7+deb13u2
+Architecture: arm64
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 639
+Depends: libc6 (>= 2.34), libreadline8t64 (>= 6.0), libsqlite3-0 (= 3.46.1-7+deb13u2), zlib1g (>= 1:1.2.0)
+Suggests: sqlite3-doc
+Filename: ./sqlite3_3.46.1-7+deb13u2_arm64.deb
+Size: 373184
+MD5sum: d01944ec948bda5b87a59b29ae9ddbdc
+SHA1: b7f4b3c4bda4e11dacf6600836fa28789fa24c29
+SHA256: ee924a55337dcb0a017122ccee0f7587de355154455f774eff33f09b36cdd2c6
+Section: database
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.sqlite.org/
+Description: Command line interface for SQLite 3
+ SQLite is a C library that implements an SQL database engine.
+ Programs that link with the SQLite library can have SQL database
+ access without running a separate RDBMS process.
+
+Package: sudo
+Version: 1.9.16p2-3+deb13u5
+Architecture: arm64
+Maintainer: Debian Sudo Maintainers <sudo@packages.debian.org>
+Installed-Size: 7062
+Pre-Depends: init-system-helpers (>= 1.54~)
+Depends: libapparmor1 (>= 2.7.0~beta1+bzr1772), libaudit1 (>= 1:2.2.1), libc6 (>= 2.38), libpam0g (>= 0.99.7.1), libselinux1 (>= 3.1~), libssl3t64 (>= 3.0.0), zlib1g (>= 1:1.2.0.2), libpam-modules
+Conflicts: sudo-ldap
+Replaces: sudo-ldap
+Filename: ./sudo_1.9.16p2-3+deb13u5_arm64.deb
+Size: 1993080
+MD5sum: 2a3efbee3d36b03eeecbc14804bc26d8
+SHA1: f1e928e6a06cfbbe41f7dd123bba3e85ad58d14d
+SHA256: b6ef66c7e41df53b927c3f482a6e201add10165ad69cfc856852738d699633e2
+Section: admin
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.sudo.ws/
+Description: Provide limited super user privileges to specific users
+ Sudo is a program designed to allow a sysadmin to give limited root
+ privileges to users and log root activity.  The basic philosophy is to give
+ as few privileges as possible but still allow people to get their work done.
+ .
+ This version is built with minimal shared library dependencies, use the
+ sudo-ldap package instead if you need LDAP support for sudoers.
+
+Package: systemd
+Version: 257.13-1~deb13u1
+Architecture: arm64
+Maintainer: Debian systemd Maintainers <pkg-systemd-maintainers@lists.alioth.debian.org>
+Installed-Size: 13327
+Pre-Depends: libc6 (>= 2.38), libsystemd-shared (= 257.13-1~deb13u1)
+Depends: libacl1 (>= 2.2.23), libapparmor1 (>= 2.13), libc6 (>= 2.41), libmount1 (>= 2.30), libpam0g (>= 0.99.7.1), libseccomp2 (>= 2.3.1), libselinux1 (>= 3.1~), libssl3t64 (>= 3.4.0), libsystemd0 (= 257.13-1~deb13u1), mount
+Recommends: default-dbus-system-bus | dbus-system-bus, linux-sysctl-defaults, systemd-timesyncd | time-daemon, systemd-cryptsetup
+Suggests: systemd-container, systemd-homed, systemd-userdbd, systemd-boot, systemd-resolved, systemd-repart, libtss2-tcti-device0, polkitd
+Conflicts: consolekit, libpam-ck-connector, opensysusers (<< 0.7.3-4.1~), systemd-shim
+Breaks: dracut-core (<< 102-2~), less (<< 563), sicherboot (<< 0.1.6)
+Provides: systemd-sysusers (= 257.13-1~deb13u1), systemd-tmpfiles (= 257.13-1~deb13u1)
+Filename: ./systemd_257.13-1~deb13u1_arm64.deb
+Size: 2921364
+MD5sum: 40442a42afffc12c3d63a30a15b6b413
+SHA1: d7b0a8e759f444d3b456b0baeba7887ae8d48c37
+SHA256: dcc3ba37f0488ecd513820035b4efc300e198849f5b6437a9bac9c2f307149ab
+Section: admin
+Priority: important
+Multi-Arch: foreign
+Homepage: https://systemd.io
+Description: system and service manager
+ systemd is a system and service manager for Linux. It provides aggressive
+ parallelization capabilities, uses socket and D-Bus activation for starting
+ services, offers on-demand starting of daemons, keeps track of processes using
+ Linux control groups, maintains mount and automount points and implements an
+ elaborate transactional dependency-based service control logic.
+ .
+ Installing the systemd package will not switch your init system unless you
+ boot with init=/lib/systemd/systemd or install systemd-sysv in addition.
+
+Package: systemd-sysv
+Source: systemd
+Version: 257.13-1~deb13u1
+Architecture: arm64
+Protected: yes
+Maintainer: Debian systemd Maintainers <pkg-systemd-maintainers@lists.alioth.debian.org>
+Installed-Size: 97
+Pre-Depends: systemd
+Depends: systemd (= 257.13-1~deb13u1)
+Recommends: libpam-systemd, libnss-systemd
+Conflicts: bfh-container (<< 20211009-22~), file-rc, initscripts, insserv, molly-guard (<< 0.8.2~), orphan-sysvinit-scripts, progress-linux-container (<< 20221002-11~), startpar, systemd-shim, sysv-rc, sysvinit-core
+Replaces: sysvinit-core
+Filename: ./systemd-sysv_257.13-1~deb13u1_arm64.deb
+Size: 64880
+MD5sum: b51f5b15c68dcc615d83492cc839ac00
+SHA1: 7fc7d1967ab60582f4444630d59b338365525991
+SHA256: af3c883fabc97850c7afe9489a9e1808b4db2d9cfdc4dc1639da9e1b0356c97b
+Section: admin
+Priority: important
+Multi-Arch: foreign
+Homepage: https://systemd.io
+Description: system and service manager - SysV compatibility symlinks
+ This package provides manual pages and compatibility symlinks needed for
+ systemd to replace sysvinit.
+ .
+ Installing systemd-sysv will overwrite /sbin/init with a symlink to systemd.
+
+Package: udev
+Source: systemd
+Version: 257.13-1~deb13u1
+Architecture: arm64
+Maintainer: Debian systemd Maintainers <pkg-systemd-maintainers@lists.alioth.debian.org>
+Installed-Size: 10669
+Depends: libblkid1 (>= 2.37.2), libc6 (>= 2.38), libsystemd-shared (= 257.13-1~deb13u1), systemd | systemd-standalone-sysusers | systemd-sysusers, libkmod2, libudev1 (= 257.13-1~deb13u1)
+Conflicts: systemd (<< 255~rc1-4~)
+Breaks: systemd (<< 257.13-1~deb13u1)
+Replaces: systemd (<< 255~rc1-4~)
+Filename: ./udev_257.13-1~deb13u1_arm64.deb
+Size: 1397196
+MD5sum: 1d0403e80ac7b8db6103593dbed536a1
+SHA1: 39ed500eb48d2c8283b8b8c4f18cddee0d179d3d
+SHA256: eed77ec245475039937d5c2d5ae3bbd7241420f21277a2edbb28c60cf9fec1ca
+Section: admin
+Priority: important
+Multi-Arch: foreign
+Homepage: https://systemd.io
+Description: /dev/ and hotplug management daemon
+ udev is a daemon which dynamically creates and removes device nodes from
+ /dev/, handles hotplug events and loads drivers at boot time.
+
+Package: xml-core
+Version: 0.19
+Architecture: all
+Maintainer: Debian QA Group <packages@qa.debian.org>
+Installed-Size: 114
+Depends: sed (>= 4.1.2-8), sgml-base (>= 1.28)
+Suggests: debhelper (>= 9.20120909)
+Filename: ./xml-core_0.19_all.deb
+Size: 20088
+MD5sum: b1fe670f77b70913841f57320e5de8a3
+SHA1: b5df702590c82331567ad92c6ee837a962c8826c
+SHA256: 079ec5e10b1c49aa23a6c53ae8e55e33aec121d1c87a131d2172bdabc3f4030e
+Section: text
+Priority: optional
+Multi-Arch: foreign
+Description: XML infrastructure and XML catalog file support
+ This package creates the XML infrastructure directories and provides
+ XML catalog file support in compliance with the current Debian XML
+ Policy draft:
+ .
+   * infrastructure directories:
+      - /etc/xml
+      - /usr/share/xml/{declaration,entities,misc,schema}
+      - /usr/local/share/xml/{declaration,entities,misc,schema}
+ .
+   * XML catalog schema: OASIS XML Catalog Committee Specification 1.0
+ .
+   * update-xmlcatalog(8): tool for maintaining the root XML catalog
+     file and the package XML catalog files in the '/etc/xml' directory
+     as well as local XML catalog files.
+ .
+   * dh_installxmlcatalogs(1): debhelper tool for installing local XML
+     catalog files and registering XML entities in package XML catalog
+     files and the root XML catalog file (requires debhelper package)
+
