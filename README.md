@@ -46,6 +46,30 @@ from `brdmaker/newvmi` (branch `claude/keen-ptolemy-fh78ll` until it is merged),
 your git credentials, into a temporary directory it deletes afterwards. Files over 95 MB are split into `.part-aa`, `.part-ab`, ... because
 GitHub refuses files over 100 MB. Expect roughly 2 GB in total.
 
+## Versions
+
+The fetch is pinned by lock files in newvmi (`newvmi_gw/image/`):
+
+| lock | pins |
+|---|---|
+| `stack/images.lock` | every Docker image by registry digest (and the certificates image's base) |
+| `chroot/packages.lock` | every `.deb` by exact version; Debian from snapshot.debian.org at a fixed time; the container that resolves them by digest |
+| `base.lock` | the RAK PiOS image: URL and sha256 |
+
+With the same locks a fetch gets the same files, or stops and names what moved. Two
+limits: the Raspberry Pi archive keeps no old versions (Debian's snapshot does), and the
+certificates image installs Alpine packages from a live repository. For those, the
+files committed on this branch are the reproducible copy: a build from a given commit
+here is always the same.
+
+To move to newer versions, fetch with `--update`, then commit the files in
+`deps/locks/` into newvmi:
+
+```bash
+./update_deps.sh --update                              # everything
+./update_deps.sh --update --skip-docker --skip-rakpios # only the Debian packages
+```
+
 ## On the build machine
 
 ```bash

@@ -19,6 +19,8 @@
 #                    secrets and this repository is PUBLIC.
 #   --rakpios-image  RAK PiOS release image (.img.xz or .zip), a file or a URL;
 #                    default: the newest release asset of RAKWireless/rakpios
+#   --update         resolve the newest versions instead of the locked ones, and write
+#                    new lock files to deps/locks/ (commit them into newvmi_gw/image)
 #   --commit         commit each group (debs, docker, rakpios) separately, ready to
 #                    push one commit at a time (GitHub refuses a push over 2 GB)
 #
@@ -31,12 +33,19 @@
 #   deps/SHA256SUMS      checksums of the whole files (also per group); files over
 #                        95 MB are split into .part-aa, .part-ab, ...
 #   deps/MANIFEST        what was fetched, when, from which newvmi commit
+#   deps/locks/          the versions this fetch used, as lock files
+#
+# Versions come from newvmi's lock files (newvmi_gw/image/...): stack/images.lock
+# (Docker images by digest), chroot/packages.lock (every .deb version, Debian from
+# snapshot.debian.org at a fixed time) and base.lock (RAK PiOS image URL + sha256).
+# A fetch with the same locks gets the same files, or fails and says which one moved.
+# Without a lock file (or with --update) that part resolves the newest versions.
 #
 # Rebuild the whole files on the build machine with ./assemble.sh.
 #
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-NEWVMI=""; NEWVMI_REF="claude/keen-ptolemy-fh78ll"; RAKIMG=""; DO_DOCKER=1; DO_DEBS=1; DO_RAK=1; COMMIT=0
+NEWVMI=""; NEWVMI_REF="claude/keen-ptolemy-fh78ll"; RAKIMG=""; DO_DOCKER=1; DO_DEBS=1; DO_RAK=1; COMMIT=0; UPDATE=0
 while [ $# -gt 0 ]; do
     case "$1" in
         --newvmi) NEWVMI="$2"; shift ;;
@@ -46,6 +55,7 @@ while [ $# -gt 0 ]; do
         --skip-debs) DO_DEBS=0 ;;
         --skip-rakpios) DO_RAK=0 ;;
         --commit) COMMIT=1 ;;
+        --update) UPDATE=1 ;;
         -h|--help) sed -n '2,37p' "$0"; exit 0 ;;
         *) echo "unknown option: $1" >&2; exit 2 ;;
     esac
@@ -106,34 +116,78 @@ if [ "$DO_DEBS" -eq 1 ]; then
     # SHA-1 binding that trixie's apt has rejected since 2026-02-01.
     cp "$HERE/keys/raspberrypi-archive-keyring.pgp" "$WORK/keys/"
     PKGS="$(grep -vE '^[[:space:]]*(#|$)' "$IMGDIR/chroot/packages.txt" | tr '\n' ' ')"
-    echo "packages: $PKGS"
-    # A clean container downloads the full dependency closure: a superset of what the
-    # RAK PiOS image lacks. apt in the image takes only what it needs.
+    PLOCK="$IMGDIR/chroot/packages.lock"
+    if [ "$UPDATE" -eq 0 ] && [ -f "$PLOCK" ]; then
+        MODE=use
+        SNAP="$(awk '/^# debian-snapshot:/ {print $3}' "$PLOCK")"
+        CONTAINER="$(awk '/^# container:/ {print $3}' "$PLOCK")"
+        [ -n "$SNAP" ] && [ -n "$CONTAINER" ] || die "$PLOCK lacks its debian-snapshot or container line"
+        grep -vE '^[[:space:]]*(#|$)' "$PLOCK" > "$WORK/keys/want"
+        echo "locked: $(wc -l < "$WORK/keys/want" | tr -d ' ') packages, Debian as of $SNAP"
+    else
+        MODE=update
+        SNAP="$(date -u +%Y%m%dT%H%M%SZ)"
+        CONTAINER=debian:trixie
+        echo "$PKGS" | tr ' ' '\n' | grep . > "$WORK/keys/want"
+        echo "resolving the newest versions (Debian as of $SNAP): $PKGS"
+    fi
+    # The container is pinned too: what is already installed in it decides which
+    # dependencies get downloaded.
     for n in 1 2 3 4 5 6 7 8; do        # anonymous Docker Hub pulls are rate limited
-        docker pull -q --platform linux/arm64 debian:trixie >/dev/null 2>&1 && break
-        [ "$n" -eq 8 ] && die "cannot pull debian:trixie from Docker Hub"
-        echo "    Docker Hub refused debian:trixie (rate limit?); retrying in 10 minutes ($n/7)"; sleep 600
+        docker pull -q --platform linux/arm64 "$CONTAINER" >/dev/null 2>&1 && break
+        [ "$n" -eq 8 ] && die "cannot pull $CONTAINER from Docker Hub"
+        echo "    Docker Hub refused $CONTAINER (rate limit?); retrying in 10 minutes ($n/7)"; sleep 600
     done
-    docker run --rm --platform linux/arm64 -e PKGS="$PKGS" \
-        -v "$DEPS/debs:/out" -v "$WORK/keys:/keys:ro" debian:trixie bash -euc '
-        echo "deb [signed-by=/keys/raspberrypi-archive-keyring.pgp] http://archive.raspberrypi.com/debian trixie main" \
-            > /etc/apt/sources.list.d/raspi.list
+    if [ "$MODE" = update ]; then
+        CONTAINER="$(docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' debian:trixie | grep -m1 'debian@')"
+    fi
+    # Debian comes from snapshot.debian.org at $SNAP, so the same lock always finds the
+    # same versions. The Raspberry Pi archive has no snapshots and drops old versions:
+    # if a locked one is gone, the error names it (the deps branch still has the file).
+    docker run --rm --platform linux/arm64 -e SNAP="$SNAP" -e MODE="$MODE" \
+        -v "$DEPS/debs:/out" -v "$WORK/keys:/keys:ro" "$CONTAINER" bash -euc '
+        rm -f /etc/apt/sources.list.d/*.sources /etc/apt/sources.list
+        S=http://snapshot.debian.org/archive
+        {
+            echo "deb [check-valid-until=no] $S/debian/$SNAP trixie main"
+            echo "deb [check-valid-until=no] $S/debian/$SNAP trixie-updates main"
+            echo "deb [check-valid-until=no] $S/debian-security/$SNAP trixie-security main"
+            echo "deb [signed-by=/keys/raspberrypi-archive-keyring.pgp] http://archive.raspberrypi.com/debian trixie main"
+        } > /etc/apt/sources.list
         export DEBIAN_FRONTEND=noninteractive
-        apt-get update -q
-        # shellcheck disable=SC2086
-        apt-get install -y -q --download-only --no-install-recommends $PKGS
+        apt-get -o Acquire::Retries=5 update -q
+        # shellcheck disable=SC2046
+        apt-get -o Acquire::Retries=5 install -y -q --download-only --no-install-recommends $(cat /keys/want)
         cp /var/cache/apt/archives/*.deb /out/
+        cd /out
+        for d in *.deb; do dpkg-deb -f "$d" Package Version | paste -sd= | sed "s/^Package: //; s/=Version: /=/"; done \
+            | sort > /tmp/got
+        if [ "$MODE" = use ] && ! diff -u /keys/want /tmp/got > /tmp/diff; then
+            echo "ERROR: the download differs from packages.lock:" >&2; cat /tmp/diff >&2; exit 1
+        fi
+        cp /tmp/got /out/.lock-body
         apt-get install -y -q --no-install-recommends dpkg-dev >/dev/null
-        cd /out && dpkg-scanpackages -m . /dev/null > Packages 2>/dev/null && gzip -kf Packages
+        dpkg-scanpackages -m . /dev/null > Packages 2>/dev/null && gzip -kf Packages
         echo "$(ls /out/*.deb | wc -l) packages"'
+    mkdir -p "$DEPS/locks"
+    {
+        echo "# Debian packages for newvmi_gw/image/chroot/packages.txt, arm64: every .deb, exact version."
+        echo "# Written by fetch_deps_macos.sh --update $(date -u +%Y-%m-%dT%H:%M:%SZ)."
+        echo "# debian-snapshot: $SNAP"
+        echo "# container: $CONTAINER"
+        cat "$DEPS/debs/.lock-body"
+    } > "$DEPS/locks/packages.lock"
+    rm -f "$DEPS/debs/.lock-body"
 fi
 
 # --- 2. Docker images -----------------------------------------------------------------
 if [ "$DO_DOCKER" -eq 1 ]; then
     log "Docker images (linux/arm64)"
     rm -rf "$DEPS/docker"; mkdir -p "$DEPS/docker"
-    STACK_IMAGES_ONLY=1 "$IMGDIR/stack/prepare_stack.sh" "$WORK/stack"
-    gzip -c "$WORK/stack/docker-images.tar" > "$DEPS/docker/docker-images.tar.gz"
+    STACK_IMAGES_ONLY=1 STACK_LOCK="$( [ "$UPDATE" -eq 1 ] && echo update || true )" \
+        "$IMGDIR/stack/prepare_stack.sh" "$WORK/stack"
+    mkdir -p "$DEPS/locks"; cp "$WORK/stack/images.lock" "$DEPS/locks/images.lock"
+    gzip -n -c "$WORK/stack/docker-images.tar" > "$DEPS/docker/docker-images.tar.gz"
     cp "$WORK/stack/images.lock" "$DEPS/docker/images.lock"
     rm -rf "$WORK/stack"
 fi
@@ -141,6 +195,13 @@ fi
 # --- 3. RAK PiOS base image ---------------------------------------------------------
 if [ "$DO_RAK" -eq 1 ]; then
     log "RAK PiOS base image"
+    BLOCK="$IMGDIR/base.lock"
+    WANT_SHA=""
+    if [ "$UPDATE" -eq 0 ] && [ -f "$BLOCK" ]; then
+        WANT_SHA="$(awk '$1=="sha256" {print $2}' "$BLOCK")"
+        [ -n "$RAKIMG" ] || RAKIMG="$(awk '$1=="url" {print $2}' "$BLOCK")"
+        echo "locked: $RAKIMG"
+    fi
     if [ -z "$RAKIMG" ]; then
         RAKIMG="$(curl -fsSL https://api.github.com/repos/RAKWireless/rakpios/releases/latest \
             | grep -oE '"browser_download_url": *"[^"]+\.(img\.xz|zip)"' | head -1 | sed -E 's/.*"(https[^"]+)"/\1/')" || true
@@ -151,6 +212,16 @@ if [ "$DO_RAK" -eq 1 ]; then
         http://*|https://*) echo "downloading $RAKIMG"; curl -fL --progress-bar -o "$DEPS/rakpios/$(basename "$RAKIMG")" "$RAKIMG" ;;
         *) [ -f "$RAKIMG" ] || die "$RAKIMG not found"; cp "$RAKIMG" "$DEPS/rakpios/" ;;
     esac
+    GOT_SHA="$(shasum -a 256 "$DEPS/rakpios/$(basename "$RAKIMG")" | awk '{print $1}')"
+    if [ -n "$WANT_SHA" ] && [ "$GOT_SHA" != "$WANT_SHA" ]; then
+        die "$(basename "$RAKIMG") has sha256 $GOT_SHA, base.lock says $WANT_SHA"
+    fi
+    mkdir -p "$DEPS/locks"
+    {
+        echo "# RAK PiOS base image of the newvmi gateway image."
+        echo "url $( case "$RAKIMG" in http*) echo "$RAKIMG" ;; *) echo "(local file) $(basename "$RAKIMG")" ;; esac )"
+        echo "sha256 $GOT_SHA"
+    } > "$DEPS/locks/base.lock"
 fi
 
 # --- checksums, split, manifest -----------------------------------------------------
@@ -185,6 +256,7 @@ done
     fi
     if [ -f docker/images.lock ]; then echo "docker:"; sed 's/^/  /' docker/images.lock; fi
     if [ -d rakpios ]; then echo "rakpios:   $(grep -v SHA256SUMS rakpios/SHA256SUMS | awk '{print $2}' | xargs -n1 basename | tr '\n' ' ')"; fi
+    echo "versions:  $( [ "$UPDATE" -eq 1 ] && echo "newest (--update): new lock files in deps/locks/" || echo "from newvmi's lock files where present (copies in deps/locks/)" )"
 } > MANIFEST
 cat MANIFEST
 du -sh "$DEPS"
@@ -198,7 +270,7 @@ if [ "$COMMIT" -eq 1 ]; then
         git add -A "deps/$g"
         git diff --cached --quiet || git commit -q -m "deps: $g ($(date -u +%Y-%m-%d), newvmi $NEWVMI_REV)"
     done
-    git add deps/SHA256SUMS deps/MANIFEST
+    git add deps/SHA256SUMS deps/MANIFEST deps/locks
     git diff --cached --quiet || git commit -q -m "deps: checksums and manifest"
     git log --oneline -6
     cat <<'EOF'
