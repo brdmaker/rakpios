@@ -28,6 +28,20 @@ fi
 
 echo
 echo "== pushing (one commit at a time: GitHub refuses a single push over 2 GB)"
+# Push with whatever GitHub login this Mac has, never a password prompt: the gh CLI's
+# login, else an SSH key, else git's own HTTPS credentials (macOS Keychain).
+export GIT_TERMINAL_PROMPT=0
+export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new"
+if command -v gh >/dev/null && gh auth status >/dev/null 2>&1; then
+    PUSH_TO=(-c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin)
+    echo "   login: gh"
+elif ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -T git@github.com 2>&1 | grep -q "successfully authenticated"; then
+    PUSH_TO=(push git@github.com:brdmaker/rakpios.git)
+    echo "   login: SSH key"
+else
+    PUSH_TO=(push origin)
+    echo "   login: git credential helper"
+fi
 git fetch -q origin "$BRANCH"
 commits="$(git rev-list --reverse "origin/$BRANCH..HEAD")"
 if [ -z "$commits" ]; then
@@ -39,8 +53,9 @@ for c in $commits; do
     n=$((n + 1))
     echo "[$n/$total] $(git log -1 --format='%h %s' "$c")"
     for try in 1 2 3; do
-        git push -q origin "${c}:refs/heads/${BRANCH}" && break
-        [ "$try" -eq 3 ] && { echo "ERROR: push failed three times; rerun ./update_deps.sh to continue." >&2; exit 1; }
+        git "${PUSH_TO[@]}" -q "${c}:refs/heads/${BRANCH}" && break
+        [ "$try" -eq 3 ] && { echo "ERROR: push failed three times; rerun ./update_deps.sh --push-only to continue." >&2
+                              echo "       No GitHub login? Run 'gh auth login' once, or add an SSH key to GitHub." >&2; exit 1; }
         echo "   push failed, retrying in 30 s"; sleep 30
     done
 done
