@@ -7,12 +7,16 @@
 # Run on a Mac with Docker Desktop (Apple silicon runs the arm64 images natively;
 # Intel Macs emulate them). Works with macOS's own bash 3.2; needs no Homebrew.
 #
-#   ./fetch_deps_macos.sh --newvmi ~/src/newvmi [--rakpios-image FILE|URL]
-#                         [--skip-docker] [--skip-debs] [--skip-rakpios] [--commit]
+#   ./fetch_deps_macos.sh [--commit] [--newvmi PATH | --newvmi-ref BRANCH]
+#                         [--rakpios-image FILE|URL]
+#                         [--skip-docker] [--skip-debs] [--skip-rakpios]
 #
-#   --newvmi         your newvmi checkout: the compose file, the package list and the
-#                    stack script are read from it (nothing from it is written here;
-#                    the compose file holds secrets and this repository is PUBLIC)
+#   --newvmi         a newvmi checkout to read the compose file, the package list and
+#                    the stack script from. Default: the script fetches just those
+#                    files from github.com/brdmaker/newvmi (--newvmi-ref, default
+#                    claude/keen-ptolemy-fh78ll) with your own git credentials.
+#                    Nothing from newvmi is written here: the compose file holds
+#                    secrets and this repository is PUBLIC.
 #   --rakpios-image  RAK PiOS release image (.img.xz or .zip), a file or a URL;
 #                    default: the newest release asset of RAKWireless/rakpios
 #   --commit         commit each group (debs, docker, rakpios) separately, ready to
@@ -32,16 +36,17 @@
 #
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-NEWVMI=""; RAKIMG=""; DO_DOCKER=1; DO_DEBS=1; DO_RAK=1; COMMIT=0
+NEWVMI=""; NEWVMI_REF="claude/keen-ptolemy-fh78ll"; RAKIMG=""; DO_DOCKER=1; DO_DEBS=1; DO_RAK=1; COMMIT=0
 while [ $# -gt 0 ]; do
     case "$1" in
         --newvmi) NEWVMI="$2"; shift ;;
+        --newvmi-ref) NEWVMI_REF="$2"; shift ;;
         --rakpios-image) RAKIMG="$2"; shift ;;
         --skip-docker) DO_DOCKER=0 ;;
         --skip-debs) DO_DEBS=0 ;;
         --skip-rakpios) DO_RAK=0 ;;
         --commit) COMMIT=1 ;;
-        -h|--help) sed -n '2,33p' "$0"; exit 0 ;;
+        -h|--help) sed -n '2,37p' "$0"; exit 0 ;;
         *) echo "unknown option: $1" >&2; exit 2 ;;
     esac
     shift
@@ -49,7 +54,16 @@ done
 log() { printf '\n== %s\n' "$*"; }
 die() { echo "ERROR: $*" >&2; exit 1; }
 
-[ -n "$NEWVMI" ] || die "--newvmi PATH (your newvmi checkout) is required"
+WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
+if [ -z "$NEWVMI" ]; then
+    log "newvmi: fetching newvmi_gw/{image,config} from branch $NEWVMI_REF"
+    NEWVMI="$WORK/newvmi"
+    git clone -q --depth 1 --filter=blob:none --sparse --branch "$NEWVMI_REF" \
+        https://github.com/brdmaker/newvmi "$NEWVMI" \
+        || die "cannot clone brdmaker/newvmi (private: git needs your GitHub login; or pass --newvmi PATH)"
+    git -C "$NEWVMI" sparse-checkout set newvmi_gw/image newvmi_gw/config
+fi
+[ -d "$NEWVMI" ] || die "--newvmi $NEWVMI: no such directory"
 NEWVMI="$(cd "$NEWVMI" && pwd)"
 IMGDIR="$NEWVMI/newvmi_gw/image"
 [ -f "$IMGDIR/stack/prepare_stack.sh" ] && [ -f "$IMGDIR/chroot/packages.txt" ] \
@@ -60,7 +74,6 @@ command -v shasum >/dev/null || die "shasum missing"
     || echo "WARNING: $HERE is not on branch newvmi-deps." >&2
 
 DEPS="$HERE/deps"
-WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$DEPS"
 NEWVMI_REV="$(git -C "$NEWVMI" rev-parse --short HEAD 2>/dev/null || echo unknown)"
 
@@ -73,6 +86,11 @@ if [ "$DO_DEBS" -eq 1 ]; then
     echo "packages: $PKGS"
     # A clean container downloads the full dependency closure: a superset of what the
     # RAK PiOS image lacks. apt in the image takes only what it needs.
+    for n in 1 2 3 4 5 6 7 8; do        # anonymous Docker Hub pulls are rate limited
+        docker pull -q --platform linux/arm64 debian:trixie >/dev/null 2>&1 && break
+        [ "$n" -eq 8 ] && die "cannot pull debian:trixie from Docker Hub"
+        echo "    Docker Hub refused debian:trixie (rate limit?); retrying in 10 minutes ($n/7)"; sleep 600
+    done
     docker run --rm --platform linux/arm64 -e PKGS="$PKGS" \
         -v "$DEPS/debs:/out" -v "$WORK/keys:/keys:ro" debian:trixie bash -euc '
         echo "deb [signed-by=/keys/raspberrypi.asc] http://archive.raspberrypi.com/debian trixie main" \

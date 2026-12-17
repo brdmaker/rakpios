@@ -20,10 +20,10 @@ newvmi checkout and never writes it into this branch.
 ## On the Mac
 
 ```bash
-git clone -b newvmi-deps https://github.com/brdmaker/rakpios rakpios-deps
+git clone --single-branch --depth 1 -b newvmi-deps https://github.com/brdmaker/rakpios rakpios-deps
 cd rakpios-deps
-docker login                                    # Docker Hub limits anonymous pulls
-./fetch_deps_macos.sh --newvmi ~/src/newvmi --commit
+./fetch_deps_macos.sh --commit
+#   --newvmi PATH              use a newvmi checkout instead of fetching its files
 #   --rakpios-image FILE|URL   if RAK's latest GitHub release has no image asset
 #   --skip-debs / --skip-docker / --skip-rakpios   to refresh one group only
 
@@ -32,8 +32,12 @@ git fetch origin newvmi-deps
 for c in $(git rev-list --reverse origin/newvmi-deps..HEAD); do git push origin "$c:refs/heads/newvmi-deps"; done
 ```
 
-The newvmi checkout must have `newvmi_gw/image` (branch `claude/keen-ptolemy-fh78ll`
-until it is merged). Files over 95 MB are split into `.part-aa`, `.part-ab`, ... because
+No Docker login is needed. Anonymous Docker Hub pulls are limited per hour; the
+script waits and retries when it hits the limit, so a run may pause for a while.
+
+Without `--newvmi`, the script fetches only `newvmi_gw/image` and `newvmi_gw/config`
+from `brdmaker/newvmi` (branch `claude/keen-ptolemy-fh78ll` until it is merged), using
+your git credentials, into a temporary directory it deletes afterwards. Files over 95 MB are split into `.part-aa`, `.part-ab`, ... because
 GitHub refuses files over 100 MB. Expect roughly 2 GB in total.
 
 ## On the build machine
