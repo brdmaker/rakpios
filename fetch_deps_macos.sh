@@ -1,0 +1,174 @@
+#!/bin/bash
+#
+# fetch_deps_macos.sh -- download everything the newvmi gateway image build needs
+# from the internet, so the image can be built on a machine that cannot reach
+# Docker Hub, the Debian and Raspberry Pi mirrors, or RAK's release downloads.
+#
+# Run on a Mac with Docker Desktop (Apple silicon runs the arm64 images natively;
+# Intel Macs emulate them). Works with macOS's own bash 3.2; needs no Homebrew.
+#
+#   ./fetch_deps_macos.sh --newvmi ~/src/newvmi [--rakpios-image FILE|URL]
+#                         [--skip-docker] [--skip-debs] [--skip-rakpios] [--commit]
+#
+#   --newvmi         your newvmi checkout: the compose file, the package list and the
+#                    stack script are read from it (nothing from it is written here;
+#                    the compose file holds secrets and this repository is PUBLIC)
+#   --rakpios-image  RAK PiOS release image (.img.xz or .zip), a file or a URL;
+#                    default: the newest release asset of RAKWireless/rakpios
+#   --commit         commit each group (debs, docker, rakpios) separately, ready to
+#                    push one commit at a time (GitHub refuses a push over 2 GB)
+#
+# Writes deps/ next to this script:
+#   deps/debs/           local apt repository (arm64 .debs + Packages) for
+#                        newvmi_gw/image/chroot/packages.txt, Debian trixie + Raspberry Pi
+#   deps/docker/         docker-images.tar.gz (every stack image, linux/arm64,
+#                        chirpstack-certificates built) and images.lock
+#   deps/rakpios/        the RAK PiOS base image
+#   deps/SHA256SUMS      checksums of the whole files (also per group); files over
+#                        95 MB are split into .part-aa, .part-ab, ...
+#   deps/MANIFEST        what was fetched, when, from which newvmi commit
+#
+# Rebuild the whole files on the build machine with ./assemble.sh.
+#
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+NEWVMI=""; RAKIMG=""; DO_DOCKER=1; DO_DEBS=1; DO_RAK=1; COMMIT=0
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --newvmi) NEWVMI="$2"; shift ;;
+        --rakpios-image) RAKIMG="$2"; shift ;;
+        --skip-docker) DO_DOCKER=0 ;;
+        --skip-debs) DO_DEBS=0 ;;
+        --skip-rakpios) DO_RAK=0 ;;
+        --commit) COMMIT=1 ;;
+        -h|--help) sed -n '2,33p' "$0"; exit 0 ;;
+        *) echo "unknown option: $1" >&2; exit 2 ;;
+    esac
+    shift
+done
+log() { printf '\n== %s\n' "$*"; }
+die() { echo "ERROR: $*" >&2; exit 1; }
+
+[ -n "$NEWVMI" ] || die "--newvmi PATH (your newvmi checkout) is required"
+NEWVMI="$(cd "$NEWVMI" && pwd)"
+IMGDIR="$NEWVMI/newvmi_gw/image"
+[ -f "$IMGDIR/stack/prepare_stack.sh" ] && [ -f "$IMGDIR/chroot/packages.txt" ] \
+    || die "$NEWVMI has no newvmi_gw/image (pull its branch claude/keen-ptolemy-fh78ll or main)"
+command -v docker >/dev/null && docker info >/dev/null 2>&1 || die "Docker Desktop is not running"
+command -v shasum >/dev/null || die "shasum missing"
+[ "$(git -C "$HERE" rev-parse --abbrev-ref HEAD 2>/dev/null)" = newvmi-deps ] \
+    || echo "WARNING: $HERE is not on branch newvmi-deps." >&2
+
+DEPS="$HERE/deps"
+WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
+mkdir -p "$DEPS"
+NEWVMI_REV="$(git -C "$NEWVMI" rev-parse --short HEAD 2>/dev/null || echo unknown)"
+
+# --- 1. Debian packages ---------------------------------------------------------------
+if [ "$DO_DEBS" -eq 1 ]; then
+    log "Debian packages (trixie arm64 + Raspberry Pi archive)"
+    rm -rf "$DEPS/debs"; mkdir -p "$DEPS/debs" "$WORK/keys"
+    curl -fsSL https://archive.raspberrypi.com/debian/raspberrypi.gpg.key -o "$WORK/keys/raspberrypi.asc"
+    PKGS="$(grep -vE '^[[:space:]]*(#|$)' "$IMGDIR/chroot/packages.txt" | tr '\n' ' ')"
+    echo "packages: $PKGS"
+    # A clean container downloads the full dependency closure: a superset of what the
+    # RAK PiOS image lacks. apt in the image takes only what it needs.
+    docker run --rm --platform linux/arm64 -e PKGS="$PKGS" \
+        -v "$DEPS/debs:/out" -v "$WORK/keys:/keys:ro" debian:trixie bash -euc '
+        echo "deb [signed-by=/keys/raspberrypi.asc] http://archive.raspberrypi.com/debian trixie main" \
+            > /etc/apt/sources.list.d/raspi.list
+        export DEBIAN_FRONTEND=noninteractive
+        apt-get update -q
+        # shellcheck disable=SC2086
+        apt-get install -y -q --download-only --no-install-recommends $PKGS
+        cp /var/cache/apt/archives/*.deb /out/
+        apt-get install -y -q --no-install-recommends dpkg-dev >/dev/null
+        cd /out && dpkg-scanpackages -m . /dev/null > Packages 2>/dev/null && gzip -kf Packages
+        echo "$(ls /out/*.deb | wc -l) packages"'
+fi
+
+# --- 2. Docker images -----------------------------------------------------------------
+if [ "$DO_DOCKER" -eq 1 ]; then
+    log "Docker images (linux/arm64)"
+    rm -rf "$DEPS/docker"; mkdir -p "$DEPS/docker"
+    STACK_IMAGES_ONLY=1 "$IMGDIR/stack/prepare_stack.sh" "$WORK/stack"
+    gzip -c "$WORK/stack/docker-images.tar" > "$DEPS/docker/docker-images.tar.gz"
+    cp "$WORK/stack/images.lock" "$DEPS/docker/images.lock"
+    rm -rf "$WORK/stack"
+fi
+
+# --- 3. RAK PiOS base image ---------------------------------------------------------
+if [ "$DO_RAK" -eq 1 ]; then
+    log "RAK PiOS base image"
+    if [ -z "$RAKIMG" ]; then
+        RAKIMG="$(curl -fsSL https://api.github.com/repos/RAKWireless/rakpios/releases/latest \
+            | grep -oE '"browser_download_url": *"[^"]+\.(img\.xz|zip)"' | head -1 | sed -E 's/.*"(https[^"]+)"/\1/')" || true
+        [ -n "$RAKIMG" ] || die "no image found in RAK's latest GitHub release; download it from RAK and pass --rakpios-image FILE"
+    fi
+    rm -rf "$DEPS/rakpios"; mkdir -p "$DEPS/rakpios"
+    case "$RAKIMG" in
+        http://*|https://*) echo "downloading $RAKIMG"; curl -fL --progress-bar -o "$DEPS/rakpios/$(basename "$RAKIMG")" "$RAKIMG" ;;
+        *) [ -f "$RAKIMG" ] || die "$RAKIMG not found"; cp "$RAKIMG" "$DEPS/rakpios/" ;;
+    esac
+fi
+
+# --- checksums, split, manifest -----------------------------------------------------
+log "checksums and splitting"
+cd "$DEPS"
+# Per group, so a group skipped on this run keeps its parts and its checksums.
+for g in debs docker rakpios; do
+    [ -d "$g" ] || continue
+    if [ -n "$(find "$g" -name '*.part-*' -print -quit)" ]; then
+        echo "$g: unchanged (already split)"; continue
+    fi
+    find "$g" -type f ! -name SHA256SUMS | sort > "$WORK/files"
+    : > "$g/SHA256SUMS"
+    while read -r f; do shasum -a 256 "$f" >> "$g/SHA256SUMS"; done < "$WORK/files"
+    while read -r f; do
+        if [ "$(wc -c < "$f" | tr -d ' ')" -gt 99614720 ]; then   # 95 MB; GitHub refuses files over 100 MB
+            split -b 95m "$f" "$f.part-"
+            rm "$f"
+            echo "split $f into $(ls "$f".part-* | wc -l | tr -d ' ') parts"
+        fi
+    done < "$WORK/files"
+done
+: > SHA256SUMS
+for g in debs docker rakpios; do
+    if [ -f "$g/SHA256SUMS" ]; then cat "$g/SHA256SUMS" >> SHA256SUMS; fi
+done
+{
+    echo "fetched:   $(date -u +%Y-%m-%dT%H:%M:%SZ) on $(uname -sm)"
+    echo "newvmi:    $NEWVMI_REV"
+    if [ -d debs ]; then
+        echo "debs:      $(grep -c '\.deb$' debs/SHA256SUMS) packages for: $(grep -vE '^[[:space:]]*(#|$)' "$IMGDIR/chroot/packages.txt" | tr '\n' ' ')"
+    fi
+    if [ -f docker/images.lock ]; then echo "docker:"; sed 's/^/  /' docker/images.lock; fi
+    if [ -d rakpios ]; then echo "rakpios:   $(grep -v SHA256SUMS rakpios/SHA256SUMS | awk '{print $2}' | xargs -n1 basename | tr '\n' ' ')"; fi
+} > MANIFEST
+cat MANIFEST
+du -sh "$DEPS"
+
+# --- commit, one group per commit ------------------------------------------------------
+if [ "$COMMIT" -eq 1 ]; then
+    log "committing"
+    cd "$HERE"
+    for g in debs docker rakpios; do
+        [ -d "deps/$g" ] || continue
+        git add -A "deps/$g"
+        git diff --cached --quiet || git commit -q -m "deps: $g ($(date -u +%Y-%m-%d), newvmi $NEWVMI_REV)"
+    done
+    git add deps/SHA256SUMS deps/MANIFEST
+    git diff --cached --quiet || git commit -q -m "deps: checksums and manifest"
+    git log --oneline -6
+    cat <<'EOF'
+
+Push one commit at a time (GitHub refuses a single push over 2 GB):
+
+  git fetch origin newvmi-deps 2>/dev/null
+  base=$(git rev-parse -q --verify origin/newvmi-deps || git rev-list --max-parents=0 HEAD)
+  for c in $(git rev-list --reverse "$base"..HEAD); do git push origin "$c:refs/heads/newvmi-deps"; done
+EOF
+else
+    echo
+    echo "Next: commit deps/ (or rerun with --commit) and push branch newvmi-deps."
+fi
