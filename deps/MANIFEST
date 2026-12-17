@@ -1,0 +1,13 @@
+fetched:   2026-12-17T13:54:24Z on Darwin arm64
+newvmi:    d435a99
+debs:      148 packages for: cron curl git gpiod jq logrotate modemmanager network-manager openssh-client openssl openvpn pipenv python3 python3-pip python3-serial python3-venv sqlite3 sudo 
+docker:
+  chirpstack/chirpstack-gateway-bridge:4 chirpstack/chirpstack-gateway-bridge@sha256:cc820a195e739fa653c6d7fd403abe73b9b0c79b5dd4ab0f4bf9c6443470121b
+  chirpstack/chirpstack-rest-api:4 chirpstack/chirpstack-rest-api@sha256:b02bef2022f35ba99c9e05be86db687907e8d4aac4dfce9571d54c8c7c2a8f20
+  chirpstack/chirpstack:4 chirpstack/chirpstack@sha256:8dc272e14f323c1cbc437a3fda2eff6a130bea060db9eb906d3a5bbdba772f74
+  chirpstack4-chirpstack-certificates built-from portainer-templates@c9143c98c28d
+  eclipse-mosquitto:2 eclipse-mosquitto@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4
+  postgres:14-alpine postgres@sha256:e7d9e6aac7fe3232f7661da103aebc0ce38b04105b46af5e9edd5ef6bc343f20
+  rakwireless/udp-packet-forwarder:latest rakwireless/udp-packet-forwarder@sha256:aa0cdd5cee8c00e2cfbd59ba17cd4025eb8e31cf1a3aec04ba25da232bcb9bc9
+  redis:7-alpine redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+rakpios:   20261124-rakpios-1.1.0-arm64-lite.img.xz 
