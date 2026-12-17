@@ -5,7 +5,8 @@ access. This branch has no history in common with the RAK PiOS sources (`arm64`)
 
 | | |
 |---|---|
-| `fetch_deps_macos.sh` | run on a Mac with Docker Desktop: fetches everything into `deps/` |
+| `update_deps.sh` | run on the Mac: pull, fetch, commit and push in one go |
+| `fetch_deps_macos.sh` | the fetch itself (Docker Desktop): everything into `deps/` |
 | `assemble.sh` | run on the build machine: joins the split files and verifies them |
 | `deps/debs/` | apt repository: the packages in newvmi's `image/chroot/packages.txt`, Debian trixie + Raspberry Pi, arm64 |
 | `deps/docker/` | `docker-images.tar.gz`: every image of the gateway's Docker stack for arm64, and `images.lock` |
@@ -22,14 +23,18 @@ newvmi checkout and never writes it into this branch.
 ```bash
 git clone --single-branch --depth 1 -b newvmi-deps https://github.com/brdmaker/rakpios rakpios-deps
 cd rakpios-deps
-./fetch_deps_macos.sh --commit
-#   --newvmi PATH              use a newvmi checkout instead of fetching its files
-#   --rakpios-image FILE|URL   if RAK's latest GitHub release has no image asset
-#   --skip-debs / --skip-docker / --skip-rakpios   to refresh one group only
+./update_deps.sh
+```
 
-# GitHub refuses one push over 2 GB, so push the commits one at a time:
-git fetch origin newvmi-deps
-for c in $(git rev-list --reverse origin/newvmi-deps..HEAD); do git push origin "$c:refs/heads/newvmi-deps"; done
+`update_deps.sh` does the whole round: pulls this branch, runs
+`fetch_deps_macos.sh --commit` and pushes the new commits one at a time (GitHub refuses
+a single push over 2 GB). It stops at the first failure, and a rerun continues where
+the push stopped. Options go to `fetch_deps_macos.sh`:
+
+```bash
+./update_deps.sh --skip-rakpios                         # refresh only debs and docker
+./update_deps.sh --rakpios-image ~/Downloads/<image>    # if RAK's release has no image asset
+./update_deps.sh --newvmi ~/src/newvmi                  # use a local newvmi checkout
 ```
 
 No Docker login is needed. Anonymous Docker Hub pulls are limited per hour; the
