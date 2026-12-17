@@ -203,13 +203,10 @@ if [ "$COMMIT" -eq 1 ]; then
     git log --oneline -6
     cat <<'EOF'
 
-Push one commit at a time (GitHub refuses a single push over 2 GB):
-
-  git fetch origin newvmi-deps 2>/dev/null
-  base=$(git rev-parse -q --verify origin/newvmi-deps || git rev-list --max-parents=0 HEAD)
-  for c in $(git rev-list --reverse "$base"..HEAD); do git push origin "$c:refs/heads/newvmi-deps"; done
+Push with ./update_deps.sh --push-only (one commit at a time: GitHub refuses a single
+push over 2 GB).
 EOF
 else
     echo
-    echo "Next: commit deps/ (or rerun with --commit) and push branch newvmi-deps."
+    echo "Next: commit deps/ (or rerun with --commit), then ./update_deps.sh --push-only."
 fi

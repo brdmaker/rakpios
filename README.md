@@ -35,6 +35,7 @@ the push stopped. Options go to `fetch_deps_macos.sh`:
 ./update_deps.sh --skip-rakpios                         # refresh only debs and docker
 ./update_deps.sh --rakpios-image ~/Downloads/<image>    # if RAK's release has no image asset
 ./update_deps.sh --newvmi ~/src/newvmi                  # use a local newvmi checkout
+./update_deps.sh --push-only                            # only push what an earlier run committed
 ```
 
 No Docker login is needed. Anonymous Docker Hub pulls are limited per hour; the
