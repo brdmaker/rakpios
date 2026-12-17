@@ -35,7 +35,9 @@ export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new
 if command -v gh >/dev/null && gh auth status >/dev/null 2>&1; then
     PUSH_TO=(-c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin)
     echo "   login: gh"
-elif ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -T git@github.com 2>&1 | grep -q "successfully authenticated"; then
+elif ssh_out="$(ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -T git@github.com 2>&1 || true)";
+     # ssh -T exits 1 even after a successful login (GitHub offers no shell): read its text.
+     case "$ssh_out" in *"successfully authenticated"*) true ;; *) false ;; esac; then
     PUSH_TO=(push git@github.com:brdmaker/rakpios.git)
     echo "   login: SSH key"
 else
