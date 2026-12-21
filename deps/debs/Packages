@@ -529,16 +529,16 @@ Description: support library providing __atomic built-in functions
 
 Package: libbluetooth3
 Source: bluez
-Version: 5.82-1.1+rpt2
+Version: 5.82-1.1+rpt3
 Architecture: arm64
 Maintainer: Debian Bluetooth Maintainers <team+pkg-bluetooth@tracker.debian.org>
 Installed-Size: 337
 Depends: libc6 (>= 2.38)
-Filename: ./libbluetooth3_5.82-1.1+rpt2_arm64.deb
-Size: 122750
-MD5sum: 56a600aa9080bcbc1f3e98fbd2d244c9
-SHA1: 366e084b7a4aea2bc801a29d65cb606f78667d8b
-SHA256: 0b59cef42710b79b08c5d7c99c42cd21674e9732422e1e23a68c1d4ac029e2b6
+Filename: ./libbluetooth3_5.82-1.1+rpt3_arm64.deb
+Size: 122808
+MD5sum: aa61c57357cae3bebbe75e062a162c2b
+SHA1: 35c52b51f85cf2e91dc9e5ff8c7ec2070e42c651
+SHA256: ceb07ab2240068277c106a7f8a6bc7b9b211a126266daf154923ab3c76bf41ca
 Section: libs
 Priority: optional
 Multi-Arch: same
@@ -913,6 +913,26 @@ Description: XML parsing C library - runtime library
  which an application registers handlers for things the parser
  might find in the XML document (like start tags).
 
+Package: libfdisk1
+Source: util-linux
+Version: 2.41.5-0+deb13u1
+Architecture: arm64
+Maintainer: Chris Hofstaedtler <zeha@debian.org>
+Installed-Size: 652
+Depends: libblkid1 (= 2.41.5-0+deb13u1), libc6 (>= 2.38), libuuid1 (= 2.41.5-0+deb13u1)
+Filename: ./libfdisk1_2.41.5-0+deb13u1_arm64.deb
+Size: 202152
+MD5sum: f8b1a640100056a6c74033f28b65d494
+SHA1: dc8107e5b91a24b3350ecab0a432488123b9cd4d
+SHA256: afc6c087dd7983a8cd56994a726fe7b130d6220a143a7e4bf8680acad496b8d0
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/util-linux/util-linux
+Description: fdisk partitioning library
+ The libfdisk library is used for manipulating partition tables. It is
+ the core of the fdisk, cfdisk, and sfdisk tools.
+
 Package: libffi8
 Source: libffi
 Version: 3.4.8-2
@@ -1238,6 +1258,53 @@ Description: lightweight and flexible command-line JSON processor - shared libra
  you’d expect.
  .
  This package contains the shared library.
+
+Package: libjson-glib-1.0-0
+Source: json-glib
+Version: 1.10.6+ds-2
+Architecture: arm64
+Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Installed-Size: 230
+Depends: libjson-glib-1.0-common (>= 1.10.6+ds-2), libc6 (>= 2.17), libglib2.0-0t64 (>= 2.80.0)
+Filename: ./libjson-glib-1.0-0_1.10.6+ds-2_arm64.deb
+Size: 59056
+MD5sum: 7cd44cc6cb527435cdad5a913d29ad17
+SHA1: 33a6355173b9bfc8097364991ec0631688a28688
+SHA256: 616d3789339acc49ba9bbdfc7e9d5ceb6f9ca6eafa9b466bdbea80f071027da9
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://wiki.gnome.org/Projects/JsonGlib
+Description: GLib JSON manipulation library
+ JSON-GLib is a library for parsing, generating and manipulating JavaScript
+ Object Notation (JSON) data streams using the GLib type system. It allows
+ manipulating JSON data types with a Document Object Model API. It also
+ allows serializing and deserializing simple or complex GObjects to and
+ from JSON data types.
+
+Package: libjson-glib-1.0-common
+Source: json-glib
+Version: 1.10.6+ds-2
+Architecture: all
+Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Installed-Size: 519
+Filename: ./libjson-glib-1.0-common_1.10.6+ds-2_all.deb
+Size: 62300
+MD5sum: 09a1667cf36606d50b579baadfbab847
+SHA1: 6b549f50b5228b20b52b619d5da255c90709fc3d
+SHA256: 2c6352e0b10b3bf2fe184eeaa5f4e8cfa69b82053dc2e5ef137f951ba59315c8
+Section: libs
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://wiki.gnome.org/Projects/JsonGlib
+Description: GLib JSON manipulation library (common files)
+ JSON-GLib is a library for parsing, generating and manipulating JavaScript
+ Object Notation (JSON) data streams using the GLib type system. It allows
+ manipulating JSON data types with a Document Object Model API. It also
+ allows serializing and deserializing simple or complex GObjects to and
+ from JSON data types.
+ .
+ This package contains the translations files.
 
 Package: libk5crypto3
 Source: krb5
@@ -3688,6 +3755,54 @@ Description: Interactive high-level object-oriented language (pyvenv binary, ver
  network programming, system administration, sounds and graphics.
  .
  This package contains the pyvenv-3.13 binary.
+
+Package: rauc
+Version: 1.13-3+deb13u1
+Architecture: arm64
+Maintainer: Uwe Kleine-König <ukleinek@debian.org>
+Installed-Size: 566
+Depends: libc6 (>= 2.34), libcurl3t64-gnutls (>= 7.28.0), libfdisk1 (>= 2.31.1), libglib2.0-0t64 (>= 2.83.0), libjson-glib-1.0-0 (>= 1.5.2), libnl-3-200 (>= 3.2.7), libnl-genl-3-200 (>= 3.2.7), libssl3t64 (>= 3.0.0), dbus, systemd
+Suggests: casync, cryptsetup-bin, dosfstools, e2fsprogs, efibootmgr, fakeroot, grub-common, libubootenv-tool | u-boot-tools (<< 2019.10~rc4+dfsg-1~), mtd-utils, squashfs-tools, u-boot-tools
+Filename: ./rauc_1.13-3+deb13u1_arm64.deb
+Size: 184760
+MD5sum: 864f6755c50cef4cbbdc14791c48afd9
+SHA1: b709110c35e4f88beebe6ad61205a4b9c2ca67d1
+SHA256: fd0f8cf1dfe6af199d1580cfe66607e35db0f98383f319a0b2eb91bf8722cbb4
+Section: admin
+Priority: optional
+Homepage: https://github.com/rauc/rauc
+Description: Robust Auto-Update Controller - binary
+ Safe and secure software updates for embedded Linux
+ .
+ RAUC controls the update process on embedded Linux systems. It is both a target
+ application that runs as an update client and a host/target tool that allows
+ you to create, inspect and modify installation artifacts.
+ .
+ This package provides the rauc binary.
+
+Package: rauc-service
+Source: rauc
+Version: 1.13-3+deb13u1
+Architecture: all
+Maintainer: Uwe Kleine-König <ukleinek@debian.org>
+Installed-Size: 52
+Depends: rauc
+Filename: ./rauc-service_1.13-3+deb13u1_all.deb
+Size: 28924
+MD5sum: 59999318e8811aefab04424c916bbf52
+SHA1: b5842ce8289575467c0656adab5878afbd64f3a3
+SHA256: 75db92ff6ab4ad638da49ba0fe2284975ee77e813f85a4c31092c3a70521a171
+Section: admin
+Priority: optional
+Homepage: https://github.com/rauc/rauc
+Description: Robust Auto-Update Controller - service
+ Safe and secure software updates for embedded Linux
+ .
+ RAUC controls the update process on embedded Linux systems. It is both a target
+ application that runs as an update client and a host/target tool that allows
+ you to create, inspect and modify installation artifacts.
+ .
+ This package provides the rauc service files.
 
 Package: readline-common
 Source: readline
