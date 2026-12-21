@@ -5,9 +5,9 @@
 #   ./assemble.sh OUT_DIR
 #
 # Writes OUT_DIR/{debs,docker,rakpios}/ with whole files, checked against
-# deps/SHA256SUMS. Then build the image from the newvmi checkout:
+# deps/SHA256SUMS. Then build the image (brdmaker/newvmi_gw_image_build):
 #
-#   sudo newvmi_gw/image/build_image.sh --base OUT_DIR/rakpios/<image> \
+#   sudo newvmi_gw_image_build/build_image.sh --base OUT_DIR/rakpios/<image> \
 #        --debs OUT_DIR/debs --stack-images OUT_DIR/docker/docker-images.tar.gz
 #
 set -euo pipefail

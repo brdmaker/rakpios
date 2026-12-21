@@ -34,21 +34,21 @@ the push stopped. Options go to `fetch_deps_macos.sh`:
 ```bash
 ./update_deps.sh --skip-rakpios                         # refresh only debs and docker
 ./update_deps.sh --rakpios-image ~/Downloads/<image>    # if RAK's release has no image asset
-./update_deps.sh --newvmi ~/src/newvmi_gw               # use a local newvmi_gw checkout
+./update_deps.sh --build ~/src/newvmi_gw_image_build --gw ~/src/newvmi_gw   # local checkouts
 ./update_deps.sh --push-only                            # only push what an earlier run committed
 ```
 
 No Docker login is needed. Anonymous Docker Hub pulls are limited per hour; the
 script waits and retries when it hits the limit, so a run may pause for a while.
 
-Without `--newvmi`, the script fetches only `image/` and `config/` from
-`brdmaker/newvmi_gw` (branch `production`), using
+Without `--build`/`--gw`, the script fetches brdmaker/newvmi_gw_image_build (`main`)
+and `config/` of brdmaker/newvmi_gw (`production`), using
 your git credentials, into a temporary directory it deletes afterwards. Files over 95 MB are split into `.part-aa`, `.part-ab`, ... because
 GitHub refuses files over 100 MB. Expect roughly 2 GB in total.
 
 ## Versions
 
-The fetch is pinned by lock files in brdmaker/newvmi_gw (`image/`):
+The fetch is pinned by lock files in brdmaker/newvmi_gw_image_build:
 
 | lock | pins |
 |---|---|
@@ -63,7 +63,7 @@ files committed on this branch are the reproducible copy: a build from a given c
 here is always the same.
 
 To move to newer versions, fetch with `--update`, then commit the files in
-`deps/locks/` into newvmi_gw:
+`deps/locks/` into newvmi_gw_image_build:
 
 ```bash
 ./update_deps.sh --update                              # everything
@@ -74,7 +74,7 @@ To move to newer versions, fetch with `--update`, then commit the files in
 
 ```bash
 ./assemble.sh /tmp/deps
-sudo /path/to/newvmi_gw/image/build_image.sh \
+sudo /path/to/newvmi_gw_image_build/build_image.sh \
     --base /tmp/deps/rakpios/<image> \
     --debs /tmp/deps/debs \
     --stack-images /tmp/deps/docker/docker-images.tar.gz

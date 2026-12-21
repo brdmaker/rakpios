@@ -7,20 +7,20 @@
 # Run on a Mac with Docker Desktop (Apple silicon runs the arm64 images natively;
 # Intel Macs emulate them). Works with macOS's own bash 3.2; needs no Homebrew.
 #
-#   ./fetch_deps_macos.sh [--commit] [--newvmi PATH | --newvmi-ref BRANCH]
-#                         [--rakpios-image FILE|URL]
+#   ./fetch_deps_macos.sh [--commit] [--update] [--rakpios-image FILE|URL]
+#                         [--build PATH | --build-ref REF] [--gw PATH | --gw-ref REF]
 #                         [--skip-docker] [--skip-debs] [--skip-rakpios]
 #
-#   --newvmi         a brdmaker/newvmi_gw checkout to read the compose file, the package
-#                    list and the stack script from. Default: the script fetches just
-#                    image/ and config/ from github.com/brdmaker/newvmi_gw (--newvmi-ref,
-#                    default production) with your own git credentials.
-#                    Nothing from newvmi is written here: the compose file holds
-#                    secrets and this repository is PUBLIC.
+#   --build / --build-ref  brdmaker/newvmi_gw_image_build: package list, locks, stack
+#                    script (default: cloned at main)
+#   --gw / --gw-ref  brdmaker/newvmi_gw: the ChirpStack compose file (default: config/
+#                    of production). Both cloned with your own GitHub login. Nothing
+#                    from them is written here: the compose file holds secrets and
+#                    this repository is PUBLIC.
 #   --rakpios-image  RAK PiOS release image (.img.xz or .zip), a file or a URL;
 #                    default: the newest release asset of RAKWireless/rakpios
 #   --update         resolve the newest versions instead of the locked ones, and write
-#                    new lock files to deps/locks/ (commit them into newvmi_gw image/)
+#                    new lock files to deps/locks/ (commit them into newvmi_gw_image_build)
 #   --commit         commit each group (debs, docker, rakpios) separately, ready to
 #                    push one commit at a time (GitHub refuses a push over 2 GB)
 #
@@ -32,10 +32,10 @@
 #   deps/rakpios/        the RAK PiOS base image
 #   deps/SHA256SUMS      checksums of the whole files (also per group); files over
 #                        95 MB are split into .part-aa, .part-ab, ...
-#   deps/MANIFEST        what was fetched, when, from which newvmi commit
+#   deps/MANIFEST        what was fetched, when, from which commits
 #   deps/locks/          the versions this fetch used, as lock files
 #
-# Versions come from newvmi_gw's lock files (image/...): stack/images.lock
+# Versions come from newvmi_gw_image_build's lock files: stack/images.lock
 # (Docker images by digest), chroot/packages.lock (every .deb version, Debian from
 # snapshot.debian.org at a fixed time) and base.lock (RAK PiOS image URL + sha256).
 # A fetch with the same locks gets the same files, or fails and says which one moved.
@@ -45,18 +45,20 @@
 #
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-NEWVMI=""; NEWVMI_REF="production"; RAKIMG=""; DO_DOCKER=1; DO_DEBS=1; DO_RAK=1; COMMIT=0; UPDATE=0
+NEWVMI=""; NEWVMI_REF="production"; BUILD_REF="main"; GWDIR=""; RAKIMG=""; DO_DOCKER=1; DO_DEBS=1; DO_RAK=1; COMMIT=0; UPDATE=0
 while [ $# -gt 0 ]; do
     case "$1" in
-        --newvmi) NEWVMI="$2"; shift ;;
-        --newvmi-ref) NEWVMI_REF="$2"; shift ;;
+        --build|--newvmi) NEWVMI="$2"; shift ;;
+        --build-ref) BUILD_REF="$2"; shift ;;
+        --gw) GWDIR="$2"; shift ;;
+        --gw-ref|--newvmi-ref) NEWVMI_REF="$2"; shift ;;
         --rakpios-image) RAKIMG="$2"; shift ;;
         --skip-docker) DO_DOCKER=0 ;;
         --skip-debs) DO_DEBS=0 ;;
         --skip-rakpios) DO_RAK=0 ;;
         --commit) COMMIT=1 ;;
         --update) UPDATE=1 ;;
-        -h|--help) sed -n '2,37p' "$0"; exit 0 ;;
+        -h|--help) sed -n '2,40p' "$0"; exit 0 ;;
         *) echo "unknown option: $1" >&2; exit 2 ;;
     esac
     shift
@@ -65,39 +67,46 @@ log() { printf '\n== %s\n' "$*"; }
 die() { echo "ERROR: $*" >&2; exit 1; }
 
 WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
-if [ -z "$NEWVMI" ]; then
-    log "newvmi_gw: fetching image/ and config/ from branch $NEWVMI_REF"
-    NEWVMI="$WORK/newvmi"
-    # brdmaker/newvmi_gw is private: use whatever GitHub credentials this Mac already has,
-    # never an interactive prompt. In order: the gh CLI's login, an SSH key, then git's
-    # own HTTPS credential helper (macOS Keychain).
-    clone_newvmi() {   # clone_newvmi URL [git -c options...]
+# Both repositories are private: use whatever GitHub login this Mac already has, never
+# an interactive prompt. In order: the gh CLI's login, an SSH key, git's HTTPS
+# credential helper (macOS Keychain).
+fetch_repo() {   # fetch_repo NAME REF DEST [sparse dirs...]
+    local name="$1" ref="$2" dest="$3"; shift 3
+    clone_try() {   # clone_try URL [git -c options...]
         local url="$1"; shift
-        rm -rf "$NEWVMI"
+        rm -rf "$dest"
         GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new" \
-            git "$@" clone -q --depth 1 --filter=blob:none --sparse --branch "$NEWVMI_REF" "$url" "$NEWVMI" 2>"$WORK/clone.err"
+            git "$@" clone -q --depth 1 --filter=blob:none --sparse --branch "$ref" "$url" "$dest" 2>"$WORK/clone.err"
     }
-    how=""
+    local how=""
     if command -v gh >/dev/null && gh auth status >/dev/null 2>&1 \
-       && clone_newvmi https://github.com/brdmaker/newvmi_gw -c credential.helper= -c 'credential.helper=!gh auth git-credential'; then
+       && clone_try "https://github.com/brdmaker/$name" -c credential.helper= -c 'credential.helper=!gh auth git-credential'; then
         how="gh login"
-    elif clone_newvmi git@github.com:brdmaker/newvmi_gw.git; then
+    elif clone_try "git@github.com:brdmaker/$name.git"; then
         how="SSH key"
-    elif clone_newvmi https://github.com/brdmaker/newvmi_gw; then
+    elif clone_try "https://github.com/brdmaker/$name"; then
         how="git credential helper"
     else
         cat "$WORK/clone.err" >&2
-        die "cannot clone brdmaker/newvmi_gw with this Mac's GitHub credentials. Log in once with
-       'gh auth login' (or add an SSH key to GitHub), or pass --newvmi PATH to a checkout."
+        die "cannot clone brdmaker/$name with this Mac's GitHub credentials. Log in once with
+       'gh auth login' (or add an SSH key to GitHub), or pass a checkout (--build / --gw)."
     fi
-    echo "    cloned with: $how"
-    git -C "$NEWVMI" sparse-checkout set image config
+    if [ $# -gt 0 ]; then git -C "$dest" sparse-checkout set "$@"; else git -C "$dest" sparse-checkout disable; fi
+    echo "    $name ($ref) cloned with: $how"
+}
+if [ -z "$NEWVMI" ]; then
+    log "image build: brdmaker/newvmi_gw_image_build ($BUILD_REF)"
+    NEWVMI="$WORK/build"; fetch_repo newvmi_gw_image_build "$BUILD_REF" "$NEWVMI"
 fi
-[ -d "$NEWVMI" ] || die "--newvmi $NEWVMI: no such directory"
-NEWVMI="$(cd "$NEWVMI" && pwd)"
-IMGDIR="$NEWVMI/image"
+if [ -z "$GWDIR" ]; then
+    log "gateway code: brdmaker/newvmi_gw ($NEWVMI_REF), config/ only"
+    GWDIR="$WORK/gw"; fetch_repo newvmi_gw "$NEWVMI_REF" "$GWDIR" config
+fi
+NEWVMI="$(cd "$NEWVMI" && pwd)"; GWDIR="$(cd "$GWDIR" && pwd)"
+IMGDIR="$NEWVMI"
 [ -f "$IMGDIR/stack/prepare_stack.sh" ] && [ -f "$IMGDIR/chroot/packages.txt" ] \
-    || die "$NEWVMI has no image/ (a brdmaker/newvmi_gw checkout of branch production)"
+    || die "$NEWVMI is not a brdmaker/newvmi_gw_image_build checkout"
+[ -f "$GWDIR/config/docker-compose.chirpstack.yml" ] || die "$GWDIR is not a brdmaker/newvmi_gw checkout"
 command -v docker >/dev/null && docker info >/dev/null 2>&1 || die "Docker Desktop is not running"
 command -v shasum >/dev/null || die "shasum missing"
 [ "$(git -C "$HERE" rev-parse --abbrev-ref HEAD 2>/dev/null)" = newvmi-deps ] \
@@ -105,7 +114,7 @@ command -v shasum >/dev/null || die "shasum missing"
 
 DEPS="$HERE/deps"
 mkdir -p "$DEPS"
-NEWVMI_REV="$(git -C "$NEWVMI" rev-parse --short HEAD 2>/dev/null || echo unknown)"
+NEWVMI_REV="build $(git -C "$NEWVMI" rev-parse --short HEAD 2>/dev/null || echo unknown), gw $(git -C "$GWDIR" rev-parse --short HEAD 2>/dev/null || echo unknown)"
 
 # --- 1. Debian packages ---------------------------------------------------------------
 if [ "$DO_DEBS" -eq 1 ]; then
@@ -185,7 +194,7 @@ if [ "$DO_DOCKER" -eq 1 ]; then
     log "Docker images (linux/arm64)"
     rm -rf "$DEPS/docker"; mkdir -p "$DEPS/docker"
     STACK_LOCK="$( [ "$UPDATE" -eq 1 ] && echo update || true )" \
-        "$IMGDIR/stack/prepare_stack.sh" "$WORK/stack"
+        STACK_COMPOSE="$GWDIR/config/docker-compose.chirpstack.yml" "$IMGDIR/stack/prepare_stack.sh" "$WORK/stack"
     mkdir -p "$DEPS/locks"; cp "$WORK/stack/images.lock" "$DEPS/locks/images.lock"
     gzip -n -c "$WORK/stack/chirpstack-images.tar" > "$DEPS/docker/docker-images.tar.gz"
     cp "$WORK/stack/images.lock" "$DEPS/docker/images.lock"
@@ -250,7 +259,7 @@ for g in debs docker rakpios; do
 done
 {
     echo "fetched:   $(date -u +%Y-%m-%dT%H:%M:%SZ) on $(uname -sm)"
-    echo "newvmi:    $NEWVMI_REV"
+    echo "sources:   $NEWVMI_REV"
     if [ -d debs ]; then
         echo "debs:      $(grep -c '\.deb$' debs/SHA256SUMS) packages for: $(grep -vE '^[[:space:]]*(#|$)' "$IMGDIR/chroot/packages.txt" | tr '\n' ' ')"
     fi
@@ -268,7 +277,7 @@ if [ "$COMMIT" -eq 1 ]; then
     for g in debs docker rakpios; do
         [ -d "deps/$g" ] || continue
         git add -A "deps/$g"
-        git diff --cached --quiet || git commit -q -m "deps: $g ($(date -u +%Y-%m-%d), newvmi $NEWVMI_REV)"
+        git diff --cached --quiet || git commit -q -m "deps: $g ($(date -u +%Y-%m-%d), $NEWVMI_REV)"
     done
     git add deps/SHA256SUMS deps/MANIFEST deps/locks
     git diff --cached --quiet || git commit -q -m "deps: checksums and manifest"
