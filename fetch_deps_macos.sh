@@ -11,22 +11,22 @@
 #                         [--rakpios-image FILE|URL]
 #                         [--skip-docker] [--skip-debs] [--skip-rakpios]
 #
-#   --newvmi         a newvmi checkout to read the compose file, the package list and
-#                    the stack script from. Default: the script fetches just those
-#                    files from github.com/brdmaker/newvmi (--newvmi-ref, default
-#                    claude/keen-ptolemy-fh78ll) with your own git credentials.
+#   --newvmi         a brdmaker/newvmi_gw checkout to read the compose file, the package
+#                    list and the stack script from. Default: the script fetches just
+#                    image/ and config/ from github.com/brdmaker/newvmi_gw (--newvmi-ref,
+#                    default production) with your own git credentials.
 #                    Nothing from newvmi is written here: the compose file holds
 #                    secrets and this repository is PUBLIC.
 #   --rakpios-image  RAK PiOS release image (.img.xz or .zip), a file or a URL;
 #                    default: the newest release asset of RAKWireless/rakpios
 #   --update         resolve the newest versions instead of the locked ones, and write
-#                    new lock files to deps/locks/ (commit them into newvmi_gw/image)
+#                    new lock files to deps/locks/ (commit them into newvmi_gw image/)
 #   --commit         commit each group (debs, docker, rakpios) separately, ready to
 #                    push one commit at a time (GitHub refuses a push over 2 GB)
 #
 # Writes deps/ next to this script:
 #   deps/debs/           local apt repository (arm64 .debs + Packages) for
-#                        newvmi_gw/image/chroot/packages.txt, Debian trixie + Raspberry Pi
+#                        image/chroot/packages.txt, Debian trixie + Raspberry Pi
 #   deps/docker/         docker-images.tar.gz (every stack image, linux/arm64,
 #                        chirpstack-certificates built) and images.lock
 #   deps/rakpios/        the RAK PiOS base image
@@ -35,7 +35,7 @@
 #   deps/MANIFEST        what was fetched, when, from which newvmi commit
 #   deps/locks/          the versions this fetch used, as lock files
 #
-# Versions come from newvmi's lock files (newvmi_gw/image/...): stack/images.lock
+# Versions come from newvmi_gw's lock files (image/...): stack/images.lock
 # (Docker images by digest), chroot/packages.lock (every .deb version, Debian from
 # snapshot.debian.org at a fixed time) and base.lock (RAK PiOS image URL + sha256).
 # A fetch with the same locks gets the same files, or fails and says which one moved.
@@ -45,7 +45,7 @@
 #
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-NEWVMI=""; NEWVMI_REF="claude/keen-ptolemy-fh78ll"; RAKIMG=""; DO_DOCKER=1; DO_DEBS=1; DO_RAK=1; COMMIT=0; UPDATE=0
+NEWVMI=""; NEWVMI_REF="production"; RAKIMG=""; DO_DOCKER=1; DO_DEBS=1; DO_RAK=1; COMMIT=0; UPDATE=0
 while [ $# -gt 0 ]; do
     case "$1" in
         --newvmi) NEWVMI="$2"; shift ;;
@@ -66,9 +66,9 @@ die() { echo "ERROR: $*" >&2; exit 1; }
 
 WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
 if [ -z "$NEWVMI" ]; then
-    log "newvmi: fetching newvmi_gw/{image,config} from branch $NEWVMI_REF"
+    log "newvmi_gw: fetching image/ and config/ from branch $NEWVMI_REF"
     NEWVMI="$WORK/newvmi"
-    # brdmaker/newvmi is private: use whatever GitHub credentials this Mac already has,
+    # brdmaker/newvmi_gw is private: use whatever GitHub credentials this Mac already has,
     # never an interactive prompt. In order: the gh CLI's login, an SSH key, then git's
     # own HTTPS credential helper (macOS Keychain).
     clone_newvmi() {   # clone_newvmi URL [git -c options...]
@@ -79,25 +79,25 @@ if [ -z "$NEWVMI" ]; then
     }
     how=""
     if command -v gh >/dev/null && gh auth status >/dev/null 2>&1 \
-       && clone_newvmi https://github.com/brdmaker/newvmi -c credential.helper= -c 'credential.helper=!gh auth git-credential'; then
+       && clone_newvmi https://github.com/brdmaker/newvmi_gw -c credential.helper= -c 'credential.helper=!gh auth git-credential'; then
         how="gh login"
-    elif clone_newvmi git@github.com:brdmaker/newvmi.git; then
+    elif clone_newvmi git@github.com:brdmaker/newvmi_gw.git; then
         how="SSH key"
-    elif clone_newvmi https://github.com/brdmaker/newvmi; then
+    elif clone_newvmi https://github.com/brdmaker/newvmi_gw; then
         how="git credential helper"
     else
         cat "$WORK/clone.err" >&2
-        die "cannot clone brdmaker/newvmi with this Mac's GitHub credentials. Log in once with
+        die "cannot clone brdmaker/newvmi_gw with this Mac's GitHub credentials. Log in once with
        'gh auth login' (or add an SSH key to GitHub), or pass --newvmi PATH to a checkout."
     fi
     echo "    cloned with: $how"
-    git -C "$NEWVMI" sparse-checkout set newvmi_gw/image newvmi_gw/config
+    git -C "$NEWVMI" sparse-checkout set image config
 fi
 [ -d "$NEWVMI" ] || die "--newvmi $NEWVMI: no such directory"
 NEWVMI="$(cd "$NEWVMI" && pwd)"
-IMGDIR="$NEWVMI/newvmi_gw/image"
+IMGDIR="$NEWVMI/image"
 [ -f "$IMGDIR/stack/prepare_stack.sh" ] && [ -f "$IMGDIR/chroot/packages.txt" ] \
-    || die "$NEWVMI has no newvmi_gw/image (pull its branch claude/keen-ptolemy-fh78ll or main)"
+    || die "$NEWVMI has no image/ (a brdmaker/newvmi_gw checkout of branch production)"
 command -v docker >/dev/null && docker info >/dev/null 2>&1 || die "Docker Desktop is not running"
 command -v shasum >/dev/null || die "shasum missing"
 [ "$(git -C "$HERE" rev-parse --abbrev-ref HEAD 2>/dev/null)" = newvmi-deps ] \
@@ -171,7 +171,7 @@ if [ "$DO_DEBS" -eq 1 ]; then
         echo "$(ls /out/*.deb | wc -l) packages"'
     mkdir -p "$DEPS/locks"
     {
-        echo "# Debian packages for newvmi_gw/image/chroot/packages.txt, arm64: every .deb, exact version."
+        echo "# Debian packages for image/chroot/packages.txt, arm64: every .deb, exact version."
         echo "# Written by fetch_deps_macos.sh --update $(date -u +%Y-%m-%dT%H:%M:%SZ)."
         echo "# debian-snapshot: $SNAP"
         echo "# container: $CONTAINER"
