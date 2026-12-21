@@ -184,10 +184,10 @@ fi
 if [ "$DO_DOCKER" -eq 1 ]; then
     log "Docker images (linux/arm64)"
     rm -rf "$DEPS/docker"; mkdir -p "$DEPS/docker"
-    STACK_IMAGES_ONLY=1 STACK_LOCK="$( [ "$UPDATE" -eq 1 ] && echo update || true )" \
+    STACK_LOCK="$( [ "$UPDATE" -eq 1 ] && echo update || true )" \
         "$IMGDIR/stack/prepare_stack.sh" "$WORK/stack"
     mkdir -p "$DEPS/locks"; cp "$WORK/stack/images.lock" "$DEPS/locks/images.lock"
-    gzip -n -c "$WORK/stack/docker-images.tar" > "$DEPS/docker/docker-images.tar.gz"
+    gzip -n -c "$WORK/stack/chirpstack-images.tar" > "$DEPS/docker/docker-images.tar.gz"
     cp "$WORK/stack/images.lock" "$DEPS/docker/images.lock"
     rm -rf "$WORK/stack"
 fi
